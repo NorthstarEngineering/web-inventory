@@ -30,7 +30,7 @@ public class NotificationRepository {
     public List<NotificationItem> findForRecipient(UUID recipientUserId) {
         return jdbcTemplate.query(
                 """
-                SELECT id, event_type, title, message, NULL::text AS product_name, is_read, is_resolved, created_at
+                SELECT id, notification_type AS event_type, title, message, NULL::text AS product_name, is_read, is_resolved, created_at
                 FROM notification.notifications
                 WHERE recipient_user_id = ?
                 ORDER BY created_at DESC
