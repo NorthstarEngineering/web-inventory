@@ -1,0 +1,6 @@
+flowchart TD
+    N1([N1: Entry]) --> N2{N2: isAdmin?}
+    N2 -- True --> N3[N3: Allow branch access] --> N6([N6: Exit])
+    N2 -- False --> N4{N4: branchId in<br/>userBranches?}
+    N4 -- True --> N3
+    N4 -- False --> N5[N5: Throw AccessDeniedException] --> N6

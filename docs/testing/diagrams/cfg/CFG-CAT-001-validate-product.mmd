@@ -1,0 +1,8 @@
+flowchart TD
+    N1([N1: Entry]) --> N2{N2: sku blank?}
+    N2 -- True --> N3[N3: Throw IllegalArgumentException] --> N9([N9: Exit])
+    N2 -- False --> N4{N4: unitPrice < 0?}
+    N4 -- True --> N5[N5: Throw IllegalArgumentException] --> N9
+    N4 -- False --> N6{N6: minimumQuantity != null<br/>and minimumQuantity < 0?}
+    N6 -- True --> N7[N7: Throw IllegalArgumentException] --> N9
+    N6 -- False --> N8[N8: Return normalized product] --> N9
