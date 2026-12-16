@@ -16,7 +16,8 @@
 | `Q-045..Q-049` | Live local API & E2E checks | 5/5 live checks passed (`:5173`->`:8080`->`:5432`) | `docs/testing/E2E_TESTING_REPORT.md` | `b2a8e2b` |
 | `Q-050..Q-055` | Backend (34/34), `database-support` (5/5), Frontend (7/7) | All runnable unit suites passed | `TESTING_COMPLETION_PACKAGE/07_EXECUTION_EVIDENCE/` | `5ce9068` |
 | `Q-056..Q-062` | Defects, traceability, gap analysis | 11 historical fixed defects; 0 new; traceability | `docs/testing/BUGS.md`, `REQUIREMENTS_TRACEABILITY_MATRIX.xlsx` | `b2a8e2b` |
-| `Q-070..Q-085` | Final reports, ZIP, SHA-256, Git commits | Verified `FINAL_TESTING_SUBMISSION.zip` | `FINAL_TESTING_SUBMISSION.zip` | `b2a8e2b` |
+| `Q-070..Q-085` | Final reports, ZIP, SHA-256, Git commits | Verified `FINAL_TESTING_SUBMISSION.zip` | `FINAL_TESTING_SUBMISSION.zip` | `6948846` |
+| `Q-086` | Local in-app notification system | Implemented `NotificationRepository`, `NotificationController`, `NotificationControllerTest` (3/3), Vite proxy `:8080`, live `PATCH /api/notifications/read-all` (`updated=8`) | `services/inventory-service/src/main/java/com/apex/inventory/notification/` | `HEAD` |
 
 ## 3. Remaining Active Tasks
 - None (`0` `NOT_STARTED`, `0` `IN_PROGRESS`, `0` `FAILED`).
