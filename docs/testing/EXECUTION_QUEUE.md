@@ -2,7 +2,7 @@
 
 | Task ID | Priority | Description | Status | Evidence / Output |
 |---|---|---|---|---|
-| Q-001..Q-006 | P0 | Git state, baseline, `EXECUTION_QUEUE.md`, `AI_COLLABORATION.md` | `VERIFIED` | Branch `test/complete-app-verification`, commits `5ce9068`, `434a70f` |
+| Q-001..Q-006 | P0 | Git state, baseline, `EXECUTION_QUEUE.md`, `AI_COLLABORATION.md` | `VERIFIED` | Branch `test/complete-app-verification`, commits `5ce9068`, `434a70f`, `b2a8e2b`, `814a191` |
 | Q-007..Q-012 | P0 | App & DB architecture audit (ADR-010 single `inventory_db` + `notification` schema) | `VERIFIED` | `inventory_db` on `127.0.0.1:5432` |
 | Q-013..Q-021 | P0 | Real app white-box analysis (CFG, V(G), Basis Paths, MC/DC, Data-Flow) | `VERIFIED` | `docs/testing/WHITE_BOX_TESTING_REPORT.md` |
 | Q-022..Q-030 | P0 | Mermaid CFGs & rendering via `mmdc.ps1` | `VERIFIED` | `docs/testing/diagrams/cfg/*.mmd` & `*.png` (5/5 rendered) |
