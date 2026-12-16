@@ -427,3 +427,17 @@ Append each handoff below using this template:
   - `.\mvnw.cmd -B -ntp clean package` — PASS (exit 0, all 5 Maven modules including PostgreSQL Testcontainers integration tests).
   - Live Docker Compose (`apex-postgres`, `apex-inventory-service`, `apex-notification-service`) + `node scripts/e2e-smoke.mjs` — PASS (exit 0, 8/8 E2E stages including Outbox -> Notification Lambda -> `notification.notifications` in `inventory_db`).
   - Terminated all containers and volumes via `docker compose down -v` (`docker ps` empty).
+
+
+---
+
+## Handoff — 2026-12-16 (Lead Verification Engineer & QA Coordinator)
+- **Branch:** `test/complete-app-verification`
+- **Instructor-Approved Substitution:** Instructor approved testing the actual **Restaurant Inventory Branches Management System** (`services/`, `frontend/`) alongside the white-box assignment (`white-box-assignment/`).
+- **Executed & Verified:**
+  - `frontend` Vitest: **7/7** passed (`npm --prefix frontend test -- --run`)
+  - `services/database-support`: **5/5** passed (`.\mvnw.cmd -pl services/database-support test`)
+  - `services/inventory-service` (11 non-Docker unit classes): **34/34** passed
+  - Live API & E2E (`http://localhost:5173` -> `:8080` -> PostgreSQL 16.16 `:5432`): `UNAUTH_REJECT` (401), `INVALID_LOGIN` (401), `VALID_LOGIN` (`omar@gmail.com`, `SYSTEM_ADMINISTRATOR`), `GET /api/v1/branches` (3), `GET /api/v1/auth/me` — all **PASS**.
+  - `white-box-assignment/`: **93/93** JUnit 5 tests passed; JaCoCo 204/205 branches; PIT 189/192 killed (98.4%, 3 equivalent survivors).
+- **Blocked:** Testcontainers / Docker-dependent integration suites (`*IntegrationTest`, `services/database-integration-tests`) remain `BLOCKED` due to Docker Desktop Linux Engine `500 Internal Server Error`.
