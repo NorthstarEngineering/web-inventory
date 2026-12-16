@@ -2,8 +2,8 @@
 
 ## 1. Project Baseline & Git History
 - **Branch:** `test/complete-app-verification`
-- **Preserved Commits:** `5ce9068`, `434a70f`, `b2a8e2b` (local-only, not pushed to GitHub)
-- **Existing Package:** `FINAL_TESTING_SUBMISSION.zip` (23 entries, 243,039 bytes, SHA-256 verified)
+- **Preserved Commits:** `5ce9068`, `434a70f`, `b2a8e2b`, `814a191`, `9edc2ea` (latest: `9edc2ea79bbd69fcdfd66e66e4d48e2c9bc06c87`, local-only, not pushed to GitHub)
+- **Existing Package:** `FINAL_TESTING_SUBMISSION.zip` (synchronized with `9edc2ea`)
 
 ## 2. Completed & Verified Tasks (`DONE` — Protected, Never Repeat)
 | Task ID | Original Requirement | Implementation & Verification | Evidence Path | Commit |
