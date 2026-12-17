@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17
 **Repository:** `D:/Restaurant-Inventory-Branches-Management-system`
-**Branch / verified implementation HEAD:** `test/complete-app-verification` / `981079ae9e5850d68f4652ffe654ad10ab6d57a6` (final V&V reconciliation push; Jira documentation follow-up pending)
+**Branch / verified HEAD:** `test/complete-app-verification` / `8b2bab48ad0d2f34133ad90ade32550842d3b001` (Jira audit documentation push; fetch-verified)
 
 ## Overall status
 
@@ -125,4 +125,4 @@ These tests have not yet been mapped as a checked linearly independent basis. Fo
 
 ## Jira mini-sprint status — 2026-12-17
 
-The follow-up began after commit `981079ae9e5850d68f4652ffe654ad10ab6d57a6` was push-verified. Live UI inspection confirmed the fallback register hierarchy and sampled test-case field deficiencies. No Jira edits or test executions were performed. Jira compliance is NOT COMPLIANT / BLOCKED pending connector availability, verified roster/story allocation, clarification of the nopCommerce vs. Apex Inventory subject, authorized non-production test access/data, and the end of migration indexing. Full findings: `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`.
+The follow-up began after commit `981079ae9e5850d68f4652ffe654ad10ab6d57a6` was push-verified. Live UI inspection confirmed the fallback register hierarchy and sampled test-case field deficiencies. No Jira edits or test executions were performed. Jira compliance is NOT COMPLIANT / BLOCKED pending connector availability, verified roster/story allocation, clarification of the nopCommerce vs. Apex Inventory subject, authorized non-production test access/data, and the end of migration indexing. Full findings: `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`. The documentation-only audit was pushed as `8b2bab48ad0d2f34133ad90ade32550842d3b001`; fetch verification showed zero divergence.
