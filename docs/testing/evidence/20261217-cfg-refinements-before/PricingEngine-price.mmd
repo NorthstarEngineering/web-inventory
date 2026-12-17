@@ -1,0 +1,84 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 items == null?"}
+  N01 -->|yes| N04["4 throw IllegalArgumentException"]
+  N01 -->|no| N02{"2 items.isEmpty()?"}
+  N02 -->|yes| N04
+  N02 -->|no| N03{"3 tier == null?"}
+  N03 -->|yes| N04
+  N03 -->|no| N05["5 rate = taxRate(region)"]
+  N05 --> N06["6 subtotal = 0; taxableSubtotal = 0"]
+  N06 --> N07{"7 next item exists?"}
+  N07 -->|no| N18["18 tierDiscount = 0"]
+  N07 -->|yes| N08{"8 item == null?"}
+  N08 -->|yes| N04
+  N08 -->|no| N09{"9 quantity <= 0?"}
+  N09 -->|yes| N04
+  N09 -->|no| N10{"10 unitPrice < 0?"}
+  N10 -->|yes| N04
+  N10 -->|no| N11["11 rawLine = quantity * unitPrice"]
+  N11 --> N12{"12 quantity >= 100?"}
+  N12 -->|yes| N15["15 bulkRate = 15%"]
+  N12 -->|no| N13{"13 quantity >= 50?"}
+  N13 -->|yes| N16["16 bulkRate = 10%"]
+  N13 -->|no| N14{"14 quantity >= 10?"}
+  N14 -->|yes| N17["17 bulkRate = 5%"]
+  N14 -->|no| N19["19 bulkRate = 0%"]
+  N15 --> N20["20 lineTotal; subtotal += lineTotal"]
+  N16 --> N20
+  N17 --> N20
+  N19 --> N20
+  N20 --> N21{"21 item is tax-exempt?"}
+  N21 -->|yes| N23["23 skip taxable subtotal"]
+  N21 -->|no| N22["22 taxableSubtotal += lineTotal"]
+  N22 --> N24["24 advance iterator"]
+  N23 --> N24
+  N24 --> N07
+  N18 --> N25{"25 tier == GOLD?"}
+  N25 -->|yes| N26{"26 subtotal >= 50?"}
+  N26 -->|yes| N27["27 tierDiscount = 10%"]
+  N26 -->|no| N30{"30 tier == SILVER?"}
+  N25 -->|no| N30
+  N30 -->|yes| N31{"31 subtotal >= 100?"}
+  N31 -->|yes| N32["32 tierDiscount = 5%"]
+  N31 -->|no| N33["33 tierDiscount unchanged"]
+  N30 -->|no| N33
+  N27 --> N34["34 normalize coupon"]
+  N32 --> N34
+  N33 --> N34
+  N34 --> N35{"35 coupon is non-empty?"}
+  N35 -->|no| N43["43 totalDiscount = min(tier + coupon, 25% cap)"]
+  N35 -->|yes| N36{"36 coupon case"}
+  N36 -->|SAVE10| N37{"37 subtotal >= 50?"}
+  N37 -->|yes| N38["38 couponDiscount = 10"]
+  N37 -->|no| N43
+  N38 --> N43
+  N36 -->|PCT20| N39{"39 tier != GOLD?"}
+  N39 -->|yes| N40["40 couponDiscount = min(20%, 100)"]
+  N39 -->|no| N43
+  N40 --> N43
+  N36 -->|FREESHIP| N41["41 freeShip = true"]
+  N41 --> N43
+  N36 -->|other| N42["42 throw IllegalArgumentException"]
+  N42 --> N50(["50 Exceptional exit"])
+  N43 --> N44["44 discountedSubtotal = subtotal - discount"]
+  N44 --> N45{"45 subtotal == 0?"}
+  N45 -->|yes| N46["46 discountFactor = 1"]
+  N45 -->|no| N47["47 discountFactor = discounted / subtotal"]
+  N46 --> N48["48 calculate scaled tax"]
+  N47 --> N48
+  N48 --> N49{"49 freeShip?"}
+  N49 -->|yes| N52["52 shipping = 0"]
+  N49 -->|no| N51{"51 discountedSubtotal >= 200?"}
+  N51 -->|yes| N53{"53 express?"}
+  N53 -->|yes| N54["54 shipping = 15"]
+  N53 -->|no| N55["55 shipping = 0"]
+  N51 -->|no| N56{"56 express?"}
+  N56 -->|yes| N57["57 shipping = 25"]
+  N56 -->|no| N58["58 shipping = 10"]
+  N52 --> N59["59 round amounts and build PriceBreakdown"]
+  N54 --> N59
+  N55 --> N59
+  N57 --> N59
+  N58 --> N59
+  N59 --> N60(["60 Normal exit"])
+  N04 --> N50

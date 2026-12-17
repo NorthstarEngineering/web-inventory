@@ -1,0 +1,7 @@
+
+price: 27 traced calls; executed-path matrix 27x89; exact rank 27
+luhn: 12 traced calls; executed-path matrix 12x26; exact rank 8
+brand: 23 traced calls; executed-path matrix 23x40; exact rank 16
+encode: 9 traced calls; executed-path matrix 9x24; exact rank 7
+decode: 16 traced calls; executed-path matrix 16x33; exact rank 12
+

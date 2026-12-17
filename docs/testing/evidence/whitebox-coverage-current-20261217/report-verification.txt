@@ -1,0 +1,10 @@
+JaCoCo INSTRUCTION: 1083/1083 (100.00%)
+JaCoCo BRANCH: 203/203 (100.00%)
+JaCoCo LINE: 226/226 (100.00%)
+JaCoCo COMPLEXITY: 135/135 (100.00%)
+JaCoCo METHOD: 30/30 (100.00%)
+JaCoCo CLASS: 10/10 (100.00%)
+PIT partial=true total=191 killed=188 survived=3
+SURVIVED CardValidator.java isLuhnValid line 28 org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator changed conditional boundary
+SURVIVED CardValidator.java isLuhnValid line 32 org.pitest.mutationtest.engine.gregor.mutators.MathMutator Replaced integer addition with subtraction
+SURVIVED DateUtil.java daysBetween line 48 org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator changed conditional boundary

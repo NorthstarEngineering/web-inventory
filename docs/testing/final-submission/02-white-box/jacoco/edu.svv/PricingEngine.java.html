@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PricingEngine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">white-box-assignment</a> &gt; <a href="index.source.html" class="el_package">edu.svv</a> &gt; <span class="el_source">PricingEngine.java</span></div><h1>PricingEngine.java</h1><pre class="source lang-java linenums">package edu.svv;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+
+/**
+ * RECONSTRUCTED PRODUCTION CLASS (not original instructor-provided source code).
+ * Reconstructed faithfully from docs/ASSIGNMENT.md Section 3.1.
+ */
+<span class="nc" id="L11">public class PricingEngine {</span>
+
+<span class="fc" id="L13">    public enum CustomerTier {</span>
+<span class="fc" id="L14">        STANDARD, SILVER, GOLD</span>
+    }
+
+<span class="fc" id="L17">    public record LineItem(int quantity, double unitPrice, boolean taxExempt) {}</span>
+
+<span class="fc" id="L19">    public record PriceBreakdown(</span>
+            double subtotal,
+            double discount,
+            double tax,
+            double shipping,
+            double total
+    ) {}
+
+    public static PriceBreakdown price(
+            List&lt;LineItem&gt; items,
+            CustomerTier tier,
+            String coupon,
+            String region,
+            boolean express) {
+
+<span class="fc bfc" id="L34" title="All 6 branches covered.">        if (items == null || items.isEmpty() || tier == null) {</span>
+<span class="fc" id="L35">            throw new IllegalArgumentException(&quot;Items and tier must be non-null and non-empty&quot;);</span>
+        }
+
+<span class="fc" id="L38">        double rate = taxRate(region);</span>
+
+<span class="fc" id="L40">        double subtotal = 0.0;</span>
+<span class="fc" id="L41">        double taxableSubtotal = 0.0;</span>
+
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        for (LineItem item : items) {</span>
+<span class="fc bfc" id="L44" title="All 6 branches covered.">            if (item == null || item.quantity() &lt;= 0 || item.unitPrice() &lt; 0) {</span>
+<span class="fc" id="L45">                throw new IllegalArgumentException(&quot;Invalid line item&quot;);</span>
+            }
+<span class="fc" id="L47">            double rawLine = item.quantity() * item.unitPrice();</span>
+            double bulkRate;
+<span class="fc bfc" id="L49" title="All 2 branches covered.">            if (item.quantity() &gt;= 100) {</span>
+<span class="fc" id="L50">                bulkRate = 0.15;</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">            } else if (item.quantity() &gt;= 50) {</span>
+<span class="fc" id="L52">                bulkRate = 0.10;</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">            } else if (item.quantity() &gt;= 10) {</span>
+<span class="fc" id="L54">                bulkRate = 0.05;</span>
+            } else {
+<span class="fc" id="L56">                bulkRate = 0.0;</span>
+            }
+<span class="fc" id="L58">            double lineTotal = rawLine * (1.0 - bulkRate);</span>
+<span class="fc" id="L59">            subtotal += lineTotal;</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">            if (!item.taxExempt()) {</span>
+<span class="fc" id="L61">                taxableSubtotal += lineTotal;</span>
+            }
+<span class="fc" id="L63">        }</span>
+
+<span class="fc" id="L65">        double tierDiscount = 0.0;</span>
+<span class="fc bfc" id="L66" title="All 4 branches covered.">        if (tier == CustomerTier.GOLD &amp;&amp; subtotal &gt;= 50.0) {</span>
+<span class="fc" id="L67">            tierDiscount = subtotal * 0.10;</span>
+<span class="fc bfc" id="L68" title="All 4 branches covered.">        } else if (tier == CustomerTier.SILVER &amp;&amp; subtotal &gt;= 100.0) {</span>
+<span class="fc" id="L69">            tierDiscount = subtotal * 0.05;</span>
+        }
+
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        String normalizedCoupon = (coupon == null) ? &quot;&quot; : coupon.trim().toUpperCase();</span>
+<span class="fc" id="L73">        double couponDiscount = 0.0;</span>
+<span class="fc" id="L74">        boolean freeShip = false;</span>
+
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (!normalizedCoupon.isEmpty()) {</span>
+<span class="fc bfc" id="L77" title="All 4 branches covered.">            switch (normalizedCoupon) {</span>
+                case &quot;SAVE10&quot; -&gt; {
+<span class="fc bfc" id="L79" title="All 2 branches covered.">                    if (subtotal &gt;= 50.0) {</span>
+<span class="fc" id="L80">                        couponDiscount = 10.0;</span>
+                    }
+                }
+                case &quot;PCT20&quot; -&gt; {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">                    if (tier != CustomerTier.GOLD) {</span>
+<span class="fc" id="L85">                        couponDiscount = Math.min(subtotal * 0.20, 100.0);</span>
+                    }
+                }
+<span class="fc" id="L88">                case &quot;FREESHIP&quot; -&gt; freeShip = true;</span>
+<span class="fc" id="L89">                default -&gt; throw new IllegalArgumentException(&quot;Unknown coupon: &quot; + coupon);</span>
+            }
+        }
+
+<span class="fc" id="L93">        double totalDiscount = Math.min(tierDiscount + couponDiscount, subtotal * 0.25);</span>
+<span class="fc" id="L94">        double discountedSubtotal = subtotal - totalDiscount;</span>
+
+<span class="fc bfc" id="L96" title="All 2 branches covered.">        double discountFactor = (subtotal == 0.0) ? 1.0 : (discountedSubtotal / subtotal);</span>
+<span class="fc" id="L97">        double tax = taxableSubtotal * discountFactor * rate;</span>
+
+        double shipping;
+<span class="fc bfc" id="L100" title="All 2 branches covered.">        if (freeShip) {</span>
+<span class="fc" id="L101">            shipping = 0.0;</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        } else if (discountedSubtotal &gt;= 200.0) {</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">            shipping = express ? 15.0 : 0.0;</span>
+        } else {
+<span class="fc bfc" id="L105" title="All 2 branches covered.">            shipping = express ? 25.0 : 10.0;</span>
+        }
+
+<span class="fc" id="L108">        double rSubtotal = round2(subtotal);</span>
+<span class="fc" id="L109">        double rDiscount = round2(totalDiscount);</span>
+<span class="fc" id="L110">        double rTax = round2(tax);</span>
+<span class="fc" id="L111">        double rShipping = round2(shipping);</span>
+<span class="fc" id="L112">        double rTotal = round2(discountedSubtotal + tax + shipping);</span>
+
+<span class="fc" id="L114">        return new PriceBreakdown(rSubtotal, rDiscount, rTax, rShipping, rTotal);</span>
+    }
+
+    public static double taxRate(String region) {
+<span class="fc bfc" id="L118" title="All 2 branches covered.">        if (region == null) {</span>
+<span class="fc" id="L119">            throw new IllegalArgumentException(&quot;Region must not be null&quot;);</span>
+        }
+<span class="fc bfc" id="L121" title="All 5 branches covered.">        return switch (region.trim().toUpperCase()) {</span>
+<span class="fc" id="L122">            case &quot;EU&quot; -&gt; 0.20;</span>
+<span class="fc" id="L123">            case &quot;US-CA&quot; -&gt; 0.0825;</span>
+<span class="fc" id="L124">            case &quot;US-OR&quot; -&gt; 0.0;</span>
+<span class="fc" id="L125">            case &quot;EG&quot; -&gt; 0.14;</span>
+<span class="fc" id="L126">            default -&gt; throw new IllegalArgumentException(&quot;Unknown region: &quot; + region);</span>
+        };
+    }
+
+    private static double round2(double value) {
+<span class="fc" id="L131">        return BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP).doubleValue();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,16 @@
+PricingEngine.price: 29 independent executed path vectors
+CardValidator.isLuhnValid: 8 independent executed path vectors
+CardValidator.detectBrand: 16 independent executed path vectors
+RunLengthCodec.encode: 7 independent executed path vectors
+RunLengthCodec.decode: 12 independent executed path vectors
+Exact rational verification of current source CFGs and executed route vectors
+PricingEngine.price: N=61 E=89 V=30; PASS routes=29 exact rank=29
+PricingEngine.taxRate: N=11 E=15 V=6; PASS routes=6 exact rank=6
+PricingEngine.round2: N=6 E=4 V=0; PASS routes=1 exact rank=1
+Traceback (most recent call last):
+  File "D:\Restaurant-Inventory-Branches-Management-system\scripts\verify_basis_path_traceability.py", line 108, in <module>
+    main()
+    ~~~~^^
+  File "D:\Restaurant-Inventory-Branches-Management-system\scripts\verify_basis_path_traceability.py", line 99, in main
+    raise RuntimeError(f"{method}: executed vector rank exceeds structural complexity")
+RuntimeError: PricingEngine.round2: executed vector rank exceeds structural complexity

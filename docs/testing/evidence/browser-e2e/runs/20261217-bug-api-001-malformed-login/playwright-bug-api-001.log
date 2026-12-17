@@ -1,0 +1,37 @@
+
+> apex-inventory-web@0.1.0 test:e2e
+> playwright test --grep BUG-API-001
+
+
+Running 1 test using 1 worker
+
+(node:56240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 e2e\application.spec.js:234:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 (62ms)
+
+
+  1) e2e\application.spec.js:234:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 
+
+    TypeError: response.allHeaders is not a function
+
+      243 |     requestBody: '{"email":',
+      244 |     responseStatus: response.status(),
+    > 245 |     responseHeaders: await response.allHeaders(),
+          |                                     ^
+      246 |     responseBody: await response.text(),
+      247 |   };
+      248 |   await testInfo.attach('malformed-login-json-response.json', {
+        at D:\Restaurant-Inventory-Branches-Management-system\frontend\e2e\application.spec.js:245:37
+
+    Error Context: ..\docs\testing\evidence\browser-e2e\runs\20261217-bug-api-001-malformed-login\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\testing\evidence\browser-e2e\runs\20261217-bug-api-001-malformed-login\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\docs\testing\evidence\browser-e2e\runs\20261217-bug-api-001-malformed-login\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\application.spec.js:234:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 

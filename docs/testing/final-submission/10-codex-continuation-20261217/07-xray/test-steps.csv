@@ -1,0 +1,180 @@
+﻿Test Case ID,Step Number,Action,Expected Result
+TC-DBSUP-001,1,Build DatabaseTarget for inventory and notifications.,Both targets are accepted without embedding credentials in URL.
+TC-DBSUP-001,2,Validate URL and username.,Both targets are accepted without embedding credentials in URL.
+TC-DBSUP-002,1,Pass non-canonical database URL.,Validation rejects non-canonical database target.
+TC-DBSUP-002,2,Assert IllegalArgumentException.,Validation rejects non-canonical database target.
+TC-DBSUP-003,1,Pass URL containing userinfo.,Embedded credentials are rejected.
+TC-DBSUP-003,2,Assert rejection.,Embedded credentials are rejected.
+TC-DBSUP-004,1,Pass non-Postgres and malformed URLs.,Both invalid URLs are rejected.
+TC-DBSUP-004,2,Assert rejection.,Both invalid URLs are rejected.
+TC-DBSUP-005,1,Invoke database name verification helper.,Matching name passes; mismatch throws.
+TC-DBSUP-005,2,Compare expected vs actual.,Matching name passes; mismatch throws.
+TC-DBINT-001,1,Run both Flyway migrations on inventory_db.,Inventory tables exist only in public; notification tables exist only in notification.
+TC-DBINT-001,2,Query information_schema.tables.,Inventory tables exist only in public; notification tables exist only in notification.
+TC-DBINT-002,1,Connect as notification_app and query public.users.,Both cross-schema queries fail with permission denied.
+TC-DBINT-002,2,Connect as inventory_app and query notification.notifications.,Both cross-schema queries fail with permission denied.
+TC-DBINT-003,1,Insert duplicate product SKU.,Both fail with PostgreSQL constraint violations.
+TC-DBINT-003,2,Insert negative branch_inventory quantity.,Both fail with PostgreSQL constraint violations.
+TC-DBINT-004,1,Migrate V1->V3.,MAIN branch rows and memberships created without data loss.
+TC-DBINT-004,2,Inspect branch_inventory and branch_memberships.,MAIN branch rows and memberships created without data loss.
+TC-DBINT-005,1,Check roles table.,Roles exist; duplicate email rejected.
+TC-DBINT-005,2,Insert duplicate email differing only in case.,Roles exist; duplicate email rejected.
+TC-DBINT-006,1,Insert duplicate notification row.,Duplicate rejected; read/resolve remain independent.
+TC-DBINT-006,2,Toggle is_read without changing is_resolved.,Duplicate rejected; read/resolve remain independent.
+TC-DBINT-007,1,Query FK constraints in notification schema.,No cross-schema FK exists.
+TC-DBINT-007,2,Verify zero FKs to public.users.,No cross-schema FK exists.
+TC-UNIT-001,1,Call login().,Authenticated profile returned without password hash.
+TC-UNIT-001,2,Verify returned profile & JWT.,Authenticated profile returned without password hash.
+TC-UNIT-002,1,Login with missing user.,Identical error returned (no user enumeration).
+TC-UNIT-002,2,Login with wrong password.,Identical error returned (no user enumeration).
+TC-UNIT-003,1,Call login().,Login rejected for disabled account.
+TC-UNIT-003,2,Assert rejection.,Login rejected for disabled account.
+TC-UNIT-004,1,Call login() with blank fields.,Rejected before DB lookup.
+TC-UNIT-004,2,Assert validation error.,Rejected before DB lookup.
+TC-UNIT-005,1,Parse keys.,Keys loaded and matched.
+TC-UNIT-005,2,Assert keypair match.,Keys loaded and matched.
+TC-UNIT-006,1,Load mismatched pair.,Mismatched keypair rejected.
+TC-UNIT-006,2,Assert exception.,Mismatched keypair rejected.
+TC-UNIT-007,1,Load 1024-bit key.,Weak key rejected.
+TC-UNIT-007,2,Assert rejection.,Weak key rejected.
+TC-UNIT-008,1,Issue token.,"RS256 JWT has iss, sub, roles, aud, exp."
+TC-UNIT-008,2,Decode & inspect claims.,"RS256 JWT has iss, sub, roles, aud, exp."
+TC-UNIT-009,1,Configure invalid lifetime.,Rejected.
+TC-UNIT-009,2,Assert exception.,Rejected.
+TC-UNIT-010,1,Validate config.,Rejected.
+TC-UNIT-010,2,Assert rejection.,Rejected.
+TC-UNIT-011,1,Bind settings.,Settings bound.
+TC-UNIT-011,2,Verify URL/username/password.,Settings bound.
+TC-UNIT-012,1,Bind notification URL to Inventory.,Rejected.
+TC-UNIT-012,2,Assert rejection.,Rejected.
+TC-UNIT-013,1,Omit required fields.,Rejected.
+TC-UNIT-013,2,Assert rejection.,Rejected.
+TC-UNIT-014,1,Validate/normalize.,"Upper-cased code, trimmed name, empty address allowed."
+TC-UNIT-014,2,Check output.,"Upper-cased code, trimmed name, empty address allowed."
+TC-UNIT-015,1,Validate invalid inputs.,Rejected.
+TC-UNIT-015,2,Assert rejection.,Rejected.
+TC-UNIT-016,1,Validate assignment list.,Rejected.
+TC-UNIT-016,2,Assert rejection.,Rejected.
+TC-UNIT-017,1,Request branch B details.,Concealed as 404 Not Found.
+TC-UNIT-017,2,Assert NotFoundException.,Concealed as 404 Not Found.
+TC-UNIT-018,1,Replace memberships with empty list.,Rejected.
+TC-UNIT-018,2,Assert rejection.,Rejected.
+TC-UNIT-019,1,Attempt replacement.,Rejected atomically.
+TC-UNIT-019,2,Verify existing memberships untouched.,Rejected atomically.
+TC-UNIT-020,1,Normalize product input.,"Trimmed name, uppercase SKU."
+TC-UNIT-020,2,Inspect values.,"Trimmed name, uppercase SKU."
+TC-UNIT-021,1,Validate invalid strings.,Rejected.
+TC-UNIT-021,2,Assert rejection.,Rejected.
+TC-UNIT-022,1,Validate prices.,Validates >= 0 and scale <= 2.
+TC-UNIT-022,2,Assert rejection of invalid.,Validates >= 0 and scale <= 2.
+TC-UNIT-023,1,Call minimumQuantity() with valid & invalid values.,Valid accepted; negative or >3 decimals rejected.
+TC-UNIT-024,1,Validate optional text & IDs.,Passed.
+TC-UNIT-024,2,Assert expected behavior.,Passed.
+TC-UNIT-025,1,Compute signed delta.,Signs computed accurately.
+TC-UNIT-025,2,Verify signs.,Signs computed accurately.
+TC-UNIT-026,1,Validate movement quantities.,Rejected.
+TC-UNIT-026,2,Assert rejection.,Rejected.
+TC-UNIT-027,1,Apply delta.,Negative inventory rejected.
+TC-UNIT-027,2,Assert rejection.,Negative inventory rejected.
+TC-UNIT-028,1,Classify status.,Classification exact; blank reason rejected.
+TC-UNIT-028,2,Validate adjustment without reason.,Classification exact; blank reason rejected.
+TC-UNIT-029,1,Compute delay per attempt.,Exponential backoff capped properly.
+TC-UNIT-029,2,Verify exponential growth and cap.,Exponential backoff capped properly.
+TC-UNIT-030,1,Pass attempt=0.,Rejected.
+TC-UNIT-030,2,Assert IllegalArgumentException.,Rejected.
+TC-UNIT-031,1,Pass invalid days/bucket.,Rejected.
+TC-UNIT-031,2,Assert rejection.,Rejected.
+TC-UNIT-032,1,Call createUser().,Password encoded with {bcrypt}; role & branches saved.
+TC-UNIT-032,2,Verify BCrypt hash and memberships.,Password encoded with {bcrypt}; role & branches saved.
+TC-UNIT-033,1,Call createUser().,Rejected.
+TC-UNIT-033,2,Assert validation failure.,Rejected.
+TC-UNIT-034,1,Attempt self-demotion or disable.,Blocked.
+TC-UNIT-034,2,Assert rejection.,Blocked.
+TC-HTTP-001,1,POST /auth/login.,200 OK with JWT; role endpoints enforce permissions.
+TC-HTTP-001,2,Call protected endpoints with Bearer token.,200 OK with JWT; role endpoints enforce permissions.
+TC-HTTP-002,1,Claim from 2 workers.,Single exclusive claim; retry counter incremented.
+TC-HTTP-002,2,Fail first invocation.,Single exclusive claim; retry counter incremented.
+TC-HTTP-002,3,Retry.,Single exclusive claim; retry counter incremented.
+TC-HTTP-003,1,GET OIDC & JWKS endpoints.,Only public modulus/exponent exposed; no private key.
+TC-HTTP-003,2,Inspect JWK fields.,Only public modulus/exponent exposed; no private key.
+TC-HTTP-004,1,Call /api/v1/branches without/with bad token.,401 Unauthorized returned.
+TC-HTTP-005,1,Send request with wrong-aud JWT.,401 Unauthorized returned.
+TC-HTTP-006,1,POST /products as staff.,403 Forbidden returned.
+TC-HTTP-007,1,POST /auth/login for all 3 cases.,401 returned consistently.
+TC-HTTP-008,1,GET /branches and GET /branches/{B}.,Only branch A listed; branch B returns 404.
+TC-HTTP-009,1,POST /branches as manager (403) then admin (201).,Role check enforced.
+TC-HTTP-010,1,PUT assignments with invalid ID.,400/404 returned; original memberships intact.
+TC-HTTP-010,2,Query existing memberships.,400/404 returned; original memberships intact.
+TC-HTTP-011,1,GET /branches as admin vs staff.,Admin sees all; staff sees assigned active only.
+TC-HTTP-012,1,Create category & product.,Branch-specific quantities projected.
+TC-HTTP-012,2,GET /products with X-Branch-Id.,Branch-specific quantities projected.
+TC-HTTP-013,1,Perform stock ops.,Outbox event created on threshold; rollback leaves zero partial state.
+TC-HTTP-013,2,Trigger rollback on failure.,Outbox event created on threshold; rollback leaves zero partial state.
+TC-HTTP-014,1,Launch 2 parallel STOCK_OUT=4 requests.,Exactly 1 succeeds (qty=1) and 1 fails (409/422).
+TC-HTTP-015,1,GET /dashboard/summary and /reports.,Calculations exact; staff denied /reports.
+TC-HTTP-016,1,Create user as admin.,Provisioned user logs in; manager gets 403.
+TC-HTTP-016,2,Login as new user.,Provisioned user logs in; manager gets 403.
+TC-HTTP-016,3,Deny manager.,Provisioned user logs in; manager gets 403.
+TC-HTTP-017,1,Run 2 parallel requests demoting admins.,At least 1 active admin always remains.
+TC-HTTP-018,1,GET /auth/me.,Display name updated; password changed & verified.
+TC-HTTP-018,2,PATCH /auth/me.,Display name updated; password changed & verified.
+TC-HTTP-018,3,POST /auth/change-password.,Display name updated; password changed & verified.
+TC-HTTP-018,4,Login with new password.,Display name updated; password changed & verified.
+TC-HTTP-019,1,Create product with minimumQuantity=5.,Statuses transition accurately and persist per branch.
+TC-HTTP-019,2,STOCK_IN 10 -> IN_STOCK.,Statuses transition accurately and persist per branch.
+TC-HTTP-019,3,STOCK_OUT 6 -> LOW_STOCK.,Statuses transition accurately and persist per branch.
+TC-HTTP-019,4,STOCK_OUT 4 -> OUT_OF_STOCK.,Statuses transition accurately and persist per branch.
+TC-NOTIF-001,1,Build DataSource.,Targets inventory_db with notification schema.
+TC-NOTIF-001,2,Check currentSchema=notification.,Targets inventory_db with notification schema.
+TC-NOTIF-002,1,Pass wrong DB name / blank password.,Rejected.
+TC-NOTIF-002,2,Assert rejection.,Rejected.
+TC-NOTIF-003,1,Convert settings to string/log.,Password redacted.
+TC-NOTIF-003,2,Assert password absent.,Password redacted.
+TC-NOTIF-004,1,Build notification titles.,Distinct readable titles generated.
+TC-NOTIF-004,2,Verify readable copy.,Distinct readable titles generated.
+TC-NOTIF-005,1,Validate event fields.,Rejected.
+TC-NOTIF-005,2,Assert rejection.,Rejected.
+TC-NOTIF-006,1,Validate event.,Duplicates removed.
+TC-NOTIF-006,2,Verify deduplicated recipient list.,Duplicates removed.
+TC-NOTIF-007,1,Process event twice.,Only 1 notification per recipient; user isolation & read/resolve verified.
+TC-NOTIF-007,2,Query /api/notifications per user.,Only 1 notification per recipient; user isolation & read/resolve verified.
+TC-NOTIF-007,3,Mark read & resolve.,Only 1 notification per recipient; user isolation & read/resolve verified.
+TC-FE-001,1,Render App.,Dashboard rendered with user session.
+TC-FE-001,2,Submit login form.,Dashboard rendered with user session.
+TC-FE-001,3,Assert fetch & dashboard.,Dashboard rendered with user session.
+TC-FE-002,1,Open Notifications.,Calls /api/notifications with Bearer JWT.
+TC-FE-002,2,Inspect fetch URL & headers.,Calls /api/notifications with Bearer JWT.
+TC-FE-003,1,Switch branch.,X-Branch-Id matches selected branch.
+TC-FE-003,2,Trigger Inventory fetch.,X-Branch-Id matches selected branch.
+TC-FE-003,3,Check header.,X-Branch-Id matches selected branch.
+TC-FE-004,1,Navigate to /reports.,Live report figures displayed.
+TC-FE-004,2,Verify rendered KPIs & tables.,Live report figures displayed.
+TC-FE-005,1,Open Users.,POST /admin/users called with branchIds.
+TC-FE-005,2,Fill create user form.,POST /admin/users called with branchIds.
+TC-FE-005,3,Submit.,POST /admin/users called with branchIds.
+TC-FE-006,1,Click profile link -> /profile.,PATCH /auth/me & POST /auth/change-password succeed.
+TC-FE-006,2,Save name.,PATCH /auth/me & POST /auth/change-password succeed.
+TC-FE-006,3,Submit password change.,PATCH /auth/me & POST /auth/change-password succeed.
+TC-FE-007,1,Create product with price & minQty.,OUT_OF_STOCK badge and branch name displayed.
+TC-FE-007,2,"Open StockOperations, pick branch, deplete stock.",OUT_OF_STOCK badge and branch name displayed.
+TC-E2E-001,1,POST /auth/login.,JWT received.
+TC-E2E-001,2,Assert 200 & accessToken.,JWT received.
+TC-E2E-002,1,GET /auth/me.,Display name updated & restored.
+TC-E2E-002,2,PATCH /auth/me.,Display name updated & restored.
+TC-E2E-002,3,Restore original name.,Display name updated & restored.
+TC-E2E-003,1,POST /auth/change-password.,Password lifecycle verified end-to-end.
+TC-E2E-003,2,Login old (401).,Password lifecycle verified end-to-end.
+TC-E2E-003,3,Login new (200).,Password lifecycle verified end-to-end.
+TC-E2E-003,4,Restore.,Password lifecycle verified end-to-end.
+TC-E2E-004,1,GET /branches.,MAIN branch selected.
+TC-E2E-004,2,Locate MAIN branch ID.,MAIN branch selected.
+TC-E2E-005,1,POST /categories.,201 Created with price=24.5 & min=5.
+TC-E2E-005,2,POST /products with X-Branch-Id.,201 Created with price=24.5 & min=5.
+TC-E2E-006,1,STOCK_IN 10.,All 3 status transitions returned accurately.
+TC-E2E-006,2,STOCK_OUT 6.,All 3 status transitions returned accurately.
+TC-E2E-006,3,STOCK_OUT 4.,All 3 status transitions returned accurately.
+TC-E2E-007,1,Poll /api/notifications.,Alert delivered to notification.notifications and marked read/resolved.
+TC-E2E-007,2,PATCH /read.,Alert delivered to notification.notifications and marked read/resolved.
+TC-E2E-007,3,PATCH /resolve.,Alert delivered to notification.notifications and marked read/resolved.
+TC-E2E-008,1,GET /dashboard/summary.,Both endpoints reflect live OUT_OF_STOCK state.
+TC-E2E-008,2,GET /reports.,Both endpoints reflect live OUT_OF_STOCK state.

@@ -1,0 +1,13 @@
+
+> apex-inventory-web@0.1.0 test
+> vitest run --exclude e2e/** --run
+
+
+ RUN  v5.1.2 D:/Restaurant-Inventory-Branches-Management-system/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:31:12
+   Duration  3.95s (environment 59%, tests 22%, import 16%, transform 2%)
+

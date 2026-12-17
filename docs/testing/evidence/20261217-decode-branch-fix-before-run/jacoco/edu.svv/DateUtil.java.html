@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DateUtil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">white-box-assignment</a> &gt; <a href="index.source.html" class="el_package">edu.svv</a> &gt; <span class="el_source">DateUtil.java</span></div><h1>DateUtil.java</h1><pre class="source lang-java linenums">package edu.svv;
+
+/**
+ * RECONSTRUCTED PRODUCTION CLASS (not original instructor-provided source code).
+ * Reconstructed faithfully from docs/ASSIGNMENT.md Section 3.3.
+ */
+<span class="nc" id="L7">public class DateUtil {</span>
+
+    public static boolean isLeapYear(int year) {
+<span class="fc bfc" id="L10" title="All 2 branches covered.">        if (year &lt; 1) {</span>
+<span class="fc" id="L11">            throw new IllegalArgumentException(&quot;Year must be &gt;= 1&quot;);</span>
+        }
+<span class="fc bfc" id="L13" title="All 6 branches covered.">        return (year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0);</span>
+    }
+
+    public static int daysInMonth(int year, int month) {
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        if (year &lt; 1) {</span>
+<span class="fc" id="L18">            throw new IllegalArgumentException(&quot;Year must be &gt;= 1&quot;);</span>
+        }
+<span class="fc bfc" id="L20" title="All 4 branches covered.">        return switch (month) {</span>
+<span class="fc" id="L21">            case 1, 3, 5, 7, 8, 10, 12 -&gt; 31;</span>
+<span class="fc" id="L22">            case 4, 6, 9, 11 -&gt; 30;</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">            case 2 -&gt; isLeapYear(year) ? 29 : 28;</span>
+<span class="fc" id="L24">            default -&gt; throw new IllegalArgumentException(&quot;Invalid month: &quot; + month);</span>
+        };
+    }
+
+    public static int dayOfYear(int year, int month, int day) {
+<span class="fc" id="L29">        int dim = daysInMonth(year, month);</span>
+<span class="fc bfc" id="L30" title="All 4 branches covered.">        if (day &lt; 1 || day &gt; dim) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;Invalid day: &quot; + day);</span>
+        }
+<span class="fc" id="L33">        int total = day;</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        for (int m = 1; m &lt; month; m++) {</span>
+<span class="fc" id="L35">            total += daysInMonth(year, m);</span>
+        }
+<span class="fc" id="L37">        return total;</span>
+    }
+
+    public static int daysBetween(int y1, int m1, int d1, int y2, int m2, int d2) {
+<span class="fc" id="L41">        int day1 = dayOfYear(y1, m1, d1);</span>
+<span class="fc" id="L42">        int day2 = dayOfYear(y2, m2, d2);</span>
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (y1 == y2) {</span>
+<span class="fc" id="L45">            return Math.abs(day2 - day1);</span>
+        }
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (y1 &gt; y2) {</span>
+<span class="fc" id="L49">            int ty = y1, tm = m1, td = d1;</span>
+<span class="fc" id="L50">            y1 = y2; m1 = m2; d1 = d2;</span>
+<span class="fc" id="L51">            y2 = ty; m2 = tm; d2 = td;</span>
+<span class="fc" id="L52">            int tday = day1;</span>
+<span class="fc" id="L53">            day1 = day2;</span>
+<span class="fc" id="L54">            day2 = tday;</span>
+        }
+
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        int days = (isLeapYear(y1) ? 366 : 365) - day1;</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        for (int y = y1 + 1; y &lt; y2; y++) {</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">            days += isLeapYear(y) ? 366 : 365;</span>
+        }
+<span class="fc" id="L61">        days += day2;</span>
+<span class="fc" id="L62">        return days;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+white-box-assignment,edu.svv,DateUtil,3,163,0,32,1,33,1,21,1,4
+white-box-assignment,edu.svv,CardValidator,3,176,0,52,1,38,1,30,1,4
+white-box-assignment,edu.svv,RunLengthCodec,9,184,1,37,2,48,2,20,1,2
+white-box-assignment,edu.svv,PricingEngine,3,283,0,59,1,61,1,35,1,3
+white-box-assignment,edu.svv,PricingEngine.PriceBreakdown,0,18,0,0,0,1,0,1,0,1
+white-box-assignment,edu.svv,OrderStateMachine.State,0,45,0,0,0,2,0,1,0,1
+white-box-assignment,edu.svv,PricingEngine.CustomerTier,0,21,0,0,0,2,0,1,0,1
+white-box-assignment,edu.svv,CardValidator.CardBrand,0,27,0,0,0,2,0,1,0,1
+white-box-assignment,edu.svv,OrderStateMachine,0,146,0,24,0,35,0,20,0,8
+white-box-assignment,edu.svv,PricingEngine.LineItem,0,12,0,0,0,1,0,1,0,1

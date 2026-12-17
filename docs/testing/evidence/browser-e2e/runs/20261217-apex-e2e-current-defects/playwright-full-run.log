@@ -1,0 +1,111 @@
+
+> apex-inventory-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 12 tests using 1 worker
+
+(node:42944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   1 e2e\application.spec.js:47:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-001 — login through Vite proxy and render dashboard
+  -   2 e2e\application.spec.js:54:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-002 — update profile name and restore original value
+  -   3 e2e\application.spec.js:72:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-003 — change password, reject old password, re-login and restore
+  -   4 e2e\application.spec.js:117:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-004 — select MAIN branch and verify branch scope persists
+  -   5 e2e\application.spec.js:130:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-005 — create category/product with threshold and verify it in UI
+  -   6 e2e\application.spec.js:151:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-006 — execute stock-in/out transitions and verify movement history
+  -   7 e2e\application.spec.js:174:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-007 — observe outbox notification and mark read/resolved
+  -   8 e2e\application.spec.js:194:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-008 — dashboard and reports reflect the depleted product
+  ok  9 e2e\application.spec.js:212:1 › invalid login displays an error and leaves the user unauthenticated (9.3s)
+  ok 10 e2e\application.spec.js:223:1 › anonymous protected-page navigation redirects to login and API access is rejected (5.5s)
+  x  11 e2e\application.spec.js:234:1 › BUG-WEB-001 — login page identifies the Apex Inventory product (9.8s)
+(node:66348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 e2e\application.spec.js:241:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 (119ms)
+
+
+  1) e2e\application.spec.js:234:1 › BUG-WEB-001 — login page identifies the Apex Inventory product 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Timeout: 5000ms
+    - Expected substring  - 1
+    + Received string     + 6
+
+    - Apex Inventory
+    +
+    +     POSHINKI INVENTORY SYSTEM · ENTERPRISE IMSWelcome backSign in to your inventory workspace.Email addressPasswordSign in to workspaceAccess is managed by your system administrator.
+    +     
+    +   
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" locator('body') with timeout 5000ms
+      - waiting for locator('body')
+        14 × locator resolved to <body>…</body>
+           - unexpected value "
+        POSHINKI INVENTORY SYSTEM · ENTERPRISE IMSWelcome backSign in to your inventory workspace.Email addressPasswordSign in to workspaceAccess is managed by your system administrator.
+        
+      
+    
+    "
+
+
+      236 |   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+      237 |   await page.screenshot({ path: testInfo.outputPath('login-product-brand.png'), fullPage: true });
+    > 238 |   await expect(page.locator('body')).toContainText('Apex Inventory');
+          |                                      ^
+      239 | });
+      240 |
+      241 | test('BUG-API-001 — malformed JSON to public login should return HTTP 400', async ({ request }, testInfo) => {
+        at D:\Restaurant-Inventory-Branches-Management-system\frontend\e2e\application.spec.js:238:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e\application.spec.js:241:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+      257 |     contentType: 'application/json',
+      258 |   });
+    > 259 |   expect(response.status()).toBe(400);
+          |                             ^
+      260 | });
+      261 |
+        at D:\Restaurant-Inventory-Branches-Management-system\frontend\e2e\application.spec.js:259:29
+
+    Error Context: ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-e2e-current-defects\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e\application.spec.js:234:1 › BUG-WEB-001 — login page identifies the Apex Inventory product ─
+    e2e\application.spec.js:241:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 
+  8 skipped
+  2 passed (30.7s)

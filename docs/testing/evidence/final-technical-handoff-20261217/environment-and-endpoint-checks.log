@@ -1,0 +1,25 @@
+Command: java -version
+openjdk version "21.0.11" 2026-04-21 LTS
+OpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)
+Command: .\mvnw.cmd -version
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: C:\Users\myfin\.m2\wrapper\dists\apache-maven-3.10.2\029671b4cede4cdd1ecdf50317a87c5a891b68e78ab1d012b4086b815835387d
+Java version: 21.0.11, vendor: Microsoft, runtime: C:\Users\myfin\.jdks\ms-21.0.11
+Default locale: en_US, platform encoding: UTF-8, time zone: Africa/Cairo
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+Command: node --version; npm --version; npm --prefix frontend exec playwright -- --version
+v24.12.0
+11.6.2
+Version 1.66.0
+Command: docker info --format '{{.ServerVersion}} {{.OSType}}'; docker context show
+29.8.0 linux
+desktop-linux
+E2E_EMAIL_PRESENT=False
+E2E_PASSWORD_PRESENT=False
+GET http://127.0.0.1:5173/ => 200
+GET http://127.0.0.1:8080/.well-known/jwks.json => 200
+GET http://127.0.0.1:8080/api/v1/branches => 401
+Listening port 5173 => 1 listener(s)
+Listening port 8080 => 1 listener(s)
+Listening port 5433 => 3 listener(s)

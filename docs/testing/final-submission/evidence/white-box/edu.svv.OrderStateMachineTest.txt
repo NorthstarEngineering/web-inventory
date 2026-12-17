@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: edu.svv.OrderStateMachineTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in edu.svv.OrderStateMachineTest

@@ -1,0 +1,14 @@
+
+> apex-inventory-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+(node:27772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e\application.spec.js:6:1 › invalid login displays an error and leaves the user unauthenticated (1.6s)
+  -  2 e2e\application.spec.js:16:1 › authenticated dashboard, navigation, refresh and logout
+
+  1 skipped
+  1 passed (2.6s)

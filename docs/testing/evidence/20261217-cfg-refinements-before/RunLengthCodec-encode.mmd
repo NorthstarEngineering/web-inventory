@@ -1,0 +1,22 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 input == null?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03{"3 input empty?"}
+  N03 -->|yes| N16["16 return empty string"]
+  N03 -->|no| N04["4 initialize builder, i=0, n=length"]
+  N04 --> N05{"5 i < n?"}
+  N05 -->|no| N17["17 return encoded string"]
+  N05 -->|yes| N06{"6 current char is digit?"}
+  N06 -->|yes| N02
+  N06 -->|no| N07["7 count=1"]
+  N07 --> N08{"8 i+count < n?"}
+  N08 -->|no| N12["12 append char and optional count"]
+  N08 -->|yes| N09{"9 next char == current char?"}
+  N09 -->|no| N12
+  N09 -->|yes| N10["10 count++"]
+  N10 --> N08
+  N12 --> N13["13 i += count"]
+  N13 --> N05
+  N16 --> N18(["18 Normal exit"])
+  N17 --> N18
+  N02 --> N19(["19 Exceptional exit"])

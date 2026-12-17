@@ -1,0 +1,4 @@
+Docker container identity at reproduction time
+Image ID: sha256:c0b70fdb09b4464e40cba3424d88fafd4aad9ba3643acbb3c8ccb8d81f19e057
+Container created: 2026-12-16T22:08:27.932400631Z
+Container: apex-inventory-service

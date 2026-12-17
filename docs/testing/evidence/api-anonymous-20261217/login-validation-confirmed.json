@@ -1,0 +1,22 @@
+[
+  {
+    "case": "empty-object",
+    "status": 400,
+    "bodyLength": 0
+  },
+  {
+    "case": "blank-email",
+    "status": 400,
+    "bodyLength": 0
+  },
+  {
+    "case": "missing-password",
+    "status": 400,
+    "bodyLength": 0
+  },
+  {
+    "case": "malformed-json",
+    "status": 401,
+    "bodyLength": 0
+  }
+]

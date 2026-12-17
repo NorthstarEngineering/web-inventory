@@ -1,0 +1,36 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01["1 normalize(raw)"]
+  N01 --> N02{"2 string empty?"}
+  N02 -->|yes| N30["30 return UNKNOWN"]
+  N02 -->|no| N03["3 i=0"]
+  N03 --> N04{"4 i < length?"}
+  N04 -->|no| N08["8 length = string length"]
+  N04 -->|yes| N05{"5 char at i is digit?"}
+  N05 -->|no| N30
+  N05 -->|yes| N06["6 i++"]
+  N06 --> N04
+  N08 --> N09{"9 starts with 4?"}
+  N09 -->|no| N13{"13 length == 16?"}
+  N09 -->|yes| N10{"10 length == 13?"}
+  N10 -->|yes| N11["11 return VISA"]
+  N10 -->|no| N12{"12 length == 16 or 19?"}
+  N12 -->|yes| N11
+  N12 -->|no| N13
+  N13 -->|yes| N14["14 parse two- and four-digit prefixes"]
+  N14 --> N15{"15 prefix 51..55?"}
+  N15 -->|yes| N16["16 return MASTERCARD"]
+  N15 -->|no| N17{"17 prefix 2221..2720?"}
+  N17 -->|yes| N16
+  N17 -->|no| N18{"18 length == 15?"}
+  N13 -->|no| N18
+  N18 -->|yes| N19{"19 starts with 34?"}
+  N19 -->|yes| N20["20 return AMEX"]
+  N19 -->|no| N21{"21 starts with 37?"}
+  N21 -->|yes| N20
+  N21 -->|no| N30
+  N18 -->|no| N30
+  N11 --> N31(["31 Normal exit"])
+  N16 --> N31
+  N20 --> N31
+  N30 --> N31
+  N01 -. null input .-> N32(["32 Exceptional exit"])

@@ -1,0 +1,59 @@
+npm run test:e2e
+
+> apex-inventory-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 15 tests using 1 worker
+
+(node:63088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   1 e2e\application.spec.js:47:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-001 — login through Vite proxy and render dashboard
+  -   2 e2e\application.spec.js:54:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-002 — update profile name and restore original value
+  -   3 e2e\application.spec.js:72:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-003 — change password, reject old password, re-login and restore
+  -   4 e2e\application.spec.js:117:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-004 — select MAIN branch and verify branch scope persists
+  -   5 e2e\application.spec.js:130:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-005 — create category/product with threshold and verify it in UI
+  -   6 e2e\application.spec.js:151:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-006 — execute stock-in/out transitions and verify movement history
+  -   7 e2e\application.spec.js:174:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-007 — observe outbox notification and mark read/resolved
+  -   8 e2e\application.spec.js:194:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-008 — dashboard and reports reflect the depleted product
+  ok  9 e2e\application.spec.js:212:1 › invalid login displays an error and leaves the user unauthenticated (5.0s)
+  ok 10 e2e\application.spec.js:223:1 › anonymous protected-page navigation redirects to login and API access is rejected (1.8s)
+  ok 11 e2e\application.spec.js:234:1 › login page renders its unauthenticated sign-in form (1.6s)
+  x  12 e2e\application.spec.js:243:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 (75ms)
+(node:14088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  13 e2e\application.spec.js:265:3 › Description field validation — authenticated catalogue workflows › TC-DESC-001 — blank optional category description saves and persists
+  -  14 e2e\application.spec.js:284:3 › Description field validation — authenticated catalogue workflows › TC-DESC-002 — blank optional product description saves and persists
+  -  15 e2e\application.spec.js:317:3 › Description field validation — authenticated catalogue workflows › TC-DESC-003 — product description enforces the documented 4000-character UI boundary
+
+
+  1) e2e\application.spec.js:243:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 401
+
+      259 |     contentType: 'application/json',
+      260 |   });
+    > 261 |   expect(response.status()).toBe(400);
+          |                             ^
+      262 | });
+      263 |
+      264 | test.describe('Description field validation — authenticated catalogue workflows', () => {
+        at D:\Restaurant-Inventory-Branches-Management-system\frontend\e2e\application.spec.js:261:29
+
+    Error Context: ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-description-e2e\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-description-e2e\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\docs\testing\evidence\browser-e2e\runs\20261217-apex-description-e2e\results\application-BUG-API-001-—--283f3-ogin-should-return-HTTP-400\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\application.spec.js:243:1 › BUG-API-001 — malformed JSON to public login should return HTTP 400 
+  11 skipped
+  3 passed (12.9s)

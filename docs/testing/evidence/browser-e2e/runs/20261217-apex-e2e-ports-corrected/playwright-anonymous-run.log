@@ -1,0 +1,22 @@
+
+> apex-inventory-web@0.1.0 test:e2e
+> playwright test
+
+
+Running 10 tests using 1 worker
+
+(node:45168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   1 e2e\application.spec.js:47:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-001 — login through Vite proxy and render dashboard
+  -   2 e2e\application.spec.js:54:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-002 — update profile name and restore original value
+  -   3 e2e\application.spec.js:72:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-003 — change password, reject old password, re-login and restore
+  -   4 e2e\application.spec.js:117:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-004 — select MAIN branch and verify branch scope persists
+  -   5 e2e\application.spec.js:130:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-005 — create category/product with threshold and verify it in UI
+  -   6 e2e\application.spec.js:151:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-006 — execute stock-in/out transitions and verify movement history
+  -   7 e2e\application.spec.js:174:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-007 — observe outbox notification and mark read/resolved
+  -   8 e2e\application.spec.js:194:3 › TC-E2E-001..008 — authenticated browser workflows › TC-E2E-008 — dashboard and reports reflect the depleted product
+  ok  9 e2e\application.spec.js:212:1 › invalid login displays an error and leaves the user unauthenticated (2.1s)
+  ok 10 e2e\application.spec.js:223:1 › anonymous protected-page navigation redirects to login and API access is rejected (1.4s)
+
+  8 skipped
+  2 passed (6.7s)

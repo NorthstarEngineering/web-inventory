@@ -1,0 +1,26 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01["1 normalize(raw)"]
+  N01 --> N02{"2 normalized string empty?"}
+  N02 -->|yes| N19["19 return false"]
+  N02 -->|no| N03["3 sum=0; doubleDigit=false; i=length-1"]
+  N03 --> N04{"4 i >= 0?"}
+  N04 -->|no| N17{"17 sum mod 10 == 0?"}
+  N04 -->|yes| N05{"5 current char is digit?"}
+  N05 -->|no| N19
+  N05 -->|yes| N06["6 d = char - '0'"]
+  N06 --> N07{"7 doubleDigit?"}
+  N07 -->|no| N12["12 sum += d"]
+  N07 -->|yes| N08["8 d *= 2"]
+  N08 --> N09{"9 d > 9?"}
+  N09 -->|yes| N10["10 d -= 9"]
+  N09 -->|no| N11["11 keep d"]
+  N10 --> N12
+  N11 --> N12
+  N12 --> N13["13 toggle doubleDigit"]
+  N13 --> N14["14 decrement i"]
+  N14 --> N04
+  N17 -->|yes| N18["18 return true"]
+  N17 -->|no| N19
+  N18 --> N20(["20 Normal exit"])
+  N19 --> N20
+  N01 -. null input .-> N21(["21 Exceptional exit"])
