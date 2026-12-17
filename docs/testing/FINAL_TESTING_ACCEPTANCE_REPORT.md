@@ -12,7 +12,7 @@ White-box testing is complete for the feasible independent basis dimension. The 
 
 - Canonical remote: `https://github.com/NorthstarEngineering/web-inventory.git` (`web-inventory`; the unrelated `origin` was not changed).
 - Initial existing-work sync: commit `b0da4208cc76ef4e0d8b757543cdebc34123c8c0`; verification report update `e751abbb61036dc6883bd50e0323dc95e7f9d0d5`.
-- Final completion files: pending selective commit and push verification; this section will be updated with exact final commit and remote SHA after `git fetch`.
+- White-box completion/evidence commit `e502a39d05201d8928f0ef2dd78c874cf0d1a153` pushed and fetch-verified. Documentation follow-ups `aecc0796743296175769e2f40b9efc044080c183` and `89339ae2979b11663f4cdbecbf36c0f80f703417` also pushed; after each fetch, local and remote matched with zero divergence. This report correction is itself a docs-only follow-up on the same branch.
 - No force push, branch switch, reset, or cleanup.
 
 ## 2. Basis-path results
@@ -87,4 +87,4 @@ python scripts/append_basis_path_pdf_addendum.py
 
 ## Git synchronization result
 
-The white-box implementation/evidence commit `e502a39d05201d8928f0ef2dd78c874cf0d1a153` was pushed to `web-inventory/test/complete-app-verification`. A subsequent fetch confirmed exact local/remote equality (`0 0` divergence). The Git synchronization report records the push; a documentation-only follow-up is included on the same branch. No force-push was used.
+The white-box implementation/evidence commit `e502a39d05201d8928f0ef2dd78c874cf0d1a153` and documentation commits `aecc0796743296175769e2f40b9efc044080c183` and `89339ae2979b11663f4cdbecbf36c0f80f703417` were pushed to `web-inventory/test/complete-app-verification`. After each push, a fetch confirmed exact local/remote equality (`0 0` divergence). This report correction is a docs-only follow-up. No force-push was used.
