@@ -43,9 +43,6 @@ public class RunLengthCodec {
         if (encoded.isEmpty()) {
             return "";
         }
-        if (Character.isDigit(encoded.charAt(0))) {
-            throw new IllegalArgumentException("Encoded string cannot start with a digit");
-        }
         StringBuilder sb = new StringBuilder();
         int i = 0;
         int n = encoded.length();

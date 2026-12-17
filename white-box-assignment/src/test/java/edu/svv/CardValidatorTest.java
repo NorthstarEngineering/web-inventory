@@ -62,6 +62,8 @@ class CardValidatorTest {
         "4000000000000000000, VISA",     // len 19
         "400000000000, UNKNOWN",         // len 12
         "40000000000000, UNKNOWN",       // len 14
+        "40000000000000000, UNKNOWN",    // len 17
+        "400000000000000000, UNKNOWN",   // len 18
         "5099999999999999, UNKNOWN",     // MC 50xx
         "5100000000000000, MASTERCARD",  // MC 51
         "5599999999999999, MASTERCARD",  // MC 55

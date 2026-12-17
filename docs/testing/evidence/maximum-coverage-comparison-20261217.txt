@@ -1,0 +1,14 @@
+Fresh coverage comparison: PASS; baseline and clean-run metrics are identical.
+Fresh JUnit: 94 run, 0 failures, 0 errors, 0 skipped.
+JaCoCo comparison (covered/missed):
+  BRANCH: 203/203 (100.00%), missed=0
+  INSTRUCTION: 1071/1083 (98.89%), missed=12
+  LINE: 222/226 (98.23%), missed=4
+  METHOD: 26/30 (86.67%), missed=4
+  COMPLEXITY: 131/135 (97.04%), missed=4
+  CLASS: 10/10 (100.00%), missed=0
+PIT statuses: {'KILLED': 188, 'SURVIVED': 3}
+No assignment method lost coverage; all branch misses remain zero.
+Baseline reports: docs/testing/evidence/pre-maximum-coverage-run-20261217/target/
+Fresh reports: white-box-assignment/target/site/jacoco/ and white-box-assignment/target/pit-reports/
+Required-method audit: 20/20 assigned methods have zero missed instruction, line, method, complexity, and decision branch counters in fresh JaCoCo XML. Four additional aggregate method misses are implicit constructors only.

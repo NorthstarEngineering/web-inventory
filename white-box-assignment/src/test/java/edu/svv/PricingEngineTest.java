@@ -15,6 +15,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PricingEngineTest {
 
+    @Test
+    void reconstructedPublicClasses_haveAccessibleDefaultConstructors() {
+        assertAll(
+                () -> assertNotNull(new PricingEngine()),
+                () -> assertNotNull(new CardValidator()),
+                () -> assertNotNull(new DateUtil()),
+                () -> assertNotNull(new RunLengthCodec())
+        );
+    }
+
     // --- taxRate(region) statement & branch coverage ---
 
     @ParameterizedTest
@@ -226,5 +236,42 @@ class PricingEngineTest {
         PriceBreakdown exp = PricingEngine.price(items, CustomerTier.STANDARD, null, "US-OR", true);
         assertEquals(10.0, std.shipping(), 1e-6);
         assertEquals(25.0, exp.shipping(), 1e-6);
+    }
+
+    @Test
+    void price_basisPathWitnesses_coverCombinedItemCouponAndShippingRoutes() {
+        PriceBreakdown bulkTaxable = PricingEngine.price(List.of(
+                new LineItem(49, 2.0, true),
+                new LineItem(100, 2.0, true),
+                new LineItem(150, 2.0, true)), CustomerTier.SILVER, "PCT20", "US-OR", false);
+        assertEquals(518.1, bulkTaxable.subtotal(), 1e-6);
+        assertEquals(125.91, bulkTaxable.discount(), 1e-6);
+        assertEquals(0.0, bulkTaxable.tax(), 1e-6);
+
+        PriceBreakdown mixedBulkAndExpress = PricingEngine.price(List.of(
+                new LineItem(150, 1.0, true), new LineItem(1, 50.0, false)),
+                CustomerTier.GOLD, "", "US-OR", true);
+        assertEquals(177.5, mixedBulkAndExpress.subtotal(), 1e-6);
+        assertEquals(17.75, mixedBulkAndExpress.discount(), 1e-6);
+        assertEquals(25.0, mixedBulkAndExpress.shipping(), 1e-6);
+
+        PriceBreakdown nonTaxableLine = PricingEngine.price(List.of(
+                new LineItem(99, 2.0, true), new LineItem(49, 2.0, false),
+                new LineItem(1, 1.0, true)), CustomerTier.GOLD, "", "US-OR", false);
+        assertEquals(272.3, nonTaxableLine.subtotal(), 1e-6);
+        assertEquals(27.23, nonTaxableLine.discount(), 1e-6);
+
+        PriceBreakdown freeShipAfterBulk = PricingEngine.price(
+                List.of(new LineItem(150, 9.99, false)), CustomerTier.GOLD,
+                "FREESHIP", "US-OR", false);
+        assertEquals(1273.73, freeShipAfterBulk.subtotal(), 1e-6);
+        assertEquals(0.0, freeShipAfterBulk.shipping(), 1e-6);
+
+        PriceBreakdown stackedExemptItems = PricingEngine.price(List.of(
+                new LineItem(50, 99.99, true), new LineItem(100, 50.0, true)),
+                CustomerTier.SILVER, "FREESHIP", "US-OR", true);
+        assertEquals(8749.55, stackedExemptItems.subtotal(), 1e-6);
+        assertEquals(437.48, stackedExemptItems.discount(), 1e-6);
+        assertEquals(0.0, stackedExemptItems.shipping(), 1e-6);
     }
 }

@@ -97,4 +97,10 @@ class DateUtilTest {
         // 2023 (365) + 2024 (366) = 731; kills negated isLeapYear(y) mutant
         assertEquals(731, DateUtil.daysBetween(2023, 1, 1, 2025, 1, 1));
     }
+
+    @Test
+    void daysBetween_reversedMultiYearSpanWithIntermediateLeapYear_remainsAbsolute() {
+        // Exercise both the endpoint-swap path and the intermediate-year loop.
+        assertEquals(1096, DateUtil.daysBetween(2026, 1, 1, 2023, 1, 1));
+    }
 }

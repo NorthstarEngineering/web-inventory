@@ -1,0 +1,11 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01["1 detectBrand(raw)"]
+  N01 --> N02{"2 brand == UNKNOWN?"}
+  N02 -->|yes| N05["5 return false"]
+  N02 -->|no| N03["3 isLuhnValid(raw)"]
+  N03 --> N04{"4 Luhn valid?"}
+  N04 -->|yes| N06["6 return true"]
+  N04 -->|no| N05
+  N06 --> N07(["7 Normal exit"])
+  N05 --> N07
+  N01 -. null input .-> N08(["8 Exceptional exit"])

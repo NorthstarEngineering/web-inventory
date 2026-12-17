@@ -1,0 +1,13 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 year < 1?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03{"3 year mod 4 == 0?"}
+  N03 -->|no| N08{"8 year mod 400 == 0?"}
+  N03 -->|yes| N04{"4 year mod 100 != 0?"}
+  N04 -->|yes| N07["7 return true"]
+  N04 -->|no| N08
+  N08 -->|yes| N07
+  N08 -->|no| N09["9 return false"]
+  N07 --> N10(["10 Normal exit"])
+  N09 --> N10
+  N02 --> N11(["11 Exceptional exit"])

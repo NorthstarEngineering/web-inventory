@@ -1,0 +1,7 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 raw == null?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03["3 remove spaces"]
+  N03 --> N04["4 remove dashes"]
+  N04 --> N05(["5 return normalized string"])
+  N02 --> N06(["6 Exceptional exit"])

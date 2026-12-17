@@ -24,6 +24,11 @@ class RunLengthCodecTest {
     }
 
     @Test
+    void encode_alternatingSingleAndRepeatedRuns_preservesEveryRun() {
+        assertEquals("a2bc3de3f2g", RunLengthCodec.encode("aabcccdeeeffg"));
+    }
+
+    @Test
     void encode_containsDigit_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.encode("a1b"));
         assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.encode("3"));
@@ -40,8 +45,12 @@ class RunLengthCodecTest {
     }
 
     @Test
-    void decode_leadingDigit_throwsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.decode("3a"));
+    void decode_leadingDigit_rejectedByLoopGuard() {
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class,
+                () -> RunLengthCodec.decode("3a")
+        );
+        assertEquals("Unexpected digit at index 0", error.getMessage());
     }
 
     @Test
@@ -56,6 +65,12 @@ class RunLengthCodecTest {
         String decoded = RunLengthCodec.decode(maxEncoded);
         assertEquals(1_000_000, decoded.length());
         assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.decode("a1000001"));
+    }
+
+    @Test
+    void decode_multipleDigitCounts_thenLiteral_decodesEachOuterIteration() {
+        assertEquals("abbbbbbbbbbbbz", RunLengthCodec.decode("ab12z"));
+        assertEquals("xyyyq", RunLengthCodec.decode("xy3q"));
     }
 
     @Test

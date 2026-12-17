@@ -1,0 +1,15 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 daysSinceDelivery < 0?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03{"3 state == DELIVERED?"}
+  N03 -->|yes| N04{"4 daysSinceDelivery > 30?"}
+  N04 -->|yes| N05["5 throw IllegalStateException"]
+  N04 -->|no| N06["6 state=REFUNDED"]
+  N03 -->|no| N07{"7 state == CANCELLED?"}
+  N07 -->|no| N05
+  N07 -->|yes| N08{"8 paid?"}
+  N08 -->|no| N05
+  N08 -->|yes| N06
+  N06 --> N09(["9 Normal exit"])
+  N02 --> N10(["10 Exceptional exit"])
+  N05 --> N10

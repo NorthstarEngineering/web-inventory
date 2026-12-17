@@ -1,0 +1,11 @@
+White-box PDF validation: PASS
+Original backup SHA-256: 5AFCA0C199384B19A21EC6EFD631045CACDF949CF42AB977F7C68CABF6163235
+Supplement pages: 31; original pages retained at final pages 32-34; total: 34
+Original three page text content matches the preserved report copy.
+Basis-path completion matrix is present: 20 methods; 124 source basis vectors; 52 mapped; 72 outstanding.
+CFG diagram image pages: 20/20 (PDF pages 12-31).
+JaCoCo and PIT screenshots embedded on PDF pages 7-9.
+Current evidence markers verified: JUnit 94; JaCoCo branches 203/203; PIT 188/191; basis vectors 52/124.
+Local Markdown links in five white-box/handoff documents: all resolve.
+Final REPORT.pdf SHA-256: 0AF81EDE4E50613DDA5D3D500C24C04E2BE5F1DD95680DCAF9797D2B759FC5F5
+No test suites were run for this documentation/PDF update.

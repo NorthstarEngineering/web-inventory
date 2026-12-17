@@ -1,0 +1,14 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01["1 dim = daysInMonth(year, month)"]
+  N01 --> N02{"2 day < 1?"}
+  N02 -->|yes| N07["7 throw IllegalArgumentException"]
+  N02 -->|no| N03{"3 day > dim?"}
+  N03 -->|yes| N07
+  N03 -->|no| N04["4 total = day; m = 1"]
+  N04 --> N05{"5 m < month?"}
+  N05 -->|no| N09["9 return total"]
+  N05 -->|yes| N06["6 total += daysInMonth(year,m); m++"]
+  N06 --> N05
+  N09 --> N10(["10 Normal exit"])
+  N07 --> N11(["11 Exceptional exit"])
+  N01 -. invalid year/month .-> N11
