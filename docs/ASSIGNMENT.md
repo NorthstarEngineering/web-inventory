@@ -81,3 +81,40 @@ Tests that merely raise a coverage percentage without meaningful assertions will
   or a count < 2, or a count > 1,000,000 -> `IllegalArgumentException` (and *only* that exception type).
 - For any valid input, `decode(encode(x)).equals(x)`.
 
+## Submission status reconciliation — 2026-12-17
+
+This section maps the project state to the submission requirements supplied by the owner. It supplements the white-box assignment requirements above; it does not replace the original specification or claim submission readiness.
+
+| Submission requirement | Completed and evidenced | Still missing / status |
+|---|---|---|
+| PDF report covering project requirements | `white-box-assignment/REPORT.pdf` is a validated 39-page PDF with current-results cover, preserved historical body, addendum, CFGs, JUnit/JaCoCo/PIT evidence, and limitations. | Not a complete final project submission: authenticated website execution, two verified new bugs, criterion mapping, Jira screenshots/export, and Xray records are not evidenced. **PARTIAL** |
+| Requirement analysis; use the authoritative requirement count | This file is the white-box assignment source. The local traceability artifacts identify APP-REQ-01..04 and WB-REQ-01..05 where supported. | No separate authoritative Project Requirements file/count was verified; 26 black-box cases remain without authoritative criterion-level mapping. **INCOMPLETE** |
+| Black-box cases in Jira | 87 stable case subtasks exist as SVNQ-74..SVNQ-160; 179 source steps and execution records are represented. | All 87 remain children of Task SVNQ-73 instead of User Stories. Their descriptions have all 16 headings, but exact data, tester, website environment, execution date, and screenshot fields are incomplete or unsuitable. 79 PASS entries refer to associated Apex Inventory automated suites, not live nopCommerce runs; eight authenticated cases remain unexecuted. **INCOMPLETE** |
+| Execute black-box tests using Xray | Existing Jira-native fallback has 87 cases; current project issue types are Subtask, Epic, Story, Bug, and Task. | No Xray Test issue type or Xray Test Set/Plan/Execution/Run entities are present. No Xray execution is claimed. **INCOMPLETE / BLOCKED BY PROJECT CONFIGURATION** |
+| JUnit source, PDF evidence, and laptop execution | White-box source and tests are present in `white-box-assignment/`; latest recorded clean run is 104/104 passed, 0 failed/errors/skipped. JaCoCo screenshots/reports and PIT evidence are in the report/evidence folders. | A reviewer still needs the laptop and project dependencies to rerun; no reviewer-run result is claimed. **READY FOR REVIEW, NOT REVIEWED BY INSTRUCTOR** |
+| JaCoCo coverage | Latest evidence: 100% instructions, branches, lines, methods, complexity, and classes. | These figures do not prove basis-path coverage. **COMPLETE FOR REPORTED JACOCO METRICS** |
+| White-box basis-path coverage | 122/124 selected structural vectors have executed JUnit witnesses; PE-18 and RE-03 are infeasible selected routes. | Alternative feasible-basis completeness is NOT VERIFIED; do not call this 100% path coverage. **INCOMPLETE / NOT VERIFIED** |
+| Agile: stories, testing tasks, sprint, board screenshot | Live Jira shows 16 Story issues; six distinct assignees appear on the current story/workstream issues. Active SVNQ Sprint 1 has 11 issues: 6 Done, 3 In Progress, 2 To Do (55% by issue count). | Stories are testing workstreams, not one user-facing feature story per student. The 87 case subtasks are parented to SVNQ-73; no case subtasks are parented to the stories. No sprint-board screenshot was verified. **INCOMPLETE** |
+| At least two valid Jira Bugs | Jira Bug issue type is available. | Live `project = SVNQ AND issuetype = Bug` returned zero issues; zero new defects have been confirmed in the application. The required two genuine defects are **NOT VERIFIED** and must not be fabricated. |
+| Jira project export and link | Project SVNQ exists at <https://validation-verification-testing.atlassian.net/browse/SVNQ>. | A project export package has not been produced. **INCOMPLETE** |
+| Final submission readiness | Existing source, evidence, and white-box PDF are available for review. | The assignment is **NOT READY FOR SUBMISSION** while the requirements above remain incomplete, especially live target-app verification, two genuine bugs, Xray execution, story hierarchy/board evidence, and requirement mapping. |
+
+### Remaining work register (owner-requested summary)
+
+| Work item | Current state | What remains to finish |
+|---|---|---|
+| White-box tests and JaCoCo | 104/104 JUnit tests pass; recorded JaCoCo metrics are 100% across instruction, branch, line, method, and complexity counters. | No known JaCoCo gap in the reconstructed classes. Original instructor source was not found, so results apply to the reconstructed implementations only. |
+| Basis-path analysis | 122/124 selected structural vectors have executed witnesses; PE-18 and RE-03 were justified as infeasible. | A mathematically complete feasible independent basis has not been independently established. Do not describe this as 100% path coverage. |
+| PIT | 188/191 mutants killed; three survivors have been analyzed as equivalent. | Mutation score remains 98.43%; the three are not killed. Retain the documented equivalence reasoning and instructor review caveat. |
+| Requirement traceability | Source criteria are retained where available. | Find/obtain authoritative IDs and criteria for 26 unmapped cases; verify source requirement count. |
+| Target website and black-box execution | 87 Jira case records exist; 79 statuses reflect repository suites, not live website tests; eight authenticated cases are To Do. | Confirm whether the target is nopCommerce or Apex Inventory, supply the authorized URL/data/credentials, and execute only relevant cases with real evidence. |
+| New defects | Zero new defects confirmed; Jira Bug count is zero. | Investigate authenticated workflows after access is approved. The required two genuine bugs remain unverified and must not be fabricated. |
+| Jira/Xray | Jira-native cases SVNQ-74..160 remain under Task SVNQ-73; live connector audit is documented. | Reconcile feature-story hierarchy and case values, configure/authorize Xray (no Xray issue type currently), execute cases, attach screenshots, and produce project export. |
+| Agile evidence | Sprint 1 has 11 issues: 6 Done, 3 In Progress, 2 To Do (55%); six assignees observed on workstream stories. | Verify the team roster and per-student feature stories, create the required hierarchy only after mapping is approved, and capture a genuine sprint-board screenshot. |
+| Submission report/package | White-box PDF is 39 pages and validated for that assignment. | Prepare the complete project report as an editable Word document at the end, after results are settled; ensure the final PDF covers the whole assignment, then collect export, source, screenshots, and Jira link. |
+| Final readiness | NOT READY FOR SUBMISSION. | Resolve or explicitly document the owner/instructor dependencies above and perform a final evidence consistency audit. |
+
+### Current live Jira audit basis
+
+The connector audit of `parent = SVNQ-73` returned all 92 children in one page: 87 source cases and five management subtasks. The 87 case descriptions contain the 16 required headings, but values include `N/A` for Parent User Story, automated test runner instead of an identified responsible tester, test actions instead of concrete values, “screenshot not recorded,” test-class names rather than a browser environment, and unrecorded execution dates. The connector returned no attachment entries or issue links for those 87 cases; the Jira migration banner said attachment/search data might be incomplete, so attachment absence should be rechecked after indexing finishes. A Jira compliance comment containing these findings was added to SVNQ-73 (comment 10065); no case statuses or parent fields were changed.
+

@@ -26,3 +26,11 @@ The white-box deliverables are ready for independent technical review, but compl
 
 - **Status: NOT COMPLIANT / BLOCKED.** See `JIRA_MINI_QA_SPRINT_COMPLIANCE.md` for live observations, the compliance matrix, and owner dependencies.
 - No Jira changes, website executions, screenshot attachments, or Xray imports are claimed from this phase.
+
+## Submission brief reconciliation — current Jira audit
+
+- The five-class white-box work, 104-test JUnit result, JaCoCo metrics, PDF, and stored screenshots/logs are present; formal basis-path completion remains NOT VERIFIED (122/124 selected structural vectors executed).
+- The active SVNQ sprint has 11 issues: 6 Done, 3 In Progress, 2 To Do (55% by issue count). Six assignees are visible on current workstream stories; their issue content is not one meaningful website-feature story per student.
+- All 87 case subtasks have 16 headings but inadequate/missing values for story parent, concrete test data, human tester, browser environment, execution date, and screenshot. Connector queries returned zero attachments and zero Bug issues; recheck attachments after Jira migration indexing completes.
+- Xray is unavailable in the current issue types. There is no Xray execution and no project export.
+- Two verified new bugs, live nopCommerce website execution, authoritative mapping for 26 cases, per-story test subtask hierarchy, and sprint-board screenshot remain unresolved. **NOT READY FOR SUBMISSION.**

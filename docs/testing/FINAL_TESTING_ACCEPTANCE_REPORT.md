@@ -68,7 +68,7 @@ Previously verified independent runners, not rerun during this white-box-only ch
 | Two new genuine website bugs | NOT VERIFIED | Repeat discovery on authenticated feature workflows; do not fabricate defects. |
 | 26 criterion-level requirements | BLOCKED BY SOURCE/OWNER | Provide authoritative acceptance criteria and IDs; no identifiers were invented. |
 | Original white-box implementation comparison | INSTRUCTOR CLARIFICATION | Original classes were not present; current findings apply to reconstructed classes. |
-| Jira/Xray | AUTHORIZED FOLLOW-UP AFTER PUSH | Jira implementation and import postponed; a prior handover reports Jira-native fallback issue `SVNQ-73`; current live status is unverified. No Xray entities were independently verified. |
+| Jira / Xray / Agile submission | NOT READY / NOT COMPLIANT | Connected live audit: 87 cases remain under Task `SVNQ-73`, not Stories; 16 headings exist but required values/evidence are deficient; zero case attachments were returned; no Xray Test type or Bug issues exist; 26 cases remain unmapped. Active Sprint 1 is 6/11 Done (55%). See `JIRA_MINI_QA_SPRINT_COMPLIANCE.md` and the status reconciliation in `docs/ASSIGNMENT.md`. |
 | Two infeasible structural basis paths | COMPLETE WITH JUSTIFICATION | PE-18 and RE-03 contradict validated non-empty input preconditions; see independence analysis. |
 
 ## 8. Reproducible commands
@@ -82,7 +82,7 @@ python scripts/build_basis_path_traceability.py
 python scripts/append_basis_path_pdf_addendum.py
 ```
 
-**Overall decision:** white-box deliverables are available for review; complete feasible-basis coverage is NOT VERIFIED. The full V&V assignment must remain open until owner/instructor-dependent requirements above are resolved. The separately authorized Jira mini-sprint begins only after this repository commit is pushed and verified; no Jira work is represented as complete here.
+**Overall decision:** white-box deliverables are available for review; complete feasible-basis coverage is NOT VERIFIED. The full assignment is NOT READY FOR SUBMISSION: two genuine defects are not confirmed; 26 mappings are unresolved; live nopCommerce execution, Xray, case-to-story hierarchy, screenshot evidence, and final project export are missing. Current Jira findings and a compliance comment on `SVNQ-73` are documented; no Xray import or Jira test execution is claimed.
 
 
 ## Git synchronization result
