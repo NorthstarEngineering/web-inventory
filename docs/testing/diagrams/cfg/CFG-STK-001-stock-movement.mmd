@@ -1,0 +1,7 @@
+flowchart TD
+    N1([N1: Entry]) --> N2{N2: quantity <= 0?}
+    N2 -- True --> N3[N3: Throw IllegalArgumentException] --> N8([N8: Exit])
+    N2 -- False --> N4{N4: type == STOCK_OUT and<br/>quantity > currentStock?}
+    N4 -- True --> N5[N5: Throw IllegalStateException] --> N8
+    N4 -- False --> N6[N6: Update branch_inventory &<br/>insert stock_movement]
+    N6 --> N7[N7: Insert outbox_event] --> N8

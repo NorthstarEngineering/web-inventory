@@ -1,0 +1,16 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 region == null?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03["3 trim and uppercase region"]
+  N03 --> N04{"4 region case"}
+  N04 -->|EU| N05["5 return 0.20"]
+  N04 -->|US-CA| N06["6 return 0.0825"]
+  N04 -->|US-OR| N07["7 return 0.0"]
+  N04 -->|EG| N08["8 return 0.14"]
+  N04 -->|default| N09["9 throw IllegalArgumentException"]
+  N02 --> N10(["10 Exceptional exit"])
+  N09 --> N10
+  N05 --> N11(["11 Normal exit"])
+  N06 --> N11
+  N07 --> N11
+  N08 --> N11

@@ -1,0 +1,5 @@
+flowchart TD
+    N1([N1: Entry]) --> N2{N2: attempts >= maxRetries?}
+    N2 -- True --> N3[N3: Mark DEAD_LETTER] --> N6([N6: Exit])
+    N2 -- False --> N4[N4: Compute exponential backoff<br/>min cap]
+    N4 --> N5[N5: Schedule next_attempt_at] --> N6

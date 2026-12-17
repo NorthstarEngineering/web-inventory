@@ -1,0 +1,17 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 year < 1?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03{"3 month case"}
+  N03 -->|31-day months| N04["4 return 31"]
+  N03 -->|30-day months| N05["5 return 30"]
+  N03 -->|February| N06["6 call isLeapYear(year)"]
+  N06 --> N07{"7 leap year?"}
+  N07 -->|yes| N08["8 return 29"]
+  N07 -->|no| N09["9 return 28"]
+  N03 -->|default| N10["10 throw IllegalArgumentException"]
+  N04 --> N11(["11 Normal exit"])
+  N05 --> N11
+  N08 --> N11
+  N09 --> N11
+  N02 --> N12(["12 Exceptional exit"])
+  N10 --> N12

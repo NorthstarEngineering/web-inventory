@@ -1,0 +1,6 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 state == SHIPPED?"}
+  N01 -->|no| N02["2 throw IllegalStateException"]
+  N01 -->|yes| N03["3 state=DELIVERED"]
+  N03 --> N04(["4 Normal exit"])
+  N02 --> N05(["5 Exceptional exit"])

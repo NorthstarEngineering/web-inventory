@@ -1,0 +1,5 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01["1 BigDecimal.valueOf(value)"]
+  N01 --> N02["2 setScale(2, HALF_UP)"]
+  N02 --> N03["3 doubleValue()"]
+  N03 --> N04(["4 Exit with rounded value"])

@@ -1,0 +1,6 @@
+flowchart TD
+    N1([N1: Entry]) --> N2{N2: user == null or<br/>roles empty?}
+    N2 -- True --> N3[N3: Throw IllegalArgumentException] --> N7([N7: Exit])
+    N2 -- False --> N4[N4: Build JWT claims & expiry]
+    N4 --> N5[N5: Sign with RS256 JwtEncoder]
+    N5 --> N6[N6: Return token string] --> N7

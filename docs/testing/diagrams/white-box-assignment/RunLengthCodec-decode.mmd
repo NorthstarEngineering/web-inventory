@@ -1,0 +1,34 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01{"1 encoded == null?"}
+  N01 -->|yes| N02["2 throw IllegalArgumentException"]
+  N01 -->|no| N03{"3 encoded empty?"}
+  N03 -->|yes| N22["22 return empty string"]
+  N03 -->|no| N05["5 initialize builder, i=0, n=length"]
+  N05 --> N06{"6 i < n?"}
+  N06 -->|no| N23["23 return decoded string"]
+  N06 -->|yes| N07{"7 current char is digit?"}
+  N07 -->|yes| N02
+  N07 -->|no| N08["8 ch=current char; i++"]
+  N08 --> N09{"9 i < n?"}
+  N09 -->|no| N20["20 append ch once"]
+  N09 -->|yes| N10{"10 next char is digit?"}
+  N10 -->|no| N20
+  N10 -->|yes| N11["11 count=0"]
+  N11 --> N12{"12 i < n?"}
+  N12 -->|no| N15{"15 count < 2?"}
+  N12 -->|yes| N26{"26 current char is digit?"}
+  N26 -->|no| N15
+  N26 -->|yes| N13["13 accumulate digit; i++"]
+  N13 --> N14{"14 count > 1,000,000?"}
+  N14 -->|yes| N02
+  N14 -->|no| N12
+  N15 -->|yes| N02
+  N15 -->|no| N16["16 k=0"]
+  N16 --> N17{"17 k < count?"}
+  N17 -->|no| N06
+  N17 -->|yes| N18["18 append ch; k++"]
+  N18 --> N17
+  N20 --> N06
+  N22 --> N24(["24 Normal exit"])
+  N23 --> N24
+  N02 --> N25(["25 Exceptional exit"])

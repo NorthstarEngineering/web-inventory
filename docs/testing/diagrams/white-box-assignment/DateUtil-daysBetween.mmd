@@ -1,0 +1,27 @@
+flowchart TD
+  N00(["0 Entry"]) --> N01["1 day1 = dayOfYear(y1,m1,d1)"]
+  N01 --> N02["2 day2 = dayOfYear(y2,m2,d2)"]
+  N02 --> N03{"3 y1 == y2?"}
+  N03 -->|yes| N04["4 return abs(day2-day1)"]
+  N03 -->|no| N05{"5 y1 > y2?"}
+  N05 -->|yes| N06["6 swap endpoints and day1/day2"]
+  N05 -->|no| N07["7 keep chronological endpoints"]
+  N06 --> N08{"8 y1 is leap year?"}
+  N07 --> N08
+  N08 -->|yes| N09["9 days = 366 - day1"]
+  N08 -->|no| N10["10 days = 365 - day1"]
+  N09 --> N11["11 y = y1 + 1"]
+  N10 --> N11
+  N11 --> N12{"12 y < y2?"}
+  N12 -->|no| N16["16 days += day2"]
+  N12 -->|yes| N13{"13 y is leap year?"}
+  N13 -->|yes| N14["14 days += 366"]
+  N13 -->|no| N15["15 days += 365"]
+  N14 --> N17["17 y++"]
+  N15 --> N17
+  N17 --> N12
+  N16 --> N18["18 return days"]
+  N04 --> N19(["19 Normal exit"])
+  N18 --> N19
+  N01 -. invalid date .-> N20(["20 Exceptional exit"])
+  N02 -. invalid date .-> N20
