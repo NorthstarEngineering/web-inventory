@@ -7,5 +7,5 @@ export default defineConfig({
   testDir: './e2e',
   reporter: [['list'], ['html', { outputFolder: `${evidenceRoot}/html`, open: 'never' }]],
   outputDir: `${evidenceRoot}/results`,
-  use: { baseURL: 'http://127.0.0.1:5173', ...devices['Desktop Chrome'], screenshot: 'only-on-failure', trace: 'retain-on-failure', video: 'retain-on-failure' },
+  use: { baseURL: process.env.PW_BASE_URL || 'http://127.0.0.1:5173', ...devices['Desktop Chrome'], screenshot: 'only-on-failure', trace: 'retain-on-failure', video: 'retain-on-failure' },
 });
