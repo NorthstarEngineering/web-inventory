@@ -12,7 +12,7 @@ NODE = re.compile(r"\bN(\d+)\s*(?:\(\[|\[|\{)")
 EXIT = re.compile(r'\bN(\d+)\(\["\d+ (?:Normal|Exceptional) exit"\]\)')
 ENTRY = re.compile(r'\bN(\d+)\(\["\d+ Entry"\]\)')
 METHODS = {
-    "PricingEngine.price": ("PricingEngine-price.mmd", 28),
+    "PricingEngine.price": ("PricingEngine-price.mmd", 30),
     "CardValidator.isLuhnValid": ("CardValidator-isLuhnValid.mmd", 8),
     "CardValidator.detectBrand": ("CardValidator-detectBrand.mmd", 16),
     "RunLengthCodec.encode": ("RunLengthCodec-encode.mmd", 8),

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Source-level CFG traces and exact rank for the scenarios in the five JUnit suites."""
 import re
+import math
 from functools import lru_cache
 from fractions import Fraction
 from pathlib import Path
@@ -133,13 +134,15 @@ def decode(s):
    p+=['17','18'];k+=1
   p+=['17']
  return p+['06','23','X']
-def price(items,tier,coupon,express):
+def price(items,tier,coupon,express,region='EU'):
  if items is None:return ['00','01','04','X']
  p=['00','01','02']
  if not items:return p+['04','X']
  p+=['03']
  if tier is None:return p+['04','X']
- p+=['05','06'];subtotal=taxable=0.0
+ p+=['05']
+ if region is None or region.strip().upper() not in {'EU','US-CA','US-OR','EG'}:return p+['X']
+ p+=['06'];subtotal=taxable=0.0
  for q,unit,exempt in items:
   p+=['07']
   if q is None:p+=['08','04','X'];return p
@@ -188,20 +191,28 @@ def price(items,tier,coupon,express):
   p+=['43']
  elif code=='FREESHIP':p+=['36','41','43'];free=True
  else:return p+['36','42','X']
- discounted=subtotal-min(td+cd,subtotal*.25);p+=['44','45']
+ total_discount=min(td+cd,subtotal*.25)
+ discounted=subtotal-total_discount;p+=['44','45']
  if subtotal==0:p+=['46']
  else:p+=['47']
- p+=['48','49']
- if free:p+=['52']
+ p+=['48']
+ discount_factor=1.0 if subtotal==0 else discounted/subtotal
+ rate={'EU':.20,'US-CA':.0825,'US-OR':0.0,'EG':.14}[region.strip().upper()]
+ tax=taxable*discount_factor*rate
+ p+=['49']
+ if free:p+=['52'];shipping=0.0
  elif discounted>=200:
   p+=['51','53']
-  if express:p+=['54']
-  else:p+=['55']
+  if express:p+=['54'];shipping=15.0
+  else:p+=['55'];shipping=0.0
  else:
   p+=['51','56']
-  if express:p+=['57']
-  else:p+=['58']
- return p+['59','X']
+  if express:p+=['57'];shipping=25.0
+  else:p+=['58'];shipping=10.0
+ p+=['59']
+ if any(not math.isfinite(value) for value in (subtotal,total_discount,tax,shipping,discounted+tax+shipping)):
+  return p+['64','X']
+ return p+['X']
 # Values below are taken from the checked-in tests; multiple parameter values are individual cases.
 SCENARIOS={
  'luhn':[("isLuhnValid_0Iterations_emptyOrWhitespace_returnsFalse",x) for x in ['', '  - - ']]+[("isLuhnValid_1Iteration_singleDigit",x) for x in ['0','59','5']]+[("isLuhnValid_2Iterations_twoDigits",x) for x in ['18','19']]+[("isLuhnValid_typical16AndMax19Iterations_andNonDigit",x) for x in ['4532 0151 1283 0366','4000-0000-0000-0000-006','4532015112830367','4532a15112830366','4532/15112830366']],
@@ -240,11 +251,13 @@ PRICE_SCENARIOS=[
  ('price_basisPathWitnesses_coverCombinedItemCouponAndShippingRoutes',[(99,2,True),(49,2,False),(1,1,True)],'GOLD','',False),
  ('price_basisPathWitnesses_coverCombinedItemCouponAndShippingRoutes',[(150,9.99,False)],'GOLD','FREESHIP',False),
  ('price_basisPathWitnesses_coverCombinedItemCouponAndShippingRoutes',[(50,99.99,True),(100,50,True)],'SILVER','FREESHIP',True),
+ ('price_nullRegion_propagatesTaxRateExceptionBeforeItemIteration',[(1,10,False)],'STANDARD',None,False,None),
+ ('price_nanUnitPrice_reachesRoundingAndThrowsNumberFormatException',[(1,float('nan'),False)],'STANDARD',None,False,'EU'),
 ]
 TRACERS={'price':price,'luhn':luhn,'brand':brand,'encode':encode,'decode':decode}
 def main():
  cases={}
- cases['price']=[(x,(i,t,c,e)) for x,i,t,c,e in PRICE_SCENARIOS if len((x,i,t,c,e))==5]
+ cases['price']=[(row[0],tuple(row[1:])) for row in PRICE_SCENARIOS]
  cases.update(SCENARIOS)
  for method,tests in cases.items():
   paths=[]
