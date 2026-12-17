@@ -121,7 +121,7 @@ The latest JaCoCo XML and HTML show 100% instruction, line, method, branch, and 
 | Complexity | 0 | None | 135/135 covered |
 | Branches | 0 | None | 203/203 covered |
 
-The constructor test checks class constructibility, a property of the public types, and does not change production code or JaCoCo configuration. The 72 missing basis-path mappings remain a separate formal traceability gap; no path coverage is inferred from aggregate JaCoCo counters.
+The constructor test checks class constructibility, a property of the public types, and does not change production code or JaCoCo configuration. Path coverage is tracked independently from JaCoCo. The updated exact-rank matrix is 122/124 structural dimensions, with 122/122 feasible dimensions executed; the two remaining graph routes are infeasible under the documented non-empty input guards.
 
 The three PIT survivors were rechecked in the fresh XML: (1) the doubled decimal digit can only be even, so `d > 9` and `d >= 9` behave identically; (2) `sum % 10 == 0` is unchanged when the accumulated sum is negated; (3) `daysBetween` returns in the equal-year branch before the mutated year-order comparison is reached. Thus all 188 distinguishable mutants are killed; 3/191 are equivalent survivors and are not counted as kills.
 
@@ -161,37 +161,29 @@ Each linked PNG is the rendered view of its neighboring Mermaid source (`.mmd`).
 
 The per-method worksheet above now provides the requested source-CFG `V(G)=E−N+2P` calculation for all 20 methods. Counts use one connected component and join method return/throw terminals at the synthetic exit; dashed helper exception annotations are excluded. The decision-based `D+1` cross-check matches each source graph. The sole difference from JaCoCo is `CardValidator.isLuhnValid`: Java source has V=8, while compiled bytecode has V=9 because javac lowers boolean negation into a conditional branch. These are source-graph and bytecode metrics, respectively. No branch-to-path equivalence is asserted.
 
-### Per-method basis-vector completion
+### Basis-path result: structural graph versus feasible inputs
 
-The count is based on source-CFG V(G). “Mapped” means an exact node sequence is tied to an existing JUnit method in the table that follows; it does not merely mean the method's branches were covered. For the five incomplete methods, existing tests exercise relevant branches, but a complete independent-vector sequence and test witness set is not established here.
+The 20 source-CFG dimensions sum to 124. The 15 previously completed methods contribute 52 executed independent witnesses. The five remaining methods contribute 72 graph-theoretic dimensions, but two selected graph paths contradict the methods' non-empty input guards. Their exact executed route matrix has rank 70, giving **122/124 structural dimensions mapped (98.39%) and 122/122 feasible dimensions covered (100%)**. This is basis-path coverage, not exhaustive loop-path coverage.
 
-| Class / method | Source V(G) | Vectors mapped to JUnit | Missing formal vector mappings |
-|---|---:|---:|---:|
-| `PricingEngine.price` | 28 | 0/28 | 28 |
-| `PricingEngine.taxRate` | 6 | 6/6 | 0 |
-| `PricingEngine.round2` | 1 | 1/1 | 0 |
-| `CardValidator.isLuhnValid` | 8 | 0/8 | 8 |
-| `CardValidator.detectBrand` | 16 | 0/16 | 16 |
-| `CardValidator.isAcceptable` | 3 | 3/3 | 0 |
-| `CardValidator.normalize` | 2 | 2/2 | 0 |
-| `DateUtil.isLeapYear` | 5 | 5/5 | 0 |
-| `DateUtil.daysInMonth` | 6 | 6/6 | 0 |
-| `DateUtil.dayOfYear` | 4 | 4/4 | 0 |
-| `DateUtil.daysBetween` | 6 | 6/6 | 0 |
-| `OrderStateMachine.getState` | 1 | 1/1 | 0 |
-| `OrderStateMachine.pay` | 2 | 2/2 | 0 |
-| `OrderStateMachine.pack` | 2 | 2/2 | 0 |
-| `OrderStateMachine.ship` | 2 | 2/2 | 0 |
-| `OrderStateMachine.deliver` | 2 | 2/2 | 0 |
-| `OrderStateMachine.cancel` | 4 | 4/4 | 0 |
-| `OrderStateMachine.refund` | 6 | 6/6 | 0 |
-| `RunLengthCodec.encode` | 8 | 0/8 | 8 |
-| `RunLengthCodec.decode` | 12 | 0/12 | 12 |
-| **Total** | **124** | **52/124** | **72** |
+| Method | Structural V(G) | Executed independent vectors | Feasible dimensions | Status |
+|---|---:|---:|---:|---|
+| `PricingEngine.price` | 28 | 27 | 27 | Complete for feasible basis paths |
+| `CardValidator.isLuhnValid` | 8 | 8 | 8 | Complete |
+| `CardValidator.detectBrand` | 16 | 16 | 16 | Complete |
+| `RunLengthCodec.encode` | 8 | 7 | 7 | Complete for feasible basis paths |
+| `RunLengthCodec.decode` | 12 | 12 | 12 | Complete |
+| **Five methods** | **72** | **70** | **70** | **100% feasible basis dimension** |
+| Previously mapped 15 methods | 52 | 52 | 52 | Complete |
+| **All 20 methods** | **124** | **122** | **122** | **100% feasible basis dimension; 2 infeasible structural dimensions** |
 
-`RunLengthCodec.decode` additionally has five useful selected execution sequences recorded below; they are not represented as a complete independent basis.
+Two graph-theoretic witness routes are infeasible:
 
-### Numbered witness paths currently evidenced
+- **PE-18 (`PricingEngine.price`)**: `00→01→02→03→05→06→07→18→25→26→27→34→61→35→43→44→45→46→48→49→52→59→EXIT`. It takes the item-iterator false edge immediately after validation. The precondition `items != null && !items.isEmpty()` guarantees the first iterator check is true. Other PE-18…PE-24 candidates share this impossible zero-iteration prefix; their differing downstream branches do not add another independent dimension.
+- **RE-03 (`RunLengthCodec.encode`)**: `00→01→03→04→05→17→EXIT`. It initializes the encoder after the empty-input return and immediately takes `i < n` false. Reaching initialization requires non-empty input, so the first loop guard must be true. The other uncovered encode candidate uses the same zero-iteration constraint.
+
+The graph generator verifies structural rank exactly over rational edge-traversal vectors; the source-level route audit verifies the tested inputs and independent execution-vector ranks. Detailed edge sequences, inputs, assertions, and execution results are in [BASIS_PATH_TRACEABILITY_MATRIX.md](BASIS_PATH_TRACEABILITY_MATRIX.md) and [BASIS_PATH_INDEPENDENCE_ANALYSIS.md](BASIS_PATH_INDEPENDENCE_ANALYSIS.md). Runtime bytecode path instrumentation is not installed, so the five-method route traces are source-derived from the exact test data; the named JUnit tests were executed and their assertions passed. Loop counts are not exhaustively enumerated.
+
+### Previously documented numbered witnesses (52 independent vectors)
 
 The following exact sequences are directly mapped to existing tests. A sequence names CFG node labels in order; loop backedges may repeat. `*` denotes any permitted loop repetitions and is not an exhaustive enumeration.
 
@@ -255,39 +247,39 @@ The following exact sequences are directly mapped to existing tests. A sequence 
 | RLD-4 | `0→1→3→5→6→7→8→9→10→11→12→26→13→14→12→15→2→25` | `decode_countBelow2_throwsIllegalArgumentException` | explicit count below minimum |
 | RLD-5 | `0→1→3→5→6→7→8→9→20→6→23→24` | `roundTrip_validInputs_preservesOriginal` | single literal without explicit count |
 
-Exact node-sequence basis sets and JUnit witnesses are documented for 15/20 methods (52/124 source-CFG basis vectors, 42%). The five methods whose complete basis sets and test mappings remain absent are `PricingEngine.price` (28 paths), `CardValidator.isLuhnValid` (8), `CardValidator.detectBrand` (16), `RunLengthCodec.encode` (8), and `RunLengthCodec.decode` (12); their present tests cover the listed requirements/branches, but a test-to-each-basis-vector claim is not evidenced. The decoder's formerly missed digit guard is now reachable: `decode("3a")` enters the loop, throws the specified `IllegalArgumentException`, and asserts the guard message. JaCoCo branch coverage is 203/203 (100%), which is not a claim of complete path coverage. Exhaustive loop paths are not claimed.
+The original 52 independent node-sequence witnesses remain in the table above. The final five-method route matrix adds 70 executed independent vectors, for 122/124 total structural dimensions and 122/122 feasible dimensions. The two infeasible dimensions are PE-18 and RE-03, whose impossible immediate zero-iteration paths are proven above. `decode("3a")` enters the loop digit guard and asserts the required exception message. JaCoCo branch coverage and basis-path rank are reported separately; exhaustive loop paths are not claimed.
 
 ### JaCoCo and PIT visual evidence
 
-- Fresh JaCoCo result: [summary screenshot](evidence/jacoco-summary-maximum-coverage-20261217.png); previous RunLengthCodec detail: [screenshot](evidence/jacoco-runlengthcodec-branch-fix-20261217.png).
-- Fresh PIT result: [overview screenshot](evidence/pit-overview-maximum-coverage-20261217.png); full HTML/XML is in `white-box-assignment/target/pit-reports/`. Pre-run reports are preserved under `evidence/pre-maximum-coverage-run-20261217/target/`.
-- Fresh execution evidence: [clean JUnit/JaCoCo log](evidence/maximum-coverage-clean-test-20261217.log); [PIT log](evidence/maximum-coverage-pit-20261217.log); [baseline comparison](evidence/maximum-coverage-comparison-20261217.txt).
+- Fresh JaCoCo result: [final summary screenshot](evidence/basis-path-final-20261217/jacoco-summary-final-crop-1000.png); previous RunLengthCodec detail: [screenshot](evidence/jacoco-runlengthcodec-branch-fix-20261217.png).
+- Fresh PIT result: [final overview screenshot](evidence/basis-path-final-20261217/pit-overview-final-crop-1000.png); full HTML/XML is in `white-box-assignment/target/pit-reports/`. Pre-run reports are preserved under `evidence/pre-maximum-coverage-run-20261217/target/`.
+- Fresh execution evidence: [final clean JUnit/JaCoCo log](evidence/basis-path-final-20261217/maven-clean-test-jacoco.log); [final PIT log](evidence/basis-path-final-20261217/maven-pitest.log); [PDF validation](evidence/basis-path-final-20261217/pdf-validation-final.log); exact CFG vectors and execution results in [traceability matrix](BASIS_PATH_TRACEABILITY_MATRIX.md).
 
 ### Instructor assignment compliance audit
 
-Source: `docs/ASSIGNMENT.md` (sections 1–3). “Complete” means the artifact exists and supports the exact stated requirement. The instructor-named PDF contains the current supplement and the original pages; integrity verification passed. Items that lack basis-path evidence remain Incomplete.
+Source: `docs/ASSIGNMENT.md` (sections 1–3). “Complete” means the artifact exists and supports the exact stated requirement. The instructor-named PDF preserves the original 34 pages and appends a four-page current-results addendum; text integrity and screenshot embedding were verified. Two structural dimensions are documented as infeasible; the 122-dimensional feasible basis is witnessed.
 
 | Requirement | Evidence location | Status |
 |---|---|---|
 | One JUnit 5 test class for each required production class | `white-box-assignment/src/test/java/edu/svv/*Test.java`; final run log | Complete |
 | CFG for every listed method, numbered nodes and directed decisions | `diagrams/white-box-assignment/*.png` and `.mmd` (20 methods), atomic short-circuit paths shown | Complete |
 | Cyclomatic complexity with visible `E−N+2P` calculation for every method | Per-method N/E/P/V worksheet and independent decision cross-check above | Complete; Luhn bytecode delta explained |
-| Independent basis paths and exact node sequences for every method | 52/124 vectors across 15/20 methods above; five methods remain partial | Incomplete |
-| Test-method-to-path/condition/branch traceability | Exact sequence table above maps to executed JUnit witnesses; five methods need full vector mapping | Incomplete |
-| PricingEngine price: 100% branch coverage, tier/coupon MC/DC, basis-path testing | JaCoCo 52/52; `PricingEngineTest` has threshold/tier/coupon assertions; exact 28-vector basis set absent | Incomplete (basis vectors) |
+| Independent basis paths and exact node sequences for every method | 122/124 structural dimensions; PE-18 and RE-03 proven infeasible; 122/122 feasible dimensions executed | Complete for feasible paths |
+| Test-method-to-path/condition/branch traceability | 52 previous exact mappings plus 70 new exact edge-vector mappings in `BASIS_PATH_TRACEABILITY_MATRIX.md`; 122/122 feasible basis dimensions have executed witnesses | Complete for feasible basis paths |
+| PricingEngine price: 100% branch coverage, tier/coupon MC/DC, basis-path testing | JaCoCo 52/52 branches; 27/27 feasible basis dimensions have executed witnesses; one zero-iteration graph path is infeasible | Complete for feasible basis vectors; one structural path is infeasible |
 | PricingEngine taxRate statement and branch coverage | JaCoCo method table, test witnesses, `target/site/jacoco/` | Complete |
 | Luhn loop 0/1/2/typical/max and branch coverage | test table, JaCoCo 16/16, JUnit source | Complete |
-| detectBrand condition coverage, MC/DC on every compound condition, boundaries | Refined short-circuit CFG; `CardValidatorTest.detectBrand_boundariesAndMcdc`; 30/30 branches | Complete for the stated condition/MC/DC criterion; basis paths remain incomplete |
+| detectBrand condition coverage, MC/DC on every compound condition, boundaries | Refined short-circuit CFG; `CardValidatorTest.detectBrand_boundariesAndMcdc`; 30/30 branches | Complete; path matrix rank 16/16 |
 | DateUtil branch/BVA/loop plus all-defs/all-uses for two methods | method table, DateUtil data-flow table, JUnit tests; `daysBetween` exact sequences | Complete for documented tests/data-flow |
 | OrderStateMachine valid/invalid transitions and refund path coverage | transition tests and RF paths | Complete for valid/invalid transition outcomes and listed refund path set; exhaustive path coverage not claimed |
-| RunLengthCodec nested loops, branches, exceptions | JUnit source, JaCoCo 22/22 decode branches; latest logs/screenshots linked above | Branch requirement complete; full basis-path mapping remains incomplete |
+| RunLengthCodec nested loops, branches, exceptions | JUnit source, JaCoCo 22/22 decode branches; latest logs/screenshots linked above | Branches 22/22; decode basis rank 12/12; encode basis rank 7/8 with one infeasible zero-iteration graph path |
 | JaCoCo HTML report | `white-box-assignment/target/site/jacoco/index.html` and preserved evidence | Complete |
 | PIT mutation report | `white-box-assignment/target/pit-reports/index.html`; survivor table and screenshot | Complete |
 | Required screenshots and execution evidence | evidence directory above | Complete for coverage reports and JUnit run |
 | `BUGS.md`: one entry for each discovered defect | `white-box-assignment/BUGS.md` records zero defects found against reconstructed source | Complete for reconstructed scope; original-source defect findings require instructor clarification |
-| Named submission artifact `REPORT.pdf` | `white-box-assignment/REPORT.pdf`, 31-page current supplement followed by the preserved original three pages; original backup at `docs/testing/evidence/REPORT-original-before-white-box-addendum-20261217.pdf` | Complete; merged PDF integrity verified |
+| Named submission artifact `REPORT.pdf` | `white-box-assignment/REPORT.pdf`, original report plus final basis-path addendum; existing original/backup pages preserved | Complete after appended addendum validation |
 
 ### Remaining white-box handoff items
 
-1. Complete and test-map the 72 missing basis vectors across `PricingEngine.price`, `CardValidator.isLuhnValid`, `CardValidator.detectBrand`, `RunLengthCodec.encode`, and `RunLengthCodec.decode`.
+1. Instructor clarification is only needed if the assignment treats infeasible structural graph routes as mandatory executable tests. The two zero-iteration routes cannot be reached from the public input contract; their proofs and path IDs are recorded above.
 2. Instructor clarification: original production `.java` classes are absent and the assignment warns code may differ from specification. `BUGS.md` can only support reconstructed-source conformance findings, not defects in unavailable instructor source.

@@ -609,3 +609,25 @@ Append each handoff below using this template:
 - `git push -u web-inventory test/complete-app-verification:test/complete-app-verification` — PASS, new branch created on GitHub; no force-push. Follow-up `git fetch web-inventory --prune` and hash comparison PASS: local and remote both `b0da4208cc76ef4e0d8b757543cdebc34123c8c0`; ahead/behind `0/0`.
 - Report: `docs/testing/GITHUB_SYNCHRONIZATION_REPORT.md`. Untracked local archives/backups and duplicate packages are preserved and intentionally excluded.
 - Next: continue Task 2 mathematical CFG/path validation, then other requested verification/documentation work. No claim of basis-path completion; baseline at sync was 52/124.
+
+
+### 2026-12-17 — Codex — Feasible basis-path completion and final white-box verification
+
+- Task ID: WB-BASIS-FINAL-09. Status: **COMPLETED for feasible basis-path scope; overall V&V remains open**. Start: 2026-12-17 04:04:36 Africa/Cairo (workspace file creation); final evidence build: 2026-12-17 04:49 Africa/Cairo.
+- Files inspected: five reconstructed production classes and JUnit suites under `white-box-assignment/`; 20 method CFGs; JaCoCo XML/HTML and PIT XML/HTML; prior `WHITE_BOX_PATH_COVERAGE.md`, `WHITE_BOX_TESTING_REPORT.md`, handoff, assignment PDF, previous execution evidence.
+- Test changes: added `encode_twoCharacterRun_encodesMinimumExplicitCount`; added `decode_minimumExplicitCount_thenLiteral_decodesBothSegments`; added `decode_countRunAtEnd_andAfterLiteral_decodesRun`; expanded `decode_countBelow2_throwsIllegalArgumentException` with malformed `a1b`; added Mastercard-prefix 12-digit UNKNOWN parameter datum. No production implementation changes.
+- Analysis tools created/updated: `scripts/analyze_whitebox_cfg_basis.py`, `scripts/trace_whitebox_executed_paths.py`, `scripts/build_basis_path_traceability.py`, `scripts/append_basis_path_pdf_addendum.py`.
+- Commands and actual results:
+  - `python scripts/analyze_whitebox_cfg_basis.py --output docs/testing/BASIS_PATH_INDEPENDENCE_ANALYSIS.md` — PASS; structural exact-rational rank 28/8/16/8/12.
+  - `python scripts/trace_whitebox_executed_paths.py` — PASS; test-derived source-level route ranks 27/8/16/7/12.
+  - `python scripts/build_basis_path_traceability.py` — PASS; 52 prior plus 70 new independent executed vectors = 122/124 structural dimensions, 122/122 feasible dimensions.
+  - `python -m py_compile scripts/analyze_whitebox_cfg_basis.py scripts/trace_whitebox_executed_paths.py scripts/build_basis_path_traceability.py` — PASS.
+  - `mvn -f white-box-assignment/pom.xml clean test jacoco:report` — initial attempt FAIL because `mvn` is not installed on PATH. Corrected by using the project wrapper: `.\mvnw.cmd -f white-box-assignment/pom.xml clean test jacoco:report` — PASS, 104 tests, 0 failures/errors/skips. Fresh JaCoCo: 1,083/1,083 instructions, 203/203 branches, 226/226 lines, 30/30 methods, 135/135 complexity, 10/10 classes.
+  - `.\mvnw.cmd -f white-box-assignment/pom.xml org.pitest:pitest-maven:mutationCoverage` — PASS, 191 generated, 188 killed, 3 equivalent survivors, 0 no-coverage.
+  - Playwright Node automation captured current HTML-report screenshots at `evidence/basis-path-final-20261217/jacoco-summary-final-crop-1000.png` and `pit-overview-final-crop-1000.png`; both visually inspected.
+  - `python scripts/append_basis_path_pdf_addendum.py` — PASS; preserved 34 original pages and produced final 38-page PDF with a four-page current-results addendum. Original page text, report metrics, and embedded images validated; `evidence/basis-path-final-20261217/pdf-validation-final.log`.
+- Infeasible paths documented: PE-18 immediately skips the loop after a non-empty-items validation; RE-03 reaches encoder initialization after empty input has already returned, then immediately takes the zero-iteration loop exit. Both conflict with the public input guard and are not executable test scenarios.
+- Evidence and reports: `docs/testing/BASIS_PATH_TRACEABILITY_MATRIX.md`, `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`, `BASIS_PATH_EXECUTION_EVIDENCE.md`, `BASIS_PATH_AUTONOMOUS_PROGRESS.md`, updated white-box report, completion checklist, technical handoff, and `white-box-assignment/REPORT.pdf`. Execution logs are in `docs/testing/evidence/basis-path-final-20261217/`.
+- Other prior verified suites were not rerun because no related source changed: backend 68/68, database integration 7/7, Vitest 7/7, production build pass, anonymous E2E 2 pass / 8 authenticated skipped.
+- Remaining blockers: owner-provided authenticated E2E credentials; two-new-website-bug requirement remains NOT VERIFIED pending authenticated workflows; 26 authoritative requirement mappings require owner/requirements source; reconstructed-source limitation requires instructor clarification; Jira/Xray remains deferred by explicit owner instruction.
+- Git sync: initial Northstar work was pushed to the correct feature branch. Final current documentation/test/evidence changes still need selective commit, push, fetch, and remote hash verification.

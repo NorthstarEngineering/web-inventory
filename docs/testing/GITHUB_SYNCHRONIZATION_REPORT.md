@@ -36,4 +36,12 @@ Excluded and preserved locally: ZIP submission packages, duplicate final-submiss
 
 ## Remaining local work
 
-Only explicitly excluded untracked archives, backups, duplicate packages, research/data files, and temporary outputs remain outside the commit. The basis-path mappings remain incomplete at 52/124 at this synchronization point; testing continues on this branch.
+Only explicitly excluded untracked archives, backups, duplicate packages, research/data files, and temporary outputs remain outside the commit. At this initial synchronization point, the basis-path work was 52/124. The subsequent white-box completion work and its final push verification are recorded below.
+
+
+## Final technical completion synchronization
+
+- Additional local work reviewed for the final push: white-box JUnit witnesses, exact CFG edge-vector traceability and independence analysis, current test/coverage/PIT logs and screenshots, updated white-box reports, and the instructor-named `white-box-assignment/REPORT.pdf` with its validated addendum.
+- Current result before the final push: 122/124 structural basis dimensions, with PE-18 and RE-03 proven infeasible; 122/122 feasible dimensions have executed witnesses. Fresh standalone white-box suite: 104 passed, 0 failed, 0 errors, 0 skipped. JaCoCo: 100% instructions, branches, lines, methods, complexity, and classes. PIT: 188/191 killed (three survivors retained and analyzed).
+- Excluded from Git staging: existing submission archives/packages, compose backups, research/data files, temporary PDFs, generated targets, and unrelated local files. These were preserved.
+- Final commit IDs, remote hash comparison, and post-push working-tree result will be recorded after the final push and fetch verification.

@@ -2,11 +2,11 @@
 
 **Date:** 2026-12-17
 **Repository:** `D:/Restaurant-Inventory-Branches-Management-system`
-**Branch / HEAD:** `test/complete-app-verification` / `201f7b7caad847d62ac04f6822ee69bce21df84a`
+**Branch / HEAD:** `test/complete-app-verification` / update after final push verification
 
 ## Overall status
 
-The current checkout is prepared for independent technical review. It is **not a completed assignment**. Backend, database, frontend, build, anonymous browser checks, and the reconstructed white-box JUnit suite passed. Authenticated browser workflows and the two-new-bugs requirement remain unverified. The latest white-box continuation completed source-CFG complexity calculations and integrated a technical supplement into `white-box-assignment/REPORT.pdf`, preserving the original three pages at the end. Exact basis-path sequences and JUnit witnesses are complete for 15/20 methods (52/124 vectors); five methods remain partial.
+The current checkout is prepared for independent technical review, but the overall V&V assignment is **not complete**. Authenticated browser workflows, the two-new-bugs requirement, and authoritative mapping for 26 test cases remain unresolved. White-box work is complete for every feasible identified basis dimension: 122/124 structural dimensions, with two infeasible zero-iteration routes; 122/122 feasible dimensions have executed JUnit witnesses. The current 38-page instructor `REPORT.pdf` preserves the original 34 pages and appends a four-page results addendum. Final synchronization details are recorded in `GITHUB_SYNCHRONIZATION_REPORT.md`.
 
 ## Work completed
 
@@ -14,9 +14,9 @@ The current checkout is prepared for independent technical review. It is **not a
 2. Reran database migration integration tests: **7/7 PASS** against disposable PostgreSQL 16.15.
 3. Reran frontend Vitest: **7/7 PASS**; production frontend build succeeded with 2,166 modules transformed and non-fatal dependency warnings.
 4. Reran Playwright against the live local frontend/API. Invalid login and anonymous protected-route/API rejection passed. All eight authenticated cases remain individually skipped due missing credentials.
-5. Audited all five reconstructed white-box classes and tests. Added a reversed multi-year leap-year `daysBetween` test, then changed the reconstructed `RunLengthCodec.decode` control flow so its leading-digit loop guard is reachable and asserted by JUnit. Latest JUnit: **94/94 PASS**.
-6. Final white-box continuation removed the redundant pre-loop leading-digit check and made the decoder loop guard testable. Latest JaCoCo: 1,071/1,083 instructions, 203/203 branches, 222/226 lines, 131/135 complexity, 26/30 methods, 10/10 classes. Latest PIT: 188/191 killed, three surviving mutants, zero without coverage. Evidence and analysis are in `WHITE_BOX_TESTING_REPORT.md`.
-7. Completed source-CFG `E−N+2P` / decision cross-check calculations for all 20 methods, refined compound conditions in the `detectBrand` CFG, and documented 52/124 exact basis vectors with JUnit witnesses. Explicitly distinguished 100% branch coverage from incomplete path coverage.
+5. Audited all five reconstructed white-box classes and tests; preserved prior white-box fixes and latest targeted changes. Final standalone white-box JUnit: **104 passed, 0 failures, 0 errors, 0 skipped**.
+6. Fresh final JaCoCo: 1,083/1,083 instructions, 203/203 branches, 226/226 lines, 135/135 complexity, 30/30 methods, 10/10 classes. Fresh PIT: 188/191 killed, three equivalent survivors, zero without coverage. Evidence is under `docs/testing/evidence/basis-path-final-20261217/`.
+7. Completed exact rational CFG rank analysis. Combined path rank is 122/124 structural dimensions; PE-18 and RE-03 are proven infeasible due to non-empty input guards. Executed witnesses cover all 122/122 feasible dimensions. Exact sequence/input/test matrix: `BASIS_PATH_TRACEABILITY_MATRIX.md`.
 8. Added a reproducible validator for the 87-case source workbook/register. It verified 87 source IDs, 87 register rows, zero duplicate/missing IDs, zero mismatches across title/acceptance text/preconditions/steps/expected result, and zero missing evidence files. It reported 79 PASS, 8 SKIPPED, and 26 UNMAPPED requirement mappings.
 9. Reproduced three expected anonymous authentication-boundary behaviors. No new product defect was confirmed; authenticated feature behavior remains inaccessible without an authorized account.
 10. Updated JUnit, white-box, black-box, integration, E2E, bug, checklist and shared work-log documentation. Organized logs, generated reports, coverage screenshots and pre-rerun preservation copies.
@@ -28,7 +28,7 @@ The current checkout is prepared for independent technical review. It is **not a
 | Authenticated Playwright `TC-E2E-001..008` | BLOCKED | `E2E_EMAIL` and `E2E_PASSWORD` are unset. A valid owner-authorized non-production manager/admin account and approval to retain/reset test data are required. These tests create local test inventory records. |
 | Two genuine new website bugs | NOT VERIFIED | No defect reproduced in the tested anonymous/login boundary. Profile, RBAC, branch, product, stock, notification, dashboard and report workflows were not authenticated; therefore no claim of zero bugs across the application. |
 | 26 requirement mappings | PARTIAL | Existing matrix has only high-level `APP-REQ-01..04` / `WB-REQ-01..05`. Cases `TC-UNIT-001..007`, `011..019`, and `025..034` need authoritative criterion-level requirements and stable IDs from the requirements owner. |
-| Full formal path coverage / CFG deliverable | PARTIAL | CFGs now exist for all 20 methods, but source-CFG E/N complexity calculations and exact independent path sequences/test mappings remain incomplete for most methods. Audit: `docs/testing/WHITE_BOX_PATH_COVERAGE.md`. |
+| Feasible basis-path coverage / CFG deliverable | PASS for feasible basis dimension | 122/124 structural dimensions; the other two (PE-18, RE-03) are source-level infeasible zero-iteration paths. Exact rank and traces are independently reviewable in the path matrix and independence analysis. |
 | JaCoCo branch criterion | PASS | Latest run covers 203/203 branches. Invalid leading digit now reaches the in-loop guard; `decode_leadingDigit_rejectedByLoopGuard` verifies the exception. |
 | Jira/Xray | DEFERRED | No Jira project, team invitations, backlog, sprints, Xray integration, or imports were touched in this phase, per owner instruction. |
 | Defect screenshots | NOT APPLICABLE | No confirmed defect exists to capture. Coverage screenshots are provided; successful expected-behavior probes are represented by Playwright assertions and logs. |
@@ -53,7 +53,7 @@ Commands ran from the repository root unless stated otherwise. Exit status was 0
 | `python scripts/validate-black-box-register.py` | PASS; exact counts/mismatch checks below | `evidence/final-technical-handoff-20261217/black-box-reconciliation.log` |
 | Read-only `GET :5173/`, `GET :8080/.well-known/jwks.json`, unauthenticated `GET :8080/api/v1/branches` | 200, 200, 401 respectively | assertions in E2E test + `INTEGRATION_TESTING_REPORT.md` |
 
-Total across distinct runners: **178 PASS, 8 SKIPPED, 0 FAIL** (backend 68 + database integration 7 + white-box 94 + Vitest 7 + Playwright 2). Do not fold the 8 skips into a pass count.
+Prior independent runner results remain: backend 68 PASS, database integration 7 PASS, Vitest 7 PASS, Playwright 2 PASS / 8 SKIPPED. Current clean white-box result is 104 PASS. These suites were not all rerun together; do not combine the counts into a single fresh-run total or fold skips into passes.
 
 ## Files changed or added in this phase
 
@@ -65,15 +65,31 @@ Total across distinct runners: **178 PASS, 8 SKIPPED, 0 FAIL** (backend 68 + dat
 
 ## Git and independent review
 
-No commit, push, reset, clean, branch switch, remote change, Docker pruning, volume removal, compose teardown, production behavior change, or credential modification occurred. Existing uncommitted/untracked content remains. The work is **ready for independent review as a technical handoff**, but mandatory requirements remain unresolved as listed above. The current worktree was not normalized or cleaned; reviewers should inspect `git status` before making any changes.
+The initial project synchronization was pushed to the canonical Northstar remote. The final completion changes are being committed and pushed to the same feature branch without force. No reset, clean, Docker pruning, volume removal, compose teardown, production behavior change, or credential modification occurred. All unrelated untracked packages/backups and the concurrent compose changes remain preserved.
 
 ### Recommended next actions after review
 
 1. Have the requirements owner approve stable IDs/criteria for the 26 unmapped cases.
 2. Provide an authorized disposable non-production E2E account through environment variables and approve local test-data handling; rerun the eight authenticated tests.
 3. Repeat defect discovery on the authenticated workflows and create reports only for confirmed, reproducible defects.
-4. Complete the 72 missing basis-vector sequences and test mappings for `PricingEngine.price`, `CardValidator.isLuhnValid`, `CardValidator.detectBrand`, `RunLengthCodec.encode`, and `RunLengthCodec.decode`.
+4. If the instructor requires executable tests for infeasible structural routes PE-18 and RE-03, request an explicit clarification; public preconditions make them unreachable.
 5. Resume Jira/Xray only when the owner explicitly authorizes that phase and confirms project/import configuration.
+
+## Final autonomous continuation — 2026-12-17
+
+- Added minimum meaningful witnesses: encoder `aa -> a2`; decoder `a2b -> aab`, `a2 -> aa`, `ab2 -> abb`, and malformed `a1b` exception; Mastercard-prefix 12-digit input -> UNKNOWN. Production behavior was not modified in this phase.
+- `python scripts/analyze_whitebox_cfg_basis.py --output docs/testing/BASIS_PATH_INDEPENDENCE_ANALYSIS.md` — PASS, exact rational structural ranks 28/8/16/8/12 for price/Luhn/brand/encode/decode.
+- `python scripts/trace_whitebox_executed_paths.py` — source-level route matrices exact ranks 27/8/16/7/12. `python scripts/build_basis_path_traceability.py` produced 70 new independent vectors; with 52 prior vectors, 122/124 structural dimensions are executed. PE-18 and RE-03 are proven infeasible immediate zero-iteration paths; all feasible basis dimensions are witnessed (122/122). No unbounded exhaustive loop-path claim.
+- `.\mvnw.cmd -f white-box-assignment/pom.xml clean test jacoco:report` — PASS, 104 tests, 0 failures, 0 errors, 0 skipped. Fresh JaCoCo: 1,083/1,083 instructions, 203/203 branches, 226/226 lines, 30/30 methods, 135/135 complexity, 10/10 classes. Log: `docs/testing/evidence/basis-path-final-20261217/maven-clean-test-jacoco.log`.
+- `.\mvnw.cmd -f white-box-assignment/pom.xml org.pitest:pitest-maven:mutationCoverage` — PASS, 191 generated, 188 killed, 3 survived, 0 no-coverage. The survivors remain the three previously analyzed equivalent mutants. Log: `docs/testing/evidence/basis-path-final-20261217/maven-pitest.log`.
+- Captured readable current JaCoCo/PIT screenshots from actual HTML reports; embedded them in the appended PDF supplement. Final `REPORT.pdf` is 38 pages: the original 34 pages are preserved, followed by a four-page final-results addendum. PDF text/page/image validation passed; see `evidence/basis-path-final-20261217/pdf-validation-final.log`.
+- Updated `WHITE_BOX_PATH_COVERAGE.md`, `WHITE_BOX_TESTING_REPORT.md`, `BASIS_PATH_TRACEABILITY_MATRIX.md`, `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`, `BASIS_PATH_EXECUTION_EVIDENCE.md`, `BASIS_PATH_AUTONOMOUS_PROGRESS.md`, `FINAL_COMPLETION_CHECKLIST.md`, this handoff, and `AI_COLLABORATION.md`.
+- GitHub synchronization report and exact latest remote SHA are updated after final push. No production source or Compose/Docker files were changed.
+- Overall assignment remains open: eight authenticated E2E cases require owner-provided credentials; two new genuine website defects remain NOT VERIFIED until authenticated workflows can be tested; 26 requirement mappings and instructor source provenance require owner/instructor input; Jira/Xray stays deferred.
+
+## Historical snapshots (superseded by final continuation above)
+
+The dated sections below preserve earlier handoff states. Their interim counts and statuses are historical; use the final continuation at the top for current results.
 
 ## White-box completion continuation — 2026-12-17
 
