@@ -21,3 +21,8 @@
 | Reconstructed source provenance | OWNER / INSTRUCTOR CLARIFICATION | The five white-box classes were reconstructed from specification; original instructor implementations were unavailable. `BUGS.md` only reports reconstructed-source findings. |
 
 The white-box deliverables are ready for independent technical review, but complete feasible basis-path coverage is NOT VERIFIED. The overall V&V assignment remains open because authenticated E2E, the two-new-bug investigation, authoritative mapping for 26 cases, and owner/instructor-dependent work are unresolved.
+
+## Jira mini-sprint gate
+
+- **Status: NOT COMPLIANT / BLOCKED.** See `JIRA_MINI_QA_SPRINT_COMPLIANCE.md` for live observations, the compliance matrix, and owner dependencies.
+- No Jira changes, website executions, screenshot attachments, or Xray imports are claimed from this phase.

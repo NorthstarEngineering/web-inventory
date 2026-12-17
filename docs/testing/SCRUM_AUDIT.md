@@ -28,3 +28,7 @@ Confirm whether `SCRUM` is the correct project for this assignment or provide th
 ## Jira target reconciliation — 2026-12-17
 
 The prior handover reports fallback Jira issue `SVNQ-73` in project `SVNQ`; its current live state could not be verified. The UI available in this phase showed `Software V&V – nopCommerce QA`, a separate project, and was not used to infer assignment backlog or team activity. No Jira edits were made. Local records list nine names while the prompt references a finalized six-member team; the authoritative six and account IDs remain owner input. Sprint ownership, estimates, completion and board evidence are NOT VERIFIED.
+
+## Jira compliance follow-up — 2026-12-17
+
+Live read-only Jira inspection: `SVNQ-73` is a Task under Epic `SVNQ-42`; its visible case children remain subtasks of that Task. Jira displayed 92 children (87 cases and five management items), 84/92 Done, with `SVNQ-164` In Progress. The eight authenticated cases `SVNQ-153`–`SVNQ-160` remain To Do. A parent comment cites 79 PASS/8 SKIPPED from the repository register; this does not verify actual nopCommerce browser runs. Sample `SVNQ-74` does not contain all required template fields and points to local test-report evidence. Jira warned that searches/reports/attachments may be incomplete during migration indexing. No Jira edits were made; the detailed compliance result is NOT COMPLIANT / BLOCKED in `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`.

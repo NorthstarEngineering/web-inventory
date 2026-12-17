@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17
 **Repository:** `D:/Restaurant-Inventory-Branches-Management-system`
-**Branch / verified implementation HEAD:** `test/complete-app-verification` / `e502a39d05201d8928f0ef2dd78c874cf0d1a153` (documentation-only sync record follows)
+**Branch / verified implementation HEAD:** `test/complete-app-verification` / `981079ae9e5850d68f4652ffe654ad10ab6d57a6` (final V&V reconciliation push; Jira documentation follow-up pending)
 
 ## Overall status
 
@@ -122,3 +122,7 @@ The formal basis-path mapping remains 52/124. Five methods still lack complete e
 Added two run-length cases: alternating single/repeated encoding runs and decoding a multi-digit count followed by further outer-loop characters. The latest clean suite passes 100/100 with no failures, errors, or skips. JaCoCo is 100% for instructions, branches, lines, methods, and complexity. Latest execution logs: `docs/testing/evidence/maximum-coverage-path-witnesses-iteration-20261217.log` and `docs/testing/evidence/maximum-coverage-path-witnesses-pit-20261217.log` (PIT 188/191; three documented equivalents).
 
 These tests have not yet been mapped as a checked linearly independent basis. Formal path mapping remains 52/124, and the task is still incomplete.
+
+## Jira mini-sprint status — 2026-12-17
+
+The follow-up began after commit `981079ae9e5850d68f4652ffe654ad10ab6d57a6` was push-verified. Live UI inspection confirmed the fallback register hierarchy and sampled test-case field deficiencies. No Jira edits or test executions were performed. Jira compliance is NOT COMPLIANT / BLOCKED pending connector availability, verified roster/story allocation, clarification of the nopCommerce vs. Apex Inventory subject, authorized non-production test access/data, and the end of migration indexing. Full findings: `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`.

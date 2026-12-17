@@ -45,3 +45,11 @@ Only explicitly excluded untracked archives, backups, duplicate packages, resear
 - Current result before the final push: 122/124 structural basis dimensions, with PE-18 and RE-03 proven infeasible; 122/122 feasible dimensions have executed witnesses. Fresh standalone white-box suite: 104 passed, 0 failed, 0 errors, 0 skipped. JaCoCo: 100% instructions, branches, lines, methods, complexity, and classes. PIT: 188/191 killed (three survivors retained and analyzed).
 - Excluded from Git staging: existing submission archives/packages, compose backups, research/data files, temporary PDFs, generated targets, and unrelated local files. These were preserved.
 - Completion commit `e502a39d05201d8928f0ef2dd78c874cf0d1a153` (`test(qa): complete feasible white-box path evidence`) — pushed to `web-inventory/test/complete-app-verification` without force. `git fetch web-inventory` verified local and remote both at this commit; `git rev-list --left-right --count ...` returned `0 0`. Documentation-only follow-up `aecc0796743296175769e2f40b9efc044080c183` also pushed and fetch-verified at that SHA with ahead/behind `0 0`. This report update is a later docs-only commit on the same branch; the final branch SHA is given in the handoff response.
+
+## Jira mini QA sprint sync — 2026-12-17
+
+Local documentation now records the live read-only Jira compliance audit and blockers in `docs/testing/JIRA_MINI_QA_SPRINT_COMPLIANCE.md`. This documentation update has not yet been committed or pushed. No Jira changes were made. Final synchronization must be reported only after a local commit and remote SHA verification.
+
+## Superseding result clarification — 2026-12-17
+
+Use `FINAL_TESTING_ACCEPTANCE_REPORT.md` for current white-box status: 122/124 executed structural vectors, while feasible-basis completeness is NOT VERIFIED. Earlier synchronization entries in this file that state 122/122 feasible dimensions are historical and were corrected; no full feasible-basis claim is supported.

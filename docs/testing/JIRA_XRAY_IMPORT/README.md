@@ -6,3 +6,13 @@
 ## Current Jira reconciliation — 2026-12-17
 
 A previous project handover reports Jira-native fallback register issue `SVNQ-73`. Its current live status was not independently verified. During this phase, the available connected Jira UI opened a separate `Software V&V – nopCommerce QA` project, not an established Northstar/Restaurant Inventory target, so it was not treated as project evidence. No Jira or Xray changes were made. The normalized CSV files remain internal-preparation data and are not verified against a live importer.
+
+## Jira mini QA sprint audit — 2026-12-17 06:37 UTC
+
+Live Jira UI inspection at SVNQ-73 and SVNQ-74 established that SVNQ-73 is a Task under Epic SVNQ-42 and holds the 87 source cases as subtasks, along with five management subtasks. The page showed 84/92 children Done; SVNQ-164 was In Progress; TC-E2E-001..008 (SVNQ-153..160) were To Do. A parent comment reports 79 PASS and 8 SKIPPED from repository register data, not a fresh live nopCommerce execution. Sample SVNQ-74 lacks explicit fields required by the new 16-field template and references local Surefire evidence. A migration banner warned that Jira search, reports, attachments and some filters could be incomplete for up to 12 hours.
+
+No Jira changes were made. Compliance is NOT COMPLIANT / BLOCKED: the requested story hierarchy and per-student roster/story mapping are unverified; mandatory test fields and relevant screenshot attachments are not established; the source cases concern Northstar/Apex Inventory and their applicability to nopCommerce was not demonstrated; and no authorized non-production website execution was evidenced. See `../JIRA_MINI_QA_SPRINT_COMPLIANCE.md`. The Atlassian connector is not connected; a connection is needed for a comprehensive auditable bulk update. No Xray import is claimed.
+
+## Jira live-state correction — 2026-12-17
+
+The earlier notes above that said SVNQ-73 was unverified are superseded by `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`: live UI access confirmed SVNQ-73 and sample SVNQ-74. This was a read-only audit. The observed Jira hierarchy is noncompliant with story-parenting; the sample test description is incomplete for the newly mandated 16-field template. Do not use the 79 PASS comment as proof of live nopCommerce execution. The audit was limited by Jira's migration warning and the absence of a connected Atlassian connector.
