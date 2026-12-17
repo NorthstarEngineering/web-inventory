@@ -6,7 +6,7 @@
 
 ## Acceptance summary
 
-White-box testing has 122/124 executed vectors from the selected structural basis. Two selected vectors are infeasible; whether another feasible basis completes the full dimension has not been established, so basis-path completion is PARTIAL / NOT VERIFIED. The overall V&V assignment is **not complete** because authenticated browser verification, the required two genuine website defects, and 26 authoritative requirement mappings still depend on owner access or source records.
+White-box testing has 122/124 executed vectors from the selected structural basis. Two selected vectors are infeasible; whether another feasible basis completes the full dimension has not been established, so basis-path completion is PARTIAL / NOT VERIFIED. One new defect is confirmed: BUG-API-001 (malformed login JSON receives 401). BUG-WEB-001 was withdrawn after the owner confirmed both Poshinki and Apex branding are acceptable. The overall V&V assignment is **not complete** because authenticated browser verification, Jira registration/Xray execution, and 26 authoritative requirement mappings remain unresolved.
 
 ## 1. GitHub synchronization
 
@@ -52,7 +52,7 @@ Command: `.\mvnw.cmd -f white-box-assignment/pom.xml clean test jacoco:report` â
 
 New or extended witnesses assert encoder minimum repeated run, decoder count run ending and following literal, malformed count followed by a character, and non-Visa 12-digit boundary. No production source was modified.
 
-Previously verified independent runners, not rerun during this white-box-only change: backend 68/68, database integration 7/7, frontend Vitest 7/7, production build PASS (2,166 modules), anonymous Playwright 2 PASS. Authenticated Playwright 8 remain SKIPPED/BLOCKED, never counted as PASS. Their prior evidence is referenced in `FINAL_TECHNICAL_HANDOFF.md`.
+Previously verified independent runners: backend 68/68, database integration 7/7, frontend Vitest 7/7, production build PASS (2,166 modules). Latest full Playwright suite after adding Description cases: **3 PASS, 11 SKIPPED, 1 FAIL** (15 total). Three anonymous/login-form checks pass; eight authenticated workflow cases and three Description cases remain skipped; BUG-API-001 fails because actual HTTP 401 differs from expected 400. The withdrawn branding assertion is corrected and is not counted as a defect. Evidence is in `evidence/browser-e2e/runs/20261217-apex-description-e2e/`. Earlier run counts remain separately identified and are not combined.
 
 ## 6. Assignment documents and PDF
 
@@ -65,7 +65,7 @@ Previously verified independent runners, not rerun during this white-box-only ch
 | Item | Status | Required action |
 |---|---|---|
 | Authenticated TC-E2E-001..008 | BLOCKED BY OWNER | Supply authorized non-production `E2E_EMAIL` and `E2E_PASSWORD`; no account was fabricated and authentication was not bypassed. |
-| Two new genuine website bugs | NOT VERIFIED | Repeat discovery on authenticated feature workflows; do not fabricate defects. |
+| Two new genuine website/application bugs | NOT MET / NOT VERIFIED | One defect, BUG-API-001, is confirmed. BUG-WEB-001 was withdrawn after owner clarification. Jira Bug registration is not verified and authenticated workflows remain untested. See `BUG_REPORT.md` and focused evidence. |
 | 26 criterion-level requirements | BLOCKED BY SOURCE/OWNER | Provide authoritative acceptance criteria and IDs; no identifiers were invented. |
 | Original white-box implementation comparison | INSTRUCTOR CLARIFICATION | Original classes were not present; current findings apply to reconstructed classes. |
 | Jira / Xray / Agile submission | NOT READY / NOT COMPLIANT | Connected live audit: 87 cases remain under Task `SVNQ-73`, not Stories; 16 headings exist but required values/evidence are deficient; zero case attachments were returned; no Xray Test type or Bug issues exist; 26 cases remain unmapped. Active Sprint 1 is 6/11 Done (55%). See `JIRA_MINI_QA_SPRINT_COMPLIANCE.md` and the status reconciliation in `docs/ASSIGNMENT.md`. |
@@ -82,7 +82,7 @@ python scripts/build_basis_path_traceability.py
 python scripts/append_basis_path_pdf_addendum.py
 ```
 
-**Overall decision:** white-box deliverables are available for review; complete feasible-basis coverage is NOT VERIFIED. The full assignment is NOT READY FOR SUBMISSION: two genuine defects are not confirmed; 26 mappings are unresolved; live nopCommerce execution, Xray, case-to-story hierarchy, screenshot evidence, and final project export are missing. Current Jira findings and a compliance comment on `SVNQ-73` are documented; no Xray import or Jira test execution is claimed.
+**Overall decision:** white-box deliverables are available for review; complete feasible-basis coverage is NOT VERIFIED. The full assignment is NOT READY FOR SUBMISSION: only one new application defect is confirmed locally, and live Jira Bug registration is unverified; 26 mappings are unresolved; authenticated Apex workflows, Xray execution, case-to-story hierarchy, required Jira evidence attachments, and final project export are missing. Current Jira findings and a compliance comment on `SVNQ-73` are documented; no Xray import or Jira test execution is claimed.
 
 
 ## Git synchronization result

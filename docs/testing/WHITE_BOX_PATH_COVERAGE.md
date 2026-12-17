@@ -14,10 +14,10 @@
 
 | Class / method | V(G) | Branches covered | Test witnesses / path families |
 |---|---:|---:|---|
-| `PricingEngine.price` | 28 | 52/52 | `PricingEngineTest`: invalid list/tier/item paths; quantity and price validation; bulk tiers 9/10/50/100; taxable and exempt lines; tier thresholds; blank/valid/invalid coupons; PCT20 cap and GOLD exclusion; zero subtotal; shipping threshold and express combinations; stacked-discount cap. |
+| `PricingEngine.price` | 30 source CFG; 28 JaCoCo | 52/52 | `PricingEngineTest`: invalid list/tier/item/region paths; quantity and price validation; bulk tiers 9/10/50/100; taxable and exempt lines; tier thresholds; blank/valid/invalid coupons; PCT20 cap and GOLD exclusion; zero subtotal; shipping threshold and express combinations; stacked-discount cap; NaN rounding exception. |
 | `PricingEngine.taxRate` | 6 | 7/7 | `taxRate_validRegions_returnsExpectedRate`, `taxRate_nullRegion_throwsIllegalArgumentException`, `taxRate_unknownRegion_throwsIllegalArgumentException`: null, four supported cases, default case. |
 | `PricingEngine.round2` | 1 | n/a | All `price` results assert rounded outputs at two decimal places. |
-| `CardValidator.isLuhnValid` | 9 | 16/16 | `isLuhnValid_0Iterations_emptyOrWhitespace_returnsFalse`, `isLuhnValid_1Iteration_singleDigit`, `isLuhnValid_2Iterations_twoDigits`, `isLuhnValid_typical16AndMax19Iterations_andNonDigit`: 0, 1, 2, 16 and 19 digit iterations; valid/invalid sums; digit/non-digit; doubled digit below/above 10. |
+| `CardValidator.isLuhnValid` | 8 source CFG; 9 JaCoCo | 16/16 | `isLuhnValid_0Iterations_emptyOrWhitespace_returnsFalse`, `isLuhnValid_1Iteration_singleDigit`, `isLuhnValid_2Iterations_twoDigits`, `isLuhnValid_typical16AndMax19Iterations_andNonDigit`: 0, 1, 2, 16 and 19 digit iterations; valid/invalid sums; digit/non-digit; doubled digit below/above 10. |
 | `CardValidator.detectBrand` | 16 | 30/30 | `detectBrand_emptyOrNonDigit_returnsUnknown` and parameterized `detectBrand_boundariesAndMcdc`: VISA lengths, MasterCard 51/55 and 2221/2720 boundaries, length/prefix mismatches, AMEX 34/37 and invalid prefixes. |
 | `CardValidator.isAcceptable` | 3 | 4/4 | `isAcceptable_knownBrandAndLuhnValid_returnsTrue`; `isAcceptable_unknownBrandOrInvalidLuhn_returnsFalse` covers unknown brand short-circuit and known brand with invalid checksum. |
 | `CardValidator.normalize` | 2 | 2/2 | Null rejection in `nullInput_throwsIllegalArgumentException`; spaces/dashes normalized by valid-number tests. |
@@ -37,7 +37,7 @@ Counts below come from the linked source CFGs after merging all method return/th
 
 | Method | N nodes | E edges | P | Calculation | V(G) | D+1 | JaCoCo V(G) | Cross-check |
 |---|---:|---:|---:|---|---:|---:|---:|---|
-| `PricingEngine.price` | 60 | 86 | 1 | `86−60+2(1)` | 28 | 28 | 28 | Match |
+| `PricingEngine.price` | 61 | 89 | 1 | `89−61+2(1)` | 30 | 28 | 28 | +2 source exception-exit edges; see note |
 | `PricingEngine.taxRate` | 11 | 15 | 1 | `15−11+2(1)` | 6 | 6 | 6 | Match |
 | `PricingEngine.round2` | 5 | 4 | 1 | `4−5+2(1)` | 1 | 1 | 1 | Match |
 | `CardValidator.isLuhnValid` | 20 | 26 | 1 | `26−20+2(1)` | 8 | 8 | 9 | +1 bytecode branch; see note |
@@ -60,7 +60,7 @@ Counts below come from the linked source CFGs after merging all method return/th
 
 `CardValidator.isLuhnValid` source CFG has seven decision contributions: empty check, loop check, the two short-circuit character-range checks, `doubleDigit`, doubled-digit threshold, and checksum result; hence source `V=8`. Javac lowers `doubleDigit = !doubleDigit` to conditional bytecode (inspect with `javap -c`), and JaCoCo counts that compiler-generated conditional as one additional bytecode decision, reporting V=9. It does not add an independent source-level input choice. The diagram preserves the actual source operation as an action node; source CFG and bytecode metrics are kept distinct.
 
-After the decoder guard fix, JaCoCo reports **1,071/1,083 instructions (98.89%)**, **203/203 branches (100%)**, **222/226 lines (98.23%)**, **26/30 methods (86.67%)**, **131/135 cyclomatic complexity covered (97.04%)**, and **10/10 classes**. Aggregate totals include synthetic/default and nested record/enum code; method-level results above identify the application methods directly.
+Historical baseline after the decoder guard fix: JaCoCo reported **1,071/1,083 instructions (98.89%)**, **203/203 branches (100%)**, **222/226 lines (98.23%)**, **26/30 methods (86.67%)**, **131/135 cyclomatic complexity covered (97.04%)**, and **10/10 classes**. The later 104-test final run and current XML are summarized under “Fresh aggregate gap review” below.
 
 ## Basis-path witnesses for `DateUtil.daysBetween`
 
@@ -125,10 +125,12 @@ The constructor test checks class constructibility, a property of the public typ
 
 The three PIT survivors were rechecked in the fresh XML: (1) the doubled decimal digit can only be even, so `d > 9` and `d >= 9` behave identically; (2) `sum % 10 == 0` is unchanged when the accumulated sum is negated; (3) `daysBetween` returns in the equal-year branch before the mutated year-order comparison is reached. Thus all 188 distinguishable mutants are killed; 3/191 are equivalent survivors and are not counted as kills.
 
+The additional bounded source-predicate exploration found ranks 27/28 for `PricingEngine.price` and 7/8 for `RunLengthCodec.encode`, including deterministic pricing lists of up to 12 items, 219 malformed-item-after-prefix cases, and encoder loop patterns through 100 characters. See [BASIS_PATH_INDEPENDENCE_ANALYSIS.md](BASIS_PATH_INDEPENDENCE_ANALYSIS.md) and `evidence/basis-path-final-20261217/feasible-path-rank-exploration-extended-v3.log`. This is not a JUnit run or a proof over all inputs; structural basis status remains 122/124 selected dimensions with feasible-basis completion NOT VERIFIED.
+
 ## Final white-box execution
 
 Fresh commands: `.\mvnw.cmd -B -ntp -f white-box-assignment/pom.xml clean test` and `.\mvnw.cmd -B -ntp -f white-box-assignment/pom.xml org.pitest:pitest-maven:mutationCoverage`.
-Latest results: **100 tests, 0 failures, 0 errors, 0 skipped**; JaCoCo **1,083/1,083 instructions, 203/203 branches, 226/226 lines, 30/30 methods, 135/135 complexity**; PIT **191 generated, 188 killed, 3 equivalent survivors, 0 no-coverage**. Logs: `docs/testing/evidence/maximum-coverage-path-witnesses-iteration-20261217.log` and `docs/testing/evidence/maximum-coverage-path-witnesses-pit-20261217.log`. Fresh JaCoCo HTML/XML: `white-box-assignment/target/site/jacoco/`; fresh PIT HTML/XML: `white-box-assignment/target/pit-reports/`.
+Latest results: **104 tests, 0 failures, 0 errors, 0 skipped**; JaCoCo **1,083/1,083 instructions, 203/203 branches, 226/226 lines, 30/30 methods, 135/135 complexity**; PIT **191 generated, 188 killed, 3 surviving equivalent mutants, 0 no-coverage**. Logs: `docs/testing/evidence/basis-path-final-20261217/maven-clean-test-jacoco.log` and `maven-pitest.log`. Preserved current report XML and verification: `docs/testing/evidence/whitebox-coverage-current-20261217/`; generated JaCoCo HTML/XML: `white-box-assignment/target/site/jacoco/`; PIT HTML/XML: `white-box-assignment/target/pit-reports/`.
 
 ## Method CFG index and assignment compliance
 

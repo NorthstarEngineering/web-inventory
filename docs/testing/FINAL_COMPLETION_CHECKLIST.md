@@ -13,14 +13,14 @@
 | Existing backend suite | PASS (prior verified run) | 68/68; evidence `evidence/final-technical-handoff-20261217/backend-unit-and-integration.log`. Not rerun because this phase changed only standalone white-box tests/docs. |
 | Database integration | PASS (prior verified run) | 7/7 against PostgreSQL 16.15; prior handoff evidence. Not rerun; no related code changed. |
 | Frontend Vitest / production build | PASS (prior verified run) | 7/7 and production build of 2,166 modules; prior handoff evidence. Not rerun; no frontend code changed. |
-| Playwright unauthenticated cases | PASS (prior verified run) | 2 passed. |
+| Current full Playwright execution | PARTIAL / KNOWN FAILURE | 3 PASS, 11 SKIPPED (authenticated TC-E2E-001..008 and TC-DESC-001..003), 1 FAIL reproducing BUG-API-001. Current log and artifacts: `evidence/browser-e2e/runs/20261217-apex-description-e2e/`. The withdrawn branding assertion is corrected. |
 | Authenticated Playwright TC-E2E-001..008 | BLOCKED BY OWNER | Valid authorized non-production `E2E_EMAIL`/`E2E_PASSWORD` are absent; tests remain skipped, not passed. |
-| Two new website bugs | NOT VERIFIED | No confirmed defect in unauthenticated scope. Authenticated application workflows remain inaccessible; no speculative defects reported. |
+| Two new website/application bugs | NOT MET / NOT VERIFIED | Only BUG-API-001 is confirmed. BUG-WEB-001 is withdrawn by owner clarification; Jira Bug records are uncreated/unverified and authenticated feature workflows remain inaccessible. |
 | Requirements gaps | PARTIAL / OWNER INPUT | 26 cases require authoritative acceptance-criterion IDs/mappings. No IDs invented. |
 | Jira/Xray | AUTHORIZED FOLLOW-UP AFTER PUSH | No Jira changes in this phase. Prior handover reports fallback issue `SVNQ-73`; current status unverified. No Xray entities verified; Jira mini-sprint is authorized as a separate phase after repository push; live issues must be audited first. |
 | Reconstructed source provenance | OWNER / INSTRUCTOR CLARIFICATION | The five white-box classes were reconstructed from specification; original instructor implementations were unavailable. `BUGS.md` only reports reconstructed-source findings. |
 
-The white-box deliverables are ready for independent technical review, but complete feasible basis-path coverage is NOT VERIFIED. The overall V&V assignment remains open because authenticated E2E, the two-new-bug investigation, authoritative mapping for 26 cases, and owner/instructor-dependent work are unresolved.
+The white-box deliverables are ready for independent technical review, but complete feasible basis-path coverage is NOT VERIFIED. The two-defect assignment target is unmet: only BUG-API-001 is confirmed. Jira Bug registration and authenticated defect search remain incomplete. The overall V&V assignment remains open because authenticated E2E, Xray, authoritative mapping for 26 cases, Agile evidence, and owner/instructor-dependent work are unresolved.
 
 ## Jira mini-sprint gate
 
@@ -33,4 +33,4 @@ The white-box deliverables are ready for independent technical review, but compl
 - The active SVNQ sprint has 11 issues: 6 Done, 3 In Progress, 2 To Do (55% by issue count). Six assignees are visible on current workstream stories; their issue content is not one meaningful website-feature story per student.
 - All 87 case subtasks have 16 headings but inadequate/missing values for story parent, concrete test data, human tester, browser environment, execution date, and screenshot. Connector queries returned zero attachments and zero Bug issues; recheck attachments after Jira migration indexing completes.
 - Xray is unavailable in the current issue types. There is no Xray execution and no project export.
-- Two verified new bugs, live nopCommerce website execution, authoritative mapping for 26 cases, per-story test subtask hierarchy, and sprint-board screenshot remain unresolved. **NOT READY FOR SUBMISSION.**
+- Two application defects are confirmed, but authenticated Apex execution, authoritative mapping for 26 cases, per-story test subtask hierarchy, and sprint-board screenshot remain unresolved. SVNQ is titled for nopCommerce even though the owner confirms Apex Inventory is the target, so Jira destination alignment needs verification. Jira Bug entries and Xray execution are still unverified. **NOT READY FOR SUBMISSION.**

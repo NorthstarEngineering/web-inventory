@@ -54,6 +54,8 @@ The former four aggregate misses were compiler-generated default constructors of
 - Baseline comparison: [coverage-comparison-20261217.txt](evidence/maximum-coverage-comparison-20261217.txt); the clean-run counters match the preserved pre-run reports.
 - JaCoCo HTML/XML/CSV: `white-box-assignment/target/site/jacoco/` (fresh 104-test report)
 - PIT HTML/XML: `white-box-assignment/target/pit-reports/`
+- Preserved current JaCoCo/PIT XML and report verification: [whitebox-coverage-current-20261217](evidence/whitebox-coverage-current-20261217/)
+- Exact source-predicate rank exploration: [latest extended output](evidence/basis-path-final-20261217/feasible-path-rank-exploration-extended-v3.log); rerunnable with `python scripts/audit_whitebox_feasible_path_rank.py`
 - JaCoCo screenshots: [current 104-test aggregate](evidence/basis-path-final-20261217/jacoco-summary-final-crop-1000.png), [previous RunLengthCodec detail](evidence/jacoco-runlengthcodec-branch-fix-20261217.png)
 - PIT screenshot: [current PIT overview](evidence/basis-path-final-20261217/pit-overview-final-crop-1000.png)
 - Pre-change reports preserved at `docs/testing/evidence/20261217-decode-branch-fix-before-run/`.

@@ -150,3 +150,14 @@ The remaining graph basis dimensions are represented by executed source-level ro
 ## Feasible-basis completion status correction — 2026-12-17
 
 Exact rational rank verifies independence of the selected structural CFG basis vectors and the recorded executed route vectors. The executed witnesses have combined rank 122/124. PE-18 and RE-03 are proven infeasible as selected graph routes. This alone does not prove the feasible path space has dimension 122, and no proof has been produced that excludes alternate feasible vectors replacing these two candidates. Accordingly, full feasible-basis coverage is PARTIAL / NOT VERIFIED. JaCoCo branch coverage remains a separate metric and does not resolve this path-space question.
+
+## Bounded source-predicate exploration — 2026-12-17
+
+To search for a feasible replacement vector without adding redundant JUnit cases, the checked-in source path tracer was explored over equivalence representatives. The deterministic script is `scripts/audit_whitebox_feasible_path_rank.py`; run it from the repository root with `python scripts/audit_whitebox_feasible_path_rank.py`. Output is preserved at `docs/testing/evidence/basis-path-final-20261217/feasible-path-rank-exploration.log`.
+
+| Method | Exploration domain | Distinct edge vectors | Exact rank | Structural V(G) |
+|---|---|---:|---:|---:|
+| `PricingEngine.price` | 851,760 one-/two-item boundary cases plus 150,000 deterministic executions over 10,000 lists of 1–12 items; 219 cases place each malformed item type after zero, one, or two valid prefix items; existing invalid-input scenarios included | 70,086 | 27 | 28 |
+| `RunLengthCodec.encode` | 9,842 strings including null (lengths 0–8 over digit/nondigit/equality representatives), plus 500 long-loop patterns covering runs and transitions through length 100 | 572 | 7 | 8 |
+
+No new independent edge-vector dimension was found. The script is an analysis model based on source predicates, not JUnit execution or a proof over every possible Java string/number/list. The precondition explanation still proves that PE-18 and RE-03 themselves are infeasible, while finite exploration does not eliminate every possible alternate feasible basis. Therefore the formal status remains **122/124 selected structural vectors executed; complete feasible-basis coverage NOT VERIFIED**. No test was added merely to inflate test count.

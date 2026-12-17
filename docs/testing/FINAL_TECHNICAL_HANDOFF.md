@@ -6,19 +6,19 @@
 
 ## Overall status
 
-The current checkout is prepared for independent technical review, but the overall V&V assignment is **not complete**. Authenticated browser workflows, the two-new-bugs requirement, authoritative mapping for 26 test cases, and the separately authorized Jira compliance phase remain unresolved. White-box route work has 122/124 executed vectors from the selected structural basis. PE-18 and RE-03 are infeasible selected routes, but an alternate feasible basis was not ruled out; complete feasible basis-path coverage is PARTIAL / NOT VERIFIED. The current 39-page instructor `REPORT.pdf` opens with a current-results cover, preserves the 34-page historical body, and appends a four-page results addendum. Final synchronization details are recorded in `GITHUB_SYNCHRONIZATION_REPORT.md`.
+The current checkout is prepared for independent technical review, but the overall V&V assignment is **not complete**. Authenticated browser workflows, authoritative mapping for 26 test cases, and the separately authorized Jira compliance phase remain unresolved. One defect is confirmed in accessible scope (BUG-API-001); the branding assertion was withdrawn after owner clarification. Authenticated workflows could reveal additional issues. White-box route work has 122/124 executed vectors from the selected structural basis. PE-18 and RE-03 are infeasible selected routes, but an alternate feasible basis was not ruled out; complete feasible basis-path coverage is PARTIAL / NOT VERIFIED. The current 39-page instructor `REPORT.pdf` opens with a current-results cover, preserves the 34-page historical body, and appends a four-page results addendum. Final synchronization details are recorded in `GITHUB_SYNCHRONIZATION_REPORT.md`.
 
 ## Work completed
 
 1. Reran backend/database-support/inventory/notification and Testcontainers suites: **68/68 PASS**.
 2. Reran database migration integration tests: **7/7 PASS** against disposable PostgreSQL 16.15.
 3. Reran frontend Vitest: **7/7 PASS**; production frontend build succeeded with 2,166 modules transformed and non-fatal dependency warnings.
-4. Reran Playwright against the live local frontend/API. Invalid login and anonymous protected-route/API rejection passed. All eight authenticated cases remain individually skipped due missing credentials.
+4. Latest full Playwright run against the live local frontend/API: **3 PASS, 11 SKIPPED, 1 FAIL** (15 total). Anonymous invalid-login, protected-route/API, and sign-in-form rendering checks passed; eight authenticated workflow cases and three Description-field cases remain skipped; BUG-API-001 alone fails (401 observed vs. 400 expected). The previous branding assertion was corrected because the owner accepts either brand.
 5. Audited all five reconstructed white-box classes and tests; preserved prior white-box fixes and latest targeted changes. Final standalone white-box JUnit: **104 passed, 0 failures, 0 errors, 0 skipped**.
 6. Fresh final JaCoCo: 1,083/1,083 instructions, 203/203 branches, 226/226 lines, 135/135 complexity, 30/30 methods, 10/10 classes. Fresh PIT: 188/191 killed, three equivalent survivors, zero without coverage. Evidence is under `docs/testing/evidence/basis-path-final-20261217/`.
 7. Completed exact rational CFG rank analysis. Combined path rank is 122/124 structural dimensions; PE-18 and RE-03 are proven infeasible due to non-empty input guards. 122 executed independent vectors have JUnit witnesses; feasible-basis completeness remains NOT VERIFIED. Exact sequence/input/test matrix: `BASIS_PATH_TRACEABILITY_MATRIX.md`.
 8. Added a reproducible validator for the 87-case source workbook/register. It verified 87 source IDs, 87 register rows, zero duplicate/missing IDs, zero mismatches across title/acceptance text/preconditions/steps/expected result, and zero missing evidence files. It reported 79 PASS, 8 SKIPPED, and 26 UNMAPPED requirement mappings.
-9. Reproduced three expected anonymous authentication-boundary behaviors. No new product defect was confirmed; authenticated feature behavior remains inaccessible without an authorized account.
+9. Reproduced three expected anonymous authentication-boundary behaviors and subsequently confirmed BUG-API-001: malformed JSON to the public login endpoint returns 401 instead of 400. Authenticated feature behavior remains inaccessible without a valid authorized local account.
 10. Updated JUnit, white-box, black-box, integration, E2E, bug, checklist and shared work-log documentation. Organized logs, generated reports, coverage screenshots and pre-rerun preservation copies.
 
 ## Partial, blocked, and unresolved work
@@ -26,12 +26,12 @@ The current checkout is prepared for independent technical review, but the overa
 | Task | Status | Exact limitation / owner input |
 |---|---|---|
 | Authenticated Playwright `TC-E2E-001..008` | BLOCKED | `E2E_EMAIL` and `E2E_PASSWORD` are unset. A valid owner-authorized non-production manager/admin account and approval to retain/reset test data are required. These tests create local test inventory records. |
-| Two genuine new website bugs | NOT VERIFIED | No defect reproduced in the tested anonymous/login boundary. Profile, RBAC, branch, product, stock, notification, dashboard and report workflows were not authenticated; therefore no claim of zero bugs across the application. |
+| Two genuine new application defects | NOT MET / NOT VERIFIED | BUG-API-001 is the sole confirmed defect. BUG-WEB-001 is withdrawn. Jira Bug records are not created/verified; authenticated workflows could reveal additional defects. |
 | 26 requirement mappings | PARTIAL | Existing matrix has only high-level `APP-REQ-01..04` / `WB-REQ-01..05`. Cases `TC-UNIT-001..007`, `011..019`, and `025..034` need authoritative criterion-level requirements and stable IDs from the requirements owner. |
 | Feasible basis-path coverage / CFG deliverable | PARTIAL / NOT VERIFIED for complete feasible basis coverage | 122/124 vectors from selected structural bases are executed; PE-18 and RE-03 selected vectors are infeasible. An alternative feasible basis was not ruled out; completion is PARTIAL / NOT VERIFIED. |
 | JaCoCo branch criterion | PASS | Latest run covers 203/203 branches. Invalid leading digit now reaches the in-loop guard; `decode_leadingDigit_rejectedByLoopGuard` verifies the exception. |
 | Jira/Xray | DEFERRED / CURRENT STATE UNVERIFIED | A prior handover reports Jira-native fallback `SVNQ-73`; its current live status was not verified. No Xray entities were verified. No Jira edits were made in this phase; owner then supplied a follow-up authorization for a separate Jira mini-sprint after this GitHub push. |
-| Defect screenshots | NOT APPLICABLE | No confirmed defect exists to capture. Coverage screenshots are provided; successful expected-behavior probes are represented by Playwright assertions and logs. |
+| Defect evidence | PARTIAL | BUG-API-001 has actual HTTP headers, server parse warning, and Playwright request/response attachment. The historical BUG-WEB-001 screenshot/trace is retained, but the assertion was withdrawn by the owner and is not defect evidence. Jira Bug registration and authenticated defect scope remain incomplete. |
 
 The 26 unmapped cases cover: authentication and RSA configuration (001–007); database configuration (011–013); branch/user assignment and access (014–019); stock/outbox (025–030); reporting and user administration (031–034). The original workbook contains password/email-shaped test-data values; it was preserved in place and those values were not copied into new logs or reports.
 
@@ -53,7 +53,7 @@ Commands ran from the repository root unless stated otherwise. Exit status was 0
 | `python scripts/validate-black-box-register.py` | PASS; exact counts/mismatch checks below | `evidence/final-technical-handoff-20261217/black-box-reconciliation.log` |
 | Read-only `GET :5173/`, `GET :8080/.well-known/jwks.json`, unauthenticated `GET :8080/api/v1/branches` | 200, 200, 401 respectively | assertions in E2E test + `INTEGRATION_TESTING_REPORT.md` |
 
-Prior independent runner results remain: backend 68 PASS, database integration 7 PASS, Vitest 7 PASS, Playwright 2 PASS / 8 SKIPPED. Current clean white-box result is 104 PASS. These suites were not all rerun together; do not combine the counts into a single fresh-run total or fold skips into passes.
+Prior independent runner results remain: backend 68 PASS, database integration 7 PASS, Vitest 7 PASS. Latest standalone white-box result is 104 PASS. Latest Playwright run is 3 PASS / 11 SKIPPED / 1 FAIL (15 total). These suites were not all run together; do not combine the counts into a single fresh-run total or fold skips into passes.
 
 ## Files changed or added in this phase
 
@@ -85,7 +85,7 @@ The initial project synchronization was pushed to the canonical Northstar remote
 - Captured readable current JaCoCo/PIT screenshots from actual HTML reports; embedded them in the appended PDF supplement. Final `REPORT.pdf` is 39 pages: current-results cover, the preserved 34-page historical body, and a four-page final-results addendum. Preservation, text, image embedding, page count and rendered readability passed; see `evidence/basis-path-final-20261217/pdf-reconciliation-validation.log`.
 - Updated `WHITE_BOX_PATH_COVERAGE.md`, `WHITE_BOX_TESTING_REPORT.md`, `BASIS_PATH_TRACEABILITY_MATRIX.md`, `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`, `BASIS_PATH_EXECUTION_EVIDENCE.md`, `BASIS_PATH_AUTONOMOUS_PROGRESS.md`, `FINAL_COMPLETION_CHECKLIST.md`, this handoff, and `AI_COLLABORATION.md`.
 - GitHub synchronization report and exact latest remote SHA are updated after final push. No production source or Compose/Docker files were changed.
-- Overall assignment remains open: eight authenticated E2E cases require owner-provided credentials; two new genuine website defects remain NOT VERIFIED until authenticated workflows can be tested; 26 requirement mappings and instructor source provenance require owner/instructor input; Jira/Xray stays deferred.
+- Overall assignment remains open: eight authenticated E2E cases require valid owner-provided credentials (the supplied login attempt returned 401); only one new defect is confirmed in accessible scope, and Jira registration and authenticated search remain incomplete; 26 requirement mappings and instructor source provenance require owner/instructor input; Jira/Xray remains incomplete.
 
 ## Historical snapshots (superseded by final continuation and PDF reconciliation above)
 
