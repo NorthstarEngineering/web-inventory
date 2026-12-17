@@ -6,26 +6,34 @@
 - Local root: `D:/Restaurant-Inventory-Branches-Management-system`
 - Original local branch: `test/complete-app-verification`
 - Canonical remote name: `web-inventory`
-- `origin` is configured to a different Digital Egyptian Pioneers repository and was not fetched from or pushed to. No remotes were changed.
-- Canonical `web-inventory/main` before synchronization: `97261b2b8287dc6b045083f49b884fe39fd82bc9`.
-- Local `main` points to the same commit. After fetching `web-inventory`, `web-inventory/main` had zero commits not in local `main`; the verification branch had nine commits not in `web-inventory/main` and no divergent remote commits.
+- `origin` remains configured to the unrelated Digital Egyptian Pioneers repository; it was not fetched from or pushed to. No remotes were changed.
+- `web-inventory/main` and local `main` both pointed to `97261b2b8287dc6b045083f49b884fe39fd82bc9` before synchronization.
+- Before the sync commit, the local verification branch was 9 commits ahead of canonical `main`, with no commits on canonical `main` missing locally. No pre-existing remote verification branch was present.
 
-## Local changes prepared
+## Commits pushed
 
-The staged project changes include the existing V&V reports, black-box register and requirement matrix, Xray preparation data, authenticated Playwright test source/configuration, 20 white-box CFG source/render pairs, white-box assignment PDF, test changes, selected execution logs/screenshots, assignment materials, Compose port mappings, frontend package metadata, validators, and shared work log.
+- New synchronization commit: `b0da4208cc76ef4e0d8b757543cdebc34123c8c0` (`test(qa): sync verification evidence and test deliverables`).
+- The branch now contains the nine prior local commits, from `5ce9068` through `201f7b7`, plus the synchronization commit.
+- Target branch: `web-inventory/test/complete-app-verification`.
+- No force-push, merge, conflict resolution, or default-branch update was performed.
 
-Excluded from the commit: local backup copies, temporary PDF builds, Maven/npm/browser generated outputs, duplicate ZIP submission packages, duplicated final-submission snapshots, research participation agreement, research/data files, and unrelated generated artifacts. Existing excluded files remain preserved locally.
+## Files included
 
-Credential scan: staged source/text did not identify environment files, private keys, or credential assignments in the requirements workbook. Email-shaped strings in that workbook are case data; no password/secret assignment patterns were found. No credentials were added to the index.
+The commit includes 117 files: existing verification reports, black-box register and requirement matrix, Xray preparation data, authenticated Playwright source/config, 20 white-box CFG source/render pairs, the instructor-named white-box PDF and original assignment materials, test code, selected actual execution logs and screenshots, shared work log, frontend test metadata, validation scripts, selected project diagrams, and current Compose port mappings.
 
-## Synchronization actions and verification
+Credential review found no `.env` files, private keys, or credential assignment patterns in the staged text/workbook. Email-shaped workbook values are test-case data. No credentials were committed.
 
-- Fetch command: `git fetch web-inventory --prune` — PASS.
-- Divergence command: `git rev-list --left-right --count web-inventory/main...HEAD` — `0 9` before this synchronization commit.
-- Target: push the existing verification branch as `web-inventory/test/complete-app-verification`; do not force-push and do not change `main`.
-- Synchronization commit and push: pending.
-- Remote verification (`git fetch`, compare `HEAD` with `web-inventory/test/complete-app-verification`, inspect remote file tree): pending.
+Excluded and preserved locally: ZIP submission packages, duplicate final-submission snapshots, local backup copies, temporary PDF builds, generated app/build/test result directories, historical deep backup evidence, a research participation agreement and other non-project research/data files. They remain unmodified.
+
+## Verification
+
+- `git fetch web-inventory --prune` after push — PASS.
+- Local `HEAD`: `b0da4208cc76ef4e0d8b757543cdebc34123c8c0`.
+- Remote `web-inventory/test/complete-app-verification`: `b0da4208cc76ef4e0d8b757543cdebc34123c8c0`.
+- `git rev-list --left-right --count web-inventory/test/complete-app-verification...HEAD`: `0 0` (no remote-only or local-only commits).
+- `git ls-tree` confirms the pushed branch contains this report, the white-box path report, and current JUnit source.
+- No merge conflicts occurred. The branch tracks `web-inventory/test/complete-app-verification`.
 
 ## Remaining local work
 
-The basis-path task remains incomplete at the previously evidenced 52/124 exact mappings. This report records synchronization only and does not claim testing completion. Any files excluded above are retained in the local worktree and listed by `git status`.
+Only explicitly excluded untracked archives, backups, duplicate packages, research/data files, and temporary outputs remain outside the commit. The basis-path mappings remain incomplete at 52/124 at this synchronization point; testing continues on this branch.
