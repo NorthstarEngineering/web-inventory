@@ -2,7 +2,7 @@
 
 | Requirement | Status | Evidence / remaining dependency |
 |---|---|---|
-| Northstar Git synchronization | PASS | Canonical `web-inventory` remote only; branch `test/complete-app-verification`; no force push. Initial sync commit verified; final completion commit will be verified after push. |
+| Northstar Git synchronization | PASS | Canonical `web-inventory` remote only; branch `test/complete-app-verification`; no force push. Final technical commit `e502a39d05201d8928f0ef2dd78c874cf0d1a153` pushed and fetch-verified; documentation-only sync record follows. |
 | White-box JUnit | PASS | Fresh run: **104 passed, 0 failed, 0 errors, 0 skipped**. `evidence/basis-path-final-20261217/maven-clean-test-jacoco.log`. |
 | Structural CFG analysis | PASS | All five required CFGs have exact node/edge counts, `E−N+2P`, decision cross-check, and exact rational structural rank. All 20 method complexity tables remain in `WHITE_BOX_PATH_COVERAGE.md`. |
 | Basis-path completion | PASS for feasible paths | **122/124 structural dimensions**, with PE-18 and RE-03 proven infeasible under non-empty guards; **122/122 feasible dimensions executed**. Matrix and exact edge sequences: `BASIS_PATH_TRACEABILITY_MATRIX.md`; math: `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`. |
