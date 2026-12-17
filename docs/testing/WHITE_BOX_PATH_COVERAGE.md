@@ -121,7 +121,7 @@ The latest JaCoCo XML and HTML show 100% instruction, line, method, branch, and 
 | Complexity | 0 | None | 135/135 covered |
 | Branches | 0 | None | 203/203 covered |
 
-The constructor test checks class constructibility, a property of the public types, and does not change production code or JaCoCo configuration. Path coverage is tracked independently from JaCoCo. The updated exact-rank matrix is 122/124 structural dimensions, with 122/122 feasible dimensions executed; the two remaining graph routes are infeasible under the documented non-empty input guards.
+The constructor test checks class constructibility, a property of the public types, and does not change production code or JaCoCo configuration. Path coverage is tracked independently from JaCoCo. The updated exact-rank matrix has 122/124 executed vectors from selected structural bases. PE-18 and RE-03 are infeasible selected routes; alternate feasible-basis completeness remains NOT VERIFIED.
 
 The three PIT survivors were rechecked in the fresh XML: (1) the doubled decimal digit can only be even, so `d > 9` and `d >= 9` behave identically; (2) `sum % 10 == 0` is unchanged when the accumulated sum is negated; (3) `daysBetween` returns in the equal-year branch before the mutated year-order comparison is reached. Thus all 188 distinguishable mutants are killed; 3/191 are equivalent survivors and are not counted as kills.
 
@@ -163,18 +163,18 @@ The per-method worksheet above now provides the requested source-CFG `V(G)=E−N
 
 ### Basis-path result: structural graph versus feasible inputs
 
-The 20 source-CFG dimensions sum to 124. The 15 previously completed methods contribute 52 executed independent witnesses. The five remaining methods contribute 72 graph-theoretic dimensions, but two selected graph paths contradict the methods' non-empty input guards. Their exact executed route matrix has rank 70, giving **122/124 structural dimensions mapped (98.39%) and 122/122 feasible dimensions covered (100%)**. This is basis-path coverage, not exhaustive loop-path coverage.
+The 20 source-CFG dimensions sum to 124. The 15 previously completed methods contribute 52 executed independent witnesses. The five remaining methods contribute 72 graph-theoretic dimensions, but two selected graph paths contradict the methods' non-empty input guards. Their exact executed route matrix has rank 70, giving **122/124 structural dimensions mapped (98.39%)**. Complete feasible-basis coverage remains NOT VERIFIED; an alternate feasible basis has not been ruled out. This is basis-path coverage, not exhaustive loop-path coverage.
 
-| Method | Structural V(G) | Executed independent vectors | Feasible dimensions | Status |
+| Method | Structural V(G) | Executed independent vectors | Other feasible dimension proven? | Status |
 |---|---:|---:|---:|---|
-| `PricingEngine.price` | 28 | 27 | 27 | Complete for feasible basis paths |
-| `CardValidator.isLuhnValid` | 8 | 8 | 8 | Complete |
-| `CardValidator.detectBrand` | 16 | 16 | 16 | Complete |
-| `RunLengthCodec.encode` | 8 | 7 | 7 | Complete for feasible basis paths |
-| `RunLengthCodec.decode` | 12 | 12 | 12 | Complete |
-| **Five methods** | **72** | **70** | **70** | **100% feasible basis dimension** |
-| Previously mapped 15 methods | 52 | 52 | 52 | Complete |
-| **All 20 methods** | **124** | **122** | **122** | **100% feasible basis dimension; 2 infeasible structural dimensions** |
+| `PricingEngine.price` | 28 | 27 | — | PARTIAL / NOT VERIFIED; PE-18 selected route infeasible |
+| `CardValidator.isLuhnValid` | 8 | 8 | Not separately established | Selected basis vectors executed |
+| `CardValidator.detectBrand` | 16 | 16 | Not separately established | Selected basis vectors executed |
+| `RunLengthCodec.encode` | 8 | 7 | — | PARTIAL / NOT VERIFIED; RE-03 selected route infeasible |
+| `RunLengthCodec.decode` | 12 | 12 | Not separately established | Selected basis vectors executed |
+| **Five methods** | **72** | **70** | **Not established** | **PARTIAL / NOT VERIFIED** |
+| Previously mapped 15 methods | 52 | 52 | Previously documented mappings | Retained; exact rank not recomputed here |
+| **All 20 methods** | **124** | **122** | **Not established** | **PARTIAL / NOT VERIFIED; two selected routes infeasible, alternate basis unresolved** |
 
 Two graph-theoretic witness routes are infeasible:
 
@@ -247,7 +247,7 @@ The following exact sequences are directly mapped to existing tests. A sequence 
 | RLD-4 | `0→1→3→5→6→7→8→9→10→11→12→26→13→14→12→15→2→25` | `decode_countBelow2_throwsIllegalArgumentException` | explicit count below minimum |
 | RLD-5 | `0→1→3→5→6→7→8→9→20→6→23→24` | `roundTrip_validInputs_preservesOriginal` | single literal without explicit count |
 
-The original 52 independent node-sequence witnesses remain in the table above. The final five-method route matrix adds 70 executed independent vectors, for 122/124 total structural dimensions and 122/122 feasible dimensions. The two infeasible dimensions are PE-18 and RE-03, whose impossible immediate zero-iteration paths are proven above. `decode("3a")` enters the loop digit guard and asserts the required exception message. JaCoCo branch coverage and basis-path rank are reported separately; exhaustive loop paths are not claimed.
+The original 52 independent node-sequence witnesses remain in the table above. The final five-method route matrix adds 70 executed independent vectors, for 122/124 selected structural dimensions. Complete feasible-basis coverage remains NOT VERIFIED. The two infeasible dimensions are PE-18 and RE-03, whose impossible immediate zero-iteration paths are proven above. `decode("3a")` enters the loop digit guard and asserts the required exception message. JaCoCo branch coverage and basis-path rank are reported separately; exhaustive loop paths are not claimed.
 
 ### JaCoCo and PIT visual evidence
 
@@ -257,16 +257,16 @@ The original 52 independent node-sequence witnesses remain in the table above. T
 
 ### Instructor assignment compliance audit
 
-Source: `docs/ASSIGNMENT.md` (sections 1–3). “Complete” means the artifact exists and supports the exact stated requirement. The instructor-named PDF preserves the original 34 pages and appends a four-page current-results addendum; text integrity and screenshot embedding were verified. Two structural dimensions are documented as infeasible; the 122-dimensional feasible basis is witnessed.
+Source: `docs/ASSIGNMENT.md` (sections 1–3). “Complete” means the artifact exists and supports the exact stated requirement. The PDF preserves the original 34-page body and four-page results addendum; a new current-results cover is added ahead of them. Two selected structural candidates are infeasible. Feasible-basis completeness is NOT VERIFIED.
 
 | Requirement | Evidence location | Status |
 |---|---|---|
 | One JUnit 5 test class for each required production class | `white-box-assignment/src/test/java/edu/svv/*Test.java`; final run log | Complete |
 | CFG for every listed method, numbered nodes and directed decisions | `diagrams/white-box-assignment/*.png` and `.mmd` (20 methods), atomic short-circuit paths shown | Complete |
 | Cyclomatic complexity with visible `E−N+2P` calculation for every method | Per-method N/E/P/V worksheet and independent decision cross-check above | Complete; Luhn bytecode delta explained |
-| Independent basis paths and exact node sequences for every method | 122/124 structural dimensions; PE-18 and RE-03 proven infeasible; 122/122 feasible dimensions executed | Complete for feasible paths |
-| Test-method-to-path/condition/branch traceability | 52 previous exact mappings plus 70 new exact edge-vector mappings in `BASIS_PATH_TRACEABILITY_MATRIX.md`; 122/122 feasible basis dimensions have executed witnesses | Complete for feasible basis paths |
-| PricingEngine price: 100% branch coverage, tier/coupon MC/DC, basis-path testing | JaCoCo 52/52 branches; 27/27 feasible basis dimensions have executed witnesses; one zero-iteration graph path is infeasible | Complete for feasible basis vectors; one structural path is infeasible |
+| Independent basis paths and exact node sequences for every method | 122/124 vectors from selected bases executed; PE-18 and RE-03 selected vectors infeasible; alternate feasible basis unresolved | PARTIAL / NOT VERIFIED |
+| Test-method-to-path/condition/branch traceability | 52 previous mappings plus 70 new independent executed vectors; matrix contains exact evidence | PARTIAL — 122/124 selected vectors executed |
+| PricingEngine price: 100% branch coverage, tier/coupon MC/DC, basis-path testing | JaCoCo 52/52 branches; 27/28 selected structural vectors executed; one zero-iteration graph path is infeasible | PARTIAL — selected structural basis has one infeasible route; alternate basis unresolved |
 | PricingEngine taxRate statement and branch coverage | JaCoCo method table, test witnesses, `target/site/jacoco/` | Complete |
 | Luhn loop 0/1/2/typical/max and branch coverage | test table, JaCoCo 16/16, JUnit source | Complete |
 | detectBrand condition coverage, MC/DC on every compound condition, boundaries | Refined short-circuit CFG; `CardValidatorTest.detectBrand_boundariesAndMcdc`; 30/30 branches | Complete; path matrix rank 16/16 |

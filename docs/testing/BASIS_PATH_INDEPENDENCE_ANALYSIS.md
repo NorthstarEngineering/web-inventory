@@ -145,3 +145,8 @@ The structural basis includes these two impossible vectors, each representative 
 - **RE-03, `RunLengthCodec.encode`:** `00->01->03->04->05->17->EXIT`. Node 03 returns immediately for empty input. To reach initialization node 04, input must be non-empty, so the first `i < n` decision at node 05 must be true. This path takes its false edge immediately. The other residual encode candidate shares this zero-iteration constraint.
 
 The remaining graph basis dimensions are represented by executed source-level route vectors. Exact inputs, edge sequences, assertions, test method names, and PASS evidence are in `BASIS_PATH_TRACEABILITY_MATRIX.md`. Route reconstruction is source-level; no Java bytecode path instrumentation was added. Unbounded loop paths are not exhaustively enumerated.
+
+
+## Feasible-basis completion status correction — 2026-12-17
+
+Exact rational rank verifies independence of the selected structural CFG basis vectors and the recorded executed route vectors. The executed witnesses have combined rank 122/124. PE-18 and RE-03 are proven infeasible as selected graph routes. This alone does not prove the feasible path space has dimension 122, and no proof has been produced that excludes alternate feasible vectors replacing these two candidates. Accordingly, full feasible-basis coverage is PARTIAL / NOT VERIFIED. JaCoCo branch coverage remains a separate metric and does not resolve this path-space question.

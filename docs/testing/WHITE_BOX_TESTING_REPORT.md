@@ -34,7 +34,7 @@ Fresh clean-build run: **191 generated; 188 killed; 3 survived; 0 without covera
 | Line coverage | 98.23% | 226/226 (100%) | 100% | Met |
 | Method coverage | 86.67% | 30/30 (100%) | 100% | Met; same-package test asserts constructibility of all four public classes |
 | Complexity coverage | 97.04% | 135/135 (100%) | 100% | Met |
-| Basis-path traceability | 52/124 baseline | 122/124 structural dimensions; 122/122 feasible dimensions (20/20 methods) | 100% feasible | Met for feasible basis paths; PE-18 and RE-03 are proven infeasible zero-iteration routes |
+| Basis-path traceability | 52/124 baseline | 122/124 selected structural dimensions executed; feasible-basis completeness NOT VERIFIED (20/20 methods have path records) | NOT VERIFIED | PARTIAL: PE-18 and RE-03 selected vectors are infeasible; no proof excludes an alternate feasible basis |
 | PIT mutation score | 98.43% | 188/191 (98.43%) | 100% killable | 188/188 killable mutants killed; three survivors analyzed equivalent |
 
 The former four aggregate misses were compiler-generated default constructors of `PricingEngine`, `CardValidator`, `DateUtil`, and `RunLengthCodec`. The current suite includes a same-package test that asserts each public class can be constructed; the resulting JaCoCo report covers all 30 methods and all report counters. This remains separate from basis-path coverage.
@@ -61,4 +61,4 @@ The former four aggregate misses were compiler-generated default constructors of
 
 ## Status and limitations
 
-Source-CFG `E−N+2P` complexity is calculated for all 20 methods in [WHITE_BOX_PATH_COVERAGE.md](WHITE_BOX_PATH_COVERAGE.md). The final independent route matrix has rank 122/124: 122/122 feasible dimensions have executed JUnit witnesses, while PE-18 and RE-03 are infeasible immediate zero-iteration routes. JaCoCo's 100% counters do not establish path coverage. The instructor-named [REPORT.pdf](../../white-box-assignment/REPORT.pdf) retains its original pages and includes a dated final-results addendum. The five original instructor implementations are unavailable, so `BUGS.md` reports reconstructed-source conformance only.
+Source-CFG `E−N+2P` complexity is calculated for all 20 methods in [WHITE_BOX_PATH_COVERAGE.md](WHITE_BOX_PATH_COVERAGE.md). The selected route matrix has rank 122/124. PE-18 and RE-03 are infeasible selected zero-iteration routes; alternate feasible-basis completeness has not been established. JaCoCo's 100% counters do not establish path coverage. The instructor-named [REPORT.pdf](../../white-box-assignment/REPORT.pdf) retains its original pages and includes a dated final-results addendum. The five original instructor implementations are unavailable, so `BUGS.md` reports reconstructed-source conformance only.

@@ -28,7 +28,7 @@ Correction: stable high-level IDs **do exist** in `docs/testing/REQUIREMENTS_TRA
 | `APP-REQ-03` | React SPA component behavior with mocked API | `TC-FE-001..007` | PASS: Vitest 7/7; mocked UI component tests, not browser E2E |
 | `APP-REQ-04` | PostgreSQL migrations, HTTP integration, outbox and live E2E | `TC-DBINT-001..007`, `TC-HTTP-001..019`, `TC-NOTIF-001..007`, `TC-E2E-001..008` | Backend/database suites PASS; `TC-E2E-001..008` are SKIPPED because required credentials were absent |
 | `UNMAPPED` | Existing matrix has no specific ID for these remaining branch, inventory, movement, report and user-management unit criteria | `TC-UNIT-001..007`, `TC-UNIT-011..019`, `TC-UNIT-025..034` (26 cases) | Unit suite PASS; assignment owner/requirements author should add or confirm authoritative requirements before these are labeled fully traceable |
-| `WB-REQ-01..05` | White-box assignment specification Sections 3.1–3.5 | Separate white-box suites: `PricingEngineTest`, `CardValidatorTest`, `DateUtilTest`, `OrderStateMachineTest`, `RunLengthCodecTest` | JUnit 94/94; reconstructed classes; JaCoCo 203/203 branches; PIT 188/191 with 3 surviving equivalents documented |
+| `WB-REQ-01..05` | White-box assignment specification Sections 3.1–3.5 | Separate white-box suites: `PricingEngineTest`, `CardValidatorTest`, `DateUtilTest`, `OrderStateMachineTest`, `RunLengthCodecTest` | JUnit 104/104; reconstructed classes; JaCoCo 203/203 branches; PIT 188/191 with 3 surviving equivalents documented |
 
 The earlier statement below that no stable IDs existed was too broad: it applies only to the 87-row black-box source workbook, not to the separate traceability matrix. Current integration tests supersede the old `APP-REQ-04`/`REQ-INT-01` Docker-blocked status. Browser E2E remains incomplete; do not mark all of `APP-REQ-04` verified.
 
@@ -56,3 +56,15 @@ The historical rows above are retained, but their earlier counts/statuses are su
 - Black-box source reconciliation was executed with `python scripts/validate-black-box-register.py`: 87 source/register IDs, zero duplicate/missing IDs, zero mismatches across title, exact acceptance wording, preconditions, numbered steps and expected results; all evidence paths resolve. Current statuses remain 79 PASS and 8 SKIPPED. This is suite-associated evidence, not a claim of manual replay of all 87 cases.
 - The two-new-bug requirement remains **NOT VERIFIED**; no defect was confirmed in the anonymous checks and authenticated workflows were unavailable. The 26 `UNMAPPED` cases require criterion-level IDs from the requirements owner.
 - Exact final report and raw logs are indexed in `docs/testing/FINAL_TECHNICAL_HANDOFF.md` and `docs/testing/evidence/final-technical-handoff-20261217/`.
+
+
+## Current reconciliation status — 2026-12-17
+
+- The 26 black-box cases remain `UNMAPPED` at criterion level; source acceptance wording is preserved. The workbook contains no authoritative requirement-ID column. The requirement owner must provide or approve stable IDs and criterion mappings for `TC-UNIT-001..007`, `TC-UNIT-011..019`, and `TC-UNIT-025..034`.
+- Existing test evidence: 79 suite-associated PASS and 8 authenticated E2E SKIPPED; not a claim that all 87 were individually manually rerun.
+- The registered 26 unmapped cases all have source criteria and suite evidence; the missing item is authoritative traceability ID/ownership, not test execution.
+
+
+## Owner request for the 26 criterion-level mappings
+
+The repository contains source acceptance text for each of `TC-UNIT-001..007`, `TC-UNIT-011..019`, and `TC-UNIT-025..034`, but no authoritative stable criterion IDs for these rows. Requirements owner: provide the approved requirement/acceptance-criterion ID for each row or a signed source document defining them. Existing wording must remain unchanged. Until then, all 26 remain UNMAPPED; no IDs are inferred from implementation or test names.

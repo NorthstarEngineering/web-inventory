@@ -17,9 +17,9 @@ from reportlab.platypus import (Image, PageBreak, Paragraph, SimpleDocTemplate,
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "white-box-assignment/REPORT.pdf"
 BASE = ROOT / "docs/testing/evidence/REPORT-before-basis-path-addendum-20261217.pdf"
-BACKUP = ROOT / "docs/testing/evidence/REPORT-before-basis-path-addendum-v6-20261217.pdf"
-ADDENDUM = ROOT / "docs/testing/evidence/basis-path-final-20261217/report-addendum-final.pdf"
-MERGED = ROOT / "docs/testing/evidence/basis-path-final-20261217/REPORT.merged-final.tmp.pdf"
+BACKUP = ROOT / "docs/testing/evidence/REPORT-before-final-reconciliation-v8-20261217.pdf"
+ADDENDUM = ROOT / "docs/testing/evidence/basis-path-final-20261217/report-addendum-reconciled-v8.pdf"
+MERGED = ROOT / "docs/testing/evidence/basis-path-final-20261217/REPORT.reconciled-v8.tmp.pdf"
 
 def digest(path):
     h = sha256()
@@ -35,6 +35,36 @@ def page(canvas, doc):
     canvas.drawString(0.65 * inch, 0.42 * inch, "White-box final technical addendum — 17 December 2026")
     canvas.drawRightString(7.85 * inch, 0.42 * inch, f"Addendum page {doc.page}")
     canvas.restoreState()
+
+def build_cover():
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.enums import TA_CENTER
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+    cover = ROOT / "docs/testing/evidence/basis-path-final-20261217/current-results-cover.pdf"
+    styles = getSampleStyleSheet()
+    title = ParagraphStyle("CoverTitle", parent=styles["Title"], alignment=TA_CENTER, fontSize=19, leading=24)
+    body = ParagraphStyle("CoverBody", parent=styles["BodyText"], fontSize=10, leading=14)
+    story = [Paragraph("White-Box Assignment — Current Results", title), Spacer(1, 18),
+             Paragraph("Current summary (17 December 2026). The following 34-page report body is preserved historical material and may contain earlier counts, including 94 tests and 52/124 path mappings. The four-page dated addendum after it contains the current detailed evidence. This cover and addendum supersede those historical snapshots.", body), Spacer(1, 14)]
+    data = [["Measure", "Current verified result"],
+            ["JUnit", "104 passed; 0 failed; 0 errors; 0 skipped"],
+            ["JaCoCo", "Instructions 100%; branches 100%; lines 100%; methods 100%; complexity 100%"],
+            ["PIT", "188/191 killed (98.43%); three analyzed survivors"],
+            ["Basis-path vectors", "122/124 vectors from selected structural bases have executed JUnit witnesses; two selected vectors are infeasible. Alternate feasible-basis completeness is NOT VERIFIED."],
+            ["Source scope", "Five classes reconstructed from the written specification; original instructor implementations were not recovered."],
+            ["Overall status", "NOT READY FOR SUBMISSION: authenticated E2E, two-new-bug requirement, requirement traceability, and source-provenance clarification remain open."]]
+    header_style = ParagraphStyle("CoverHeader", parent=body, textColor=colors.white, fontName="Helvetica-Bold")
+    wrapped = [[Paragraph(str(cell), header_style if ri == 0 else body) for cell in row] for ri,row in enumerate(data)]
+    table = Table(wrapped, colWidths=[1.75*inch, 5.45*inch])
+    table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#1f2937")),
+        ("TEXTCOLOR", (0,0), (-1,0), colors.white), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"),
+        ("GRID", (0,0), (-1,-1), .5, colors.grey), ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("FONTSIZE", (0,0), (-1,-1), 9), ("LEFTPADDING", (0,0), (-1,-1), 7),
+        ("RIGHTPADDING", (0,0), (-1,-1), 7), ("TOPPADDING", (0,0), (-1,-1), 7),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 7)]))
+    story += [table, Spacer(1, 18), Paragraph("The full verification logs, source-level path traces, coverage reports, PIT survivor analysis, and limitations are cited in the current-results addendum and `docs/testing/` handoff reports. No historical pages have been deleted.", body)]
+    SimpleDocTemplate(str(cover), pagesize=LETTER, leftMargin=.65*inch, rightMargin=.65*inch, topMargin=.7*inch, bottomMargin=.7*inch).build(story)
+    return cover
 
 def build_addendum():
     styles = getSampleStyleSheet()
@@ -63,15 +93,15 @@ def build_addendum():
                            ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP"),
                            ("LEFTPADDING", (0,0), (-1,-1), 5), ("RIGHTPADDING", (0,0), (-1,-1), 5)]))
     story += [t, Paragraph("Independent path coverage", h2),
-              Paragraph("The 124 source-CFG dimensions are retained as the structural denominator. Exact edge-vector analysis and executed JUnit witnesses establish 122 dimensions. Two dimensions are infeasible because the candidate immediately exits an item/input loop after a guard has established non-empty input. Therefore the result is 122/124 structural dimensions and 122/122 feasible dimensions; no exhaustive loop-path claim is made.", body)]
-    data = [["Method", "CFG V(G)", "Executed rank", "Feasible result"],
-            ["PricingEngine.price", "28", "27", "27/27; PE-18 infeasible"],
-            ["CardValidator.isLuhnValid", "8", "8", "8/8"],
-            ["CardValidator.detectBrand", "16", "16", "16/16"],
-            ["RunLengthCodec.encode", "8", "7", "7/7; RE-03 infeasible"],
-            ["RunLengthCodec.decode", "12", "12", "12/12"],
-            ["Previously mapped methods", "52", "52", "52/52"],
-            ["Total", "124", "122", "122/122 feasible"]]
+              Paragraph("The 124 source-CFG dimensions are retained as the structural denominator. Exact edge-vector analysis and executed JUnit witnesses establish 122 dimensions. Two dimensions are infeasible because the candidate immediately exits an item/input loop after a guard has established non-empty input. Therefore, 122/124 vectors from the selected structural bases have executed JUnit witnesses. PE-18 and RE-03 are infeasible selected candidates. An alternate feasible basis has not been ruled out, so complete feasible-basis coverage is PARTIAL / NOT VERIFIED. No exhaustive loop-path claim is made.", body)]
+    data = [["Method", "CFG V(G)", "Executed rank", "Path status"],
+            ["PricingEngine.price", "28", "27", "PARTIAL; PE-18 infeasible"],
+            ["CardValidator.isLuhnValid", "8", "8", "8/8 selected vectors executed"],
+            ["CardValidator.detectBrand", "16", "16", "16/16 selected vectors executed"],
+            ["RunLengthCodec.encode", "8", "7", "PARTIAL; RE-03 infeasible"],
+            ["RunLengthCodec.decode", "12", "12", "12/12 selected vectors executed"],
+            ["Previously mapped methods", "52", "52", "52 executed mappings"],
+            ["Total", "124", "122", "PARTIAL / NOT VERIFIED"]]
     tb = Table(data, colWidths=[2.25*inch, .85*inch, 1.0*inch, 3.1*inch], repeatRows=1)
     tb.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#1f2937")),
                             ("TEXTCOLOR", (0,0), (-1,0), colors.white),
@@ -100,18 +130,20 @@ def build_addendum():
     story += [Paragraph("Instructor requirement audit", h2)]
     compliance = [["Requirement", "Evidence", "Status"],
                   ["Five-class CFGs and method complexity", "Original PDF CFG pages 10–31; updated N/E/P/V worksheet", "Complete"],
-                  ["Basis-path tests and traceability", "BASIS_PATH_TRACEABILITY_MATRIX.md; 122/122 feasible dimensions", "Complete for feasible paths"],
+                  ["Basis-path tests and traceability", "BASIS_PATH_TRACEABILITY_MATRIX.md; 122/124 selected vectors executed; alternative feasible basis unresolved", "PARTIAL / NOT VERIFIED"],
                   ["JUnit and JaCoCo", "Fresh log and report; 104 tests, all counters 100%", "Complete"],
                   ["PIT and survivors", "Fresh PIT report; 188 killed, 3 equivalent survivors analyzed", "Complete; score 98.43%"],
                   ["Screenshots", "Embedded JaCoCo and PIT report screenshots", "Complete"],
-                  ["BUGS.md", "Zero defects found in reconstructed scope; source disclosure", "Complete for available scope; instructor clarification on original source"]]
-    ct = Table(compliance, colWidths=[1.6*inch, 4.35*inch, 1.25*inch], repeatRows=1)
+                  ["BUGS.md", "Findings limited to reconstructed implementations; originals unavailable", "Partial for available source; instructor clarification needed"]]
+    compliance_header_style = ParagraphStyle("ComplianceHeader", parent=small, textColor=colors.white, fontName="Helvetica-Bold")
+    ct_rows = [[Paragraph(str(cell), compliance_header_style if ri == 0 else small) for cell in row] for ri,row in enumerate(compliance)]
+    ct = Table(ct_rows, colWidths=[1.6*inch, 4.35*inch, 1.25*inch], repeatRows=1)
     ct.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#1f2937")),
                             ("TEXTCOLOR", (0,0), (-1,0), colors.white),
                             ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"),
                             ("GRID", (0,0), (-1,-1), .35, colors.grey),
                             ("FONTSIZE", (0,0), (-1,-1), 6.8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
-    story += [ct, Spacer(1, 5), Paragraph("This addendum preserves the prior PDF pages and adds a current-results layer. Source route traces are reconstructed from method logic and actual test data, not runtime bytecode instrumentation. The five classes are reconstructed from the assignment specification, not recovered production code.", small), PageBreak(),
+    story += [ct, Spacer(1, 5), Paragraph("This addendum follows the preserved historical report pages and provides current results. Source route traces are reconstructed from method logic and actual test data, not runtime bytecode instrumentation. The five classes are reconstructed from the assignment specification, not recovered production code.", small), PageBreak(),
               Paragraph("JaCoCo report screenshot", h2), Paragraph("Actual current HTML report page; full-size evidence image.", small),
               Image(str(img1), width=7.15*inch), PageBreak(),
               Paragraph("PIT report screenshot", h2), Paragraph("Actual current PIT overview; full-size evidence image.", small),
@@ -134,7 +166,10 @@ def main():
     if digest(BACKUP) != current_hash:
         raise RuntimeError("Current PDF backup hash mismatch")
     build_addendum()
+    cover = build_cover()
     writer = PdfWriter()
+    for page_obj in PdfReader(str(cover)).pages:
+        writer.add_page(page_obj)
     for page_obj in PdfReader(str(BASE)).pages:
         writer.add_page(page_obj)
     for page_obj in PdfReader(str(ADDENDUM)).pages:
@@ -142,12 +177,12 @@ def main():
     with MERGED.open("wb") as stream:
         writer.write(stream)
     merged_reader = PdfReader(str(MERGED))
-    if len(merged_reader.pages) != original_pages + len(PdfReader(str(ADDENDUM)).pages):
+    if len(merged_reader.pages) != 1 + original_pages + len(PdfReader(str(ADDENDUM)).pages):
         raise RuntimeError("Merged PDF page count validation failed")
     if digest(BASE) != source_hash:
         raise RuntimeError("Base PDF evidence changed during merge")
     MERGED.replace(PDF)
-    print(f"PASS: original pages={original_pages}; addendum pages={len(PdfReader(str(ADDENDUM)).pages)}; final pages={len(PdfReader(str(PDF)).pages)}")
+    print(f"PASS: current cover pages=1; preserved historical pages={original_pages}; addendum pages={len(PdfReader(str(ADDENDUM)).pages)}; final pages={len(PdfReader(str(PDF)).pages)}")
     print(f"Previous final PDF backup={BACKUP.relative_to(ROOT)} sha256={current_hash}")
 
 if __name__ == "__main__":

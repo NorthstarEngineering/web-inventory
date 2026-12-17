@@ -161,22 +161,22 @@ def main():
         "# Basis-Path Traceability Matrix", "",
         f"Generated from the five method CFGs and checked-in JUnit inputs. The {len(previous)} previously documented witnesses are linked to their test source and preserved path/outcome entries; {len(current)} additional independent test-derived vectors have exact CFG nodes and edge labels. {len(impossible)} residual structural paths are individually documented as infeasible. PASS means the named test ran in the clean 104-test execution. Expected values live in the named JUnit assertions; no result is inferred from coverage counters.", "",
         "**Measurement limitation:** route sequences for the five targeted methods are source-level traces reconstructed from each exact input and the implementation's decisions. The JUnit suite executes and asserts those inputs; no runtime bytecode path tracer is installed. This matrix does not claim exhaustive paths through unbounded loops.", "",
-        f"Counted prior independent mappings: {len(previous)}. New independent executed vectors: {len(current)}. Executed total: {len(previous)+len(current)}/124. Proven infeasible: {len(impossible)}. The five RLD-1…RLD-5 decoder rows in the source report are additional useful routes, not counted among the 52 independent mappings.", "",
+        f"Counted prior independent mappings: {len(previous)}. New independent executed vectors: {len(current)}. Executed total: {len(previous)+len(current)}/124. The selected structural candidates PE-18 and RE-03 are proven infeasible; this does not establish that an alternate feasible basis is impossible, so feasible-basis completion is PARTIAL / NOT VERIFIED. The five RLD-1…RLD-5 decoder rows in the source report are additional useful routes, not counted among the 52 independent mappings.", "",
         "| Path ID | Method | CFG nodes | CFG edges (labels) | Input / test data | Expected result | JUnit method | Execution result |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for row in previous + current + impossible:
         lines.append("| " + " | ".join(escape(x) for x in row) + " |")
     lines += ["", "## Rank results for targeted methods", "",
-              "| Method | Structural V(G) | Executed route-matrix rank | Infeasible residual vector | Feasible result |",
+              "| Method | Structural V(G) | Executed route-matrix rank | Selected infeasible candidate | Status |",
               "|---|---:|---:|---|---:|"]
     structural = {"price": 28, "luhn": 8, "brand": 16, "encode": 8, "decode": 12}
     for k in ("price", "luhn", "brand", "encode", "decode"):
         exec_rank=sum(1 for r in current if r[1] == NEW_METHOD[k])
         infeasible_id=next((r[0] for r in impossible if r[1] == NEW_METHOD[k]), "—")
-        feasible_rank=exec_rank
-        lines.append(f"| `{NEW_METHOD[k]}` | {structural[k]} | {exec_rank} | {infeasible_id} | {feasible_rank}/{feasible_rank} |")
-    lines.append(f"| **All 20 methods** | **124** | **122 executed** | **PE-18, RE-03** | **122/122** |")
+        path_status="PARTIAL / NOT VERIFIED" if infeasible_id != "—" else f"{exec_rank} executed vectors"
+        lines.append(f"| `{NEW_METHOD[k]}` | {structural[k]} | {exec_rank} | {infeasible_id} | {path_status} |")
+    lines.append(f"| **All 20 methods** | **124** | **122 executed** | **PE-18, RE-03** | **PARTIAL / NOT VERIFIED** |")
     OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":

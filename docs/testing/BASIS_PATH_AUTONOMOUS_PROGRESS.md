@@ -8,12 +8,12 @@
 - Reconciled 52 previous independent witnesses with 70 new independent executed vectors.
 - Ran a clean white-box JUnit/JaCoCo build and a fresh PIT run.
 
-## Current result
+## Current result (reconciled)
 
 - Structural denominator: **124** independent source-CFG dimensions across 20 methods.
 - Executed independent path dimensions: **122**.
 - Proven infeasible structural paths: **2** (PE-18 and RE-03, each violates a non-empty input guard by taking a loop-exit edge immediately).
-- Feasible basis dimensions: **122/122 (100%)**. The 124 structural value remains visible; no denominator was silently reduced.
+- Feasible-basis completeness: **NOT VERIFIED**. 122/124 vectors in the selected structural bases have executed witnesses. PE-18 and RE-03 are infeasible, but alternative feasible basis completion has not been ruled out.
 - JUnit: **104 passed, 0 failed, 0 errors, 0 skipped**.
 - JaCoCo: **1,083/1,083 instructions; 203/203 branches; 226/226 lines; 30/30 methods; 135/135 complexity; 10/10 classes**.
 - PIT: **188/191 killed; 3 equivalent survivors; 0 no-coverage; 98.43% reported score**.
@@ -27,7 +27,7 @@
 | `CardValidator.detectBrand` | 16 | 16 | 16 | Complete |
 | `RunLengthCodec.encode` | 8 | 7 | 7 | RE-03 infeasible zero-iteration path |
 | `RunLengthCodec.decode` | 12 | 12 | 12 | Complete |
-| **Five methods** | **72** | **70** | **70** | **Complete for feasible basis paths** |
+| **Five methods** | **72** | **70** | **70** | **PARTIAL — alternate feasible-basis completeness not established** |
 
 ## Evidence and files updated
 
@@ -45,3 +45,8 @@ Technical implementation, analysis, tests, documentation, compliance audit, scre
 ## Remaining non-white-box owner dependencies
 
 Authenticated Playwright cases still require authorized non-production `E2E_EMAIL`/`E2E_PASSWORD`. The two-new-website-bugs assignment requirement remains NOT VERIFIED in authenticated workflows; no defects are fabricated. Jira/Xray remains deferred by owner direction. No Docker settings, production source, Compose files, or user backups were changed in this phase.
+
+
+## Reconciliation note — 2026-12-17
+
+Earlier “122/122 feasible” wording was stronger than the documented proof. It is withdrawn. The exact rank proves 122 independent executed vectors; infeasibility of two selected candidates alone does not prove the feasible path-space dimension. No new tests or source changes were made to assert unsupported completion.

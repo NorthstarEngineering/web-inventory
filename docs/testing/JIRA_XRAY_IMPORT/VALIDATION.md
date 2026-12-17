@@ -10,7 +10,7 @@
 
 ## Importer compatibility limitation
 
-These are normalized, internally validated CSVs; they are **not verified against the actual Xray importer configuration**. The site/deployment version, importer mode/template, Jira project key, required issue type/fields, Test Repository path rules, Test Set/Plan/Execution keys and relationship conventions were not available. `Test Type=Generic` is descriptive data, not a claim that the target importer accepts that value. Do not import until the owner confirms the Jira project and provides the Xray import template/schema. No Jira/Xray entities were created.
+These are normalized, internally validated CSVs; they are **not verified against the actual Xray importer configuration**. The site/deployment version, importer mode/template, Jira project key, required issue type/fields, Test Repository path rules, Test Set/Plan/Execution keys and relationship conventions were not available. `Test Type=Generic` is descriptive data, not a claim that the target importer accepts that value. Do not import until the owner confirms the Jira project and provides the Xray import template/schema. A previous handover reports a Jira-native fallback register under `SVNQ-73`; this repository did not contain a record proving its current status. No Xray Test, Test Set, Test Plan, Test Execution, or Test Run entity was independently verified. No Jira changes were made in this phase.
 
 ## Reproduce validation
 
@@ -21,3 +21,8 @@ python scripts/validate-xray-package.py
 ```
 
 The validator checks CSV encodings and headers, row counts, duplicate IDs, case/step/execution references, valid status vocabulary, and evidence paths. It does not connect to Jira.
+
+
+## Current Jira reconciliation — 2026-12-17
+
+A previous project handover reports Jira-native fallback register issue `SVNQ-73`. Its current live status was not independently verified. During this phase, the available connected Jira UI opened a separate `Software V&V – nopCommerce QA` project, not an established Northstar/Restaurant Inventory target, so it was not treated as project evidence. No Jira or Xray changes were made. The normalized CSV files remain internal-preparation data and are not verified against a live importer.

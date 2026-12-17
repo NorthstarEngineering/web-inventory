@@ -1,6 +1,6 @@
 # XRAY_IMPORT_PREPARATION.md
 
-Historical execution summary (2026-12-16; branch `test/complete-app-verification` @ `367d88e`). This markdown table is not a complete Xray import package. No Jira/Xray records have been created or verified.
+Historical execution summary (2026-12-16; branch `test/complete-app-verification` @ `367d88e`). This markdown table is not a complete Xray import package. A prior handover reports Jira-native fallback issue `SVNQ-73`; its current live status is unverified. No Xray entities were independently verified.
 
 | Test ID | Summary | Requirement | Priority | Steps | Expected Result | Actual Status |
 |---|---|---|---|---|---|---|
@@ -23,3 +23,8 @@ Status: **NOT VERIFIED / NOT READY FOR IMPORT**. The compact rows above are pres
 The workbook `docs/testing/BLACK_BOX_TEST_CASES.xlsx` is the candidate source for a later normalized package. Before import, reconcile its 87 rows to current source requirements and independently executed evidence. Do not translate historical PASS labels into Xray Test Runs without per-case evidence. No Jira project key or authenticated Jira/Xray integration was confirmed in this session, so no entities were created.
 
 Current preparation files are under `docs/testing/JIRA_XRAY_IMPORT/`: `tests.csv`, `test-steps.csv`, and `execution-results.csv`, generated from the 87-row execution register. Docker-dependent suites passed in the current environment. The 8 authenticated browser workflow cases are currently `SKIPPED` due to missing owner credentials. Atlassian resource discovery returned `USER_NOT_LOGGED_IN`, so the previously mentioned `RMS` project and site identity remain unconfirmed. Test Sets/Plans/Execution entity templates and relationships are withheld until the correct Jira project and Xray importer schema are confirmed; no Jira entities were created.
+
+
+## Current Jira reconciliation — 2026-12-17
+
+The owner-provided follow-up identifies project `SVNQ` (Software V&V – nopCommerce QA), issue `SVNQ-73`, fallback test subtasks `SVNQ-74..SVNQ-160`, and related work items. These keys are user-provided starting references and must be checked against live Jira before any edit. This repository phase made no Jira changes and does not assert current issue hierarchy/status.

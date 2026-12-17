@@ -21,3 +21,8 @@ The suite also lists all eight tests through Playwright, but a skipped test is n
 ## Limits and owner dependency
 
 Authentication persistence after a successful login, role-specific UI, branch-scoped workflows, form mutations, and authenticated refresh/report persistence remain **NOT EXECUTED**. Provide a valid non-production account through `E2E_EMAIL` and `E2E_PASSWORD`, plus permission to retain or reset the local test records, before running these cases. Do not place credentials in source or evidence files.
+
+
+## Final reconciliation status — 2026-12-17
+
+Environment presence check confirmed `E2E_EMAIL` and `E2E_PASSWORD` are unset (values were never read or printed). Ports 5173 and 8080 had no listening process during this phase, so no live Playwright run was started. The existing dated evidence remains 2 PASS / 8 SKIPPED; the eight authenticated cases are BLOCKED BY OWNER pending authorized non-production credentials and data handling approval. No skip is counted as pass.

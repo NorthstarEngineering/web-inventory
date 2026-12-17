@@ -6,7 +6,7 @@
 
 ## Acceptance summary
 
-White-box testing is complete for the feasible independent basis dimension. The overall V&V assignment is **not complete** because authenticated browser verification, the required two genuine website defects, and 26 authoritative requirement mappings still depend on owner access or source records.
+White-box testing has 122/124 executed vectors from the selected structural basis. Two selected vectors are infeasible; whether another feasible basis completes the full dimension has not been established, so basis-path completion is PARTIAL / NOT VERIFIED. The overall V&V assignment is **not complete** because authenticated browser verification, the required two genuine website defects, and 26 authoritative requirement mappings still depend on owner access or source records.
 
 ## 1. GitHub synchronization
 
@@ -25,9 +25,9 @@ White-box testing is complete for the feasible independent basis dimension. The 
 | `RunLengthCodec.encode` | 8 | 7 | 7 | RE-03 is infeasible due non-empty input guard |
 | `RunLengthCodec.decode` | 12 | 12 | 12 | Complete |
 | Previously mapped methods | 52 | 52 | 52 | Complete |
-| **Total** | **124** | **122** | **122** | **122/122 feasible (100%); 2/124 structural paths proven infeasible** |
+| **Total** | **124** | **122** | **Not established** | **PARTIAL / NOT VERIFIED; 2 selected routes infeasible** |
 
-The two infeasible routes are fully documented with nodes and guard reasoning in `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`. Exact JUnit/input/edge/result mappings are in `BASIS_PATH_TRACEABILITY_MATRIX.md`. This is independent basis-path coverage, not exhaustive loop-path coverage. Source paths are reconstructed from actual implementation and input; no runtime bytecode path instrumentation is claimed.
+The two selected infeasible routes are documented with nodes and guard reasoning in `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`. Exact JUnit/input/edge/result mappings are in `BASIS_PATH_TRACEABILITY_MATRIX.md`. These establish 122 executed vectors, not full feasible-basis coverage; alternate basis completion remains NOT VERIFIED. This is not exhaustive loop-path coverage. Source paths are reconstructed from actual implementation and input; no runtime bytecode path instrumentation is claimed.
 
 ## 3. JaCoCo
 
@@ -57,7 +57,7 @@ Previously verified independent runners, not rerun during this white-box-only ch
 ## 6. Assignment documents and PDF
 
 - Updated `WHITE_BOX_PATH_COVERAGE.md`, `WHITE_BOX_TESTING_REPORT.md`, traceability and independence analyses, execution evidence, progress board, checklist, handoff, and shared log.
-- `white-box-assignment/REPORT.pdf` now contains 38 pages: 34 preserved existing pages and a four-page current-result addendum. PDF validation checked original-page text identity, current metrics, required result text, embedded screenshots, and final page count. Evidence: `evidence/basis-path-final-20261217/pdf-validation-final.log`.
+- `white-box-assignment/REPORT.pdf` now contains 39 pages: one current-results cover, the preserved 34-page historical body, and a four-page current-results addendum. PDF validation checked preserved page body, current metrics, current results text, embedded screenshots, readability, and final page count. New render evidence and validation log: `evidence/basis-path-final-20261217/pdf-reconciliation-validation.log`. Black-box register and normalized Xray CSV validation were rerun: 87 rows, 79 PASS, 8 SKIPPED, 26 UNMAPPED; 87 unique Xray tests, 179 linked steps, 87 execution rows. Logs: `black-box-reconciliation-current.log` and `xray-package-validation-current.log`.
 - The five reconstructed classes remain disclosed as reconstructed from specifications; they are not original instructor source files.
 
 ## 7. Remaining blockers and requirements
@@ -68,7 +68,7 @@ Previously verified independent runners, not rerun during this white-box-only ch
 | Two new genuine website bugs | NOT VERIFIED | Repeat discovery on authenticated feature workflows; do not fabricate defects. |
 | 26 criterion-level requirements | BLOCKED BY SOURCE/OWNER | Provide authoritative acceptance criteria and IDs; no identifiers were invented. |
 | Original white-box implementation comparison | INSTRUCTOR CLARIFICATION | Original classes were not present; current findings apply to reconstructed classes. |
-| Jira/Xray | DEFERRED BY OWNER | Jira implementation and import postponed; no entities created. |
+| Jira/Xray | AUTHORIZED FOLLOW-UP AFTER PUSH | Jira implementation and import postponed; a prior handover reports Jira-native fallback issue `SVNQ-73`; current live status is unverified. No Xray entities were independently verified. |
 | Two infeasible structural basis paths | COMPLETE WITH JUSTIFICATION | PE-18 and RE-03 contradict validated non-empty input preconditions; see independence analysis. |
 
 ## 8. Reproducible commands
@@ -82,7 +82,7 @@ python scripts/build_basis_path_traceability.py
 python scripts/append_basis_path_pdf_addendum.py
 ```
 
-**Overall decision:** white-box technical deliverables are ready for independent review and 100% of feasible basis dimensions are witnessed. The full V&V assignment must remain open until owner/instructor-dependent requirements above are resolved.
+**Overall decision:** white-box deliverables are available for review; complete feasible-basis coverage is NOT VERIFIED. The full V&V assignment must remain open until owner/instructor-dependent requirements above are resolved. The separately authorized Jira mini-sprint begins only after this repository commit is pushed and verified; no Jira work is represented as complete here.
 
 
 ## Git synchronization result

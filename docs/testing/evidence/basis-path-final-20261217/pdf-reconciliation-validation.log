@@ -1,0 +1,15 @@
+PDF final reconciliation — 2026-12-17
+File: white-box-assignment\REPORT.pdf
+Page count: 39
+SHA-256: 2b35df315213ab490c2e7fadbac58d493886306ec074135ba0b14196d23f8b78
+PASS: 39_pages
+PASS: historical_34_page_body_preserved
+PASS: current_cover
+PASS: addendum_partial_path_status
+PASS: compliance_partial_status
+PASS: embedded_screenshots
+PASS: rendered_page_35
+PASS: rendered_page_36
+PASS: rendered_page_37
+PASS: rendered_page_38
+PASS: rendered_page_39
