@@ -6,6 +6,7 @@ flowchart TD
   N02 -->|no| N03{"3 tier == null?"}
   N03 -->|yes| N04
   N03 -->|no| N05["5 rate = taxRate(region)"]
+  N05 -->|taxRate error: null or unknown region| N50
   N05 --> N06["6 subtotal = 0; taxableSubtotal = 0"]
   N06 --> N07{"7 next item exists?"}
   N07 -->|no| N18["18 tierDiscount = 0"]
@@ -84,4 +85,6 @@ flowchart TD
   N57 --> N59
   N58 --> N59
   N59 --> N60(["60 Normal exit"])
+  N59 -->|rounding error: non-finite amount| N64["64 NumberFormatException from round2"]
+  N64 --> N50
   N04 --> N50

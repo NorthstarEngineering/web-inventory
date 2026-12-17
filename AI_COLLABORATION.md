@@ -609,3 +609,275 @@ Append each handoff below using this template:
 - `git push -u web-inventory test/complete-app-verification:test/complete-app-verification` — PASS, new branch created on GitHub; no force-push. Follow-up `git fetch web-inventory --prune` and hash comparison PASS: local and remote both `b0da4208cc76ef4e0d8b757543cdebc34123c8c0`; ahead/behind `0/0`.
 - Report: `docs/testing/GITHUB_SYNCHRONIZATION_REPORT.md`. Untracked local archives/backups and duplicate packages are preserved and intentionally excluded.
 - Next: continue Task 2 mathematical CFG/path validation, then other requested verification/documentation work. No claim of basis-path completion; baseline at sync was 52/124.
+
+
+### 2026-12-17 — Codex — Feasible basis-path completion and final white-box verification
+
+- Task ID: WB-BASIS-FINAL-09. Status: **COMPLETED for feasible basis-path scope; overall V&V remains open**. Start: 2026-12-17 04:04:36 Africa/Cairo (workspace file creation); final evidence build: 2026-12-17 04:49 Africa/Cairo.
+- Files inspected: five reconstructed production classes and JUnit suites under `white-box-assignment/`; 20 method CFGs; JaCoCo XML/HTML and PIT XML/HTML; prior `WHITE_BOX_PATH_COVERAGE.md`, `WHITE_BOX_TESTING_REPORT.md`, handoff, assignment PDF, previous execution evidence.
+- Test changes: added `encode_twoCharacterRun_encodesMinimumExplicitCount`; added `decode_minimumExplicitCount_thenLiteral_decodesBothSegments`; added `decode_countRunAtEnd_andAfterLiteral_decodesRun`; expanded `decode_countBelow2_throwsIllegalArgumentException` with malformed `a1b`; added Mastercard-prefix 12-digit UNKNOWN parameter datum. No production implementation changes.
+- Analysis tools created/updated: `scripts/analyze_whitebox_cfg_basis.py`, `scripts/trace_whitebox_executed_paths.py`, `scripts/build_basis_path_traceability.py`, `scripts/append_basis_path_pdf_addendum.py`.
+- Commands and actual results:
+  - `python scripts/analyze_whitebox_cfg_basis.py --output docs/testing/BASIS_PATH_INDEPENDENCE_ANALYSIS.md` — PASS; structural exact-rational rank 28/8/16/8/12.
+  - `python scripts/trace_whitebox_executed_paths.py` — PASS; test-derived source-level route ranks 27/8/16/7/12.
+  - `python scripts/build_basis_path_traceability.py` — PASS; 52 prior plus 70 new independent executed vectors = 122/124 structural dimensions, 122/122 feasible dimensions.
+  - `python -m py_compile scripts/analyze_whitebox_cfg_basis.py scripts/trace_whitebox_executed_paths.py scripts/build_basis_path_traceability.py` — PASS.
+  - `mvn -f white-box-assignment/pom.xml clean test jacoco:report` — initial attempt FAIL because `mvn` is not installed on PATH. Corrected by using the project wrapper: `.\mvnw.cmd -f white-box-assignment/pom.xml clean test jacoco:report` — PASS, 104 tests, 0 failures/errors/skips. Fresh JaCoCo: 1,083/1,083 instructions, 203/203 branches, 226/226 lines, 30/30 methods, 135/135 complexity, 10/10 classes.
+  - `.\mvnw.cmd -f white-box-assignment/pom.xml org.pitest:pitest-maven:mutationCoverage` — PASS, 191 generated, 188 killed, 3 equivalent survivors, 0 no-coverage.
+  - Playwright Node automation captured current HTML-report screenshots at `evidence/basis-path-final-20261217/jacoco-summary-final-crop-1000.png` and `pit-overview-final-crop-1000.png`; both visually inspected.
+  - `python scripts/append_basis_path_pdf_addendum.py` — PASS; preserved 34 original pages and produced final 38-page PDF with a four-page current-results addendum. Original page text, report metrics, and embedded images validated; `evidence/basis-path-final-20261217/pdf-validation-final.log`.
+- Infeasible paths documented: PE-18 immediately skips the loop after a non-empty-items validation; RE-03 reaches encoder initialization after empty input has already returned, then immediately takes the zero-iteration loop exit. Both conflict with the public input guard and are not executable test scenarios.
+- Evidence and reports: `docs/testing/BASIS_PATH_TRACEABILITY_MATRIX.md`, `BASIS_PATH_INDEPENDENCE_ANALYSIS.md`, `BASIS_PATH_EXECUTION_EVIDENCE.md`, `BASIS_PATH_AUTONOMOUS_PROGRESS.md`, updated white-box report, completion checklist, technical handoff, and `white-box-assignment/REPORT.pdf`. Execution logs are in `docs/testing/evidence/basis-path-final-20261217/`.
+- Other prior verified suites were not rerun because no related source changed: backend 68/68, database integration 7/7, Vitest 7/7, production build pass, anonymous E2E 2 pass / 8 authenticated skipped.
+- Remaining blockers: owner-provided authenticated E2E credentials; two-new-website-bug requirement remains NOT VERIFIED pending authenticated workflows; 26 authoritative requirement mappings require owner/requirements source; reconstructed-source limitation requires instructor clarification; Jira/Xray remains deferred by explicit owner instruction.
+- Git sync: final technical deliverables committed as `e502a39d05201d8928f0ef2dd78c874cf0d1a153` and pushed to `web-inventory/test/complete-app-verification`. `git fetch web-inventory` confirmed local and remote match with ahead/behind `0/0`. Documentation-only sync record `aecc0796743296175769e2f40b9efc044080c183` was pushed and fetch-verified with ahead/behind `0/0`.
+
+
+### 2026-12-17T08:21:58+02:00 — Codex — Final Northstar reconciliation (before Jira mini-sprint)
+
+- Task ID: FINAL-RECON-02. Status: IN PROGRESS pending selective commit/push verification. Repository root `D:/Restaurant-Inventory-Branches-Management-system`; branch `test/complete-app-verification`; canonical remote `web-inventory` verified. Current starting HEAD `bd5bc7399f32e5b42b54ff4aa548785b00221eab`; working tree had only pre-existing untracked packages/evidence/Compose backups before these edits. No untracked files were deleted or overwritten.
+- Corrected overstatement: the selected source-CFG path vectors have rank 122/124 and 122 executed-vector witnesses. PE-18 and RE-03 are individually infeasible under their source guards. This does not prove a 122-dimensional feasible basis or rule out alternate feasible vectors; all current documents now mark complete feasible-basis coverage PARTIAL / NOT VERIFIED.
+- Fresh white-box test rerun: none; no test code/production source changed. Latest genuine execution remains `maven-clean-test-jacoco.log` (104/104, all JaCoCo counters 100%) and `maven-pitest.log` (188/191; three analyzed survivors).
+- Environment check: `E2E_EMAIL` and `E2E_PASSWORD` configured=false (values not read or printed); listeners on 5173/8080 absent. No live Playwright run started. Existing dated run is 2 PASS / 8 SKIPPED. Two-new-defect requirement remains NOT VERIFIED.
+- Requirements provenance: the workbook preserves source criteria but no stable IDs for the 26 rows `TC-UNIT-001..007`, `011..019`, `025..034`; owner request is documented. Original instructor white-box implementations were searched in repository/history and not found; only reconstructed copies exist.
+- Jira reconciliation: owner follow-up reports project SVNQ, fallback `SVNQ-73`, test subtasks `SVNQ-74..160`, and related items. These are pending live verification after this repository push. Prior UI observation opened Software V&V – nopCommerce QA but no issue records were examined or changed. The unsaved column dialog was canceled per owner approval; no publish occurred.
+- PDF: `REPORT.pdf` regenerated as 39 pages (current summary cover + preserved historical 34 pages + four-page current results). Previous bytes backed up to `docs/testing/evidence/REPORT-before-final-reconciliation-v6-20261217.pdf`; no existing backup overwritten. Current rendered cover/body/addendum screenshots and validation log are under `docs/testing/evidence/basis-path-final-20261217/`.
+- Files updated: final acceptance/handoff/checklist, white-box path/analysis/matrix/evidence/progress reports, Jira/Xray status notes, bug/E2E/Scrum/requirements/JUnit reports, PDF builder and generated PDF. No application source, Compose or Docker configuration changed.
+- Commands in this phase: `git fetch web-inventory`; `python scripts/build_basis_path_traceability.py` (70 targeted, 122 combined executed vectors); `python -m py_compile scripts/build_basis_path_traceability.py scripts/append_basis_path_pdf_addendum.py`; `python scripts/append_basis_path_pdf_addendum.py` (39 pages); `pdftoppm` render; `Get-NetTCPConnection` on 5173/8080/5433; environment boolean check. Full validation and final Git push will be recorded after completion.
+- Next: validate PDF and report links/counts, review selective diff/staging, commit/push only intended project files to `web-inventory/test/complete-app-verification`, fetch and verify exact SHA. Then begin the explicitly authorized Jira mini-sprint and use live project records; do not assume stated keys current.
+
+## Jira authorized follow-up — 2026-12-17 06:37 UTC
+
+- Task: read-only compliance audit of live SVNQ fallback register after V&V push verification.
+- Evidence inspected: `SVNQ-73` parent/task page and full 92-child list; `SVNQ-74` sample subtask detail; visible project/title, parent/epic, status, assignee, description, case fields, comments, evidence path, and migration warning.
+- Findings: test subtasks are under Task SVNQ-73 rather than student User Stories; 87 registered cases plus five management subtasks; UI showed 84/92 Done and SVNQ-164 In Progress; SVNQ-153..160 To Do. Parent comment reports 79 PASS/8 SKIPPED from repository register. Sample case does not meet all 16 explicit fields, and local Surefire XML is not nopCommerce browser evidence.
+- Changes: added `docs/testing/JIRA_MINI_QA_SPRINT_COMPLIANCE.md`; handover and Jira/Xray/Scrum references updated. No Jira records, statuses, attachments, stories, assignments, comments, or test outcomes were changed.
+- Result: NOT COMPLIANT / BLOCKED. Migration indexing warning, disconnected Atlassian connector, missing verified roster/story mapping, application/project subject mismatch, and absent approved non-production execution access block remaining work. No Xray import or actual Jira issue creation is claimed.
+- Next: connect Atlassian; provide authoritative student roster and Jira IDs; confirm target application/environment and case/story allocation; provide authorized test accounts/data approval; rerun issue and attachment audit when indexing is complete.
+- Documentation commit `8b2bab48ad0d2f34133ad90ade32550842d3b001` was pushed to `web-inventory/test/complete-app-verification`; `git fetch web-inventory` confirmed exact SHA equality and zero divergence. Jira remained read-only.
+
+### 2026-12-17 — Codex — Jira live audit reconciliation and remaining-work summary
+
+- Task ID: JIRA-AUDIT-DOCS-03. Status: **COMPLETED for the live audit/documentation reconciliation; assignment remains NOT READY**. Start: 2026-12-17 08:38 UTC (continuation); finish: 2026-12-17 (documentation review).
+- Inspected: live connector results for SVNQ project issue types, 87 case subtasks, story issues/assignees, child subtasks, Bug query, board and active sprint; current Jira compliance report; `docs/ASSIGNMENT.md`; final acceptance/checklist reports.
+- Changes: corrected stale connector-unavailable statements in `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`; added an explicit remaining-work register in `docs/ASSIGNMENT.md`; preserved existing audit history and the Jira read-back of compliance comment 10065. Word report intentionally deferred until remaining work/results are settled, per owner request.
+- Actual live findings: 87 source cases under Task SVNQ-73, all 16 headings present but field values deficient; 79 Jira Done and eight To Do; six observed assignees across 16 Stories; zero Bug issues; no Xray Test type among five project issue types; Sprint 1 has 11 issues (6 Done, 3 In Progress, 2 To Do). Attachment query returned zero but Jira migration indexing warning makes absence provisional.
+- Commands: read-only PowerShell `Get-Content`, `Select-String`, and `git diff --check`. No application tests rerun because no source/test code changed. `git diff --check` reported no whitespace errors; Git emitted expected LF-to-CRLF working-copy warnings.
+- Evidence: `docs/ASSIGNMENT.md` (“Remaining work register” and “Current live Jira audit basis”); `docs/testing/JIRA_MINI_QA_SPRINT_COMPLIANCE.md` (“Connector audit update”); Jira issue `SVNQ-73`, comment 10065.
+- Blockers: target app/environment and authorized data access; story/case mapping and tester roster; Xray project configuration; authenticated execution; authoritative criteria for 26 cases; reproducible defects; board screenshot/export; instructor clarification on reconstructed classes and original source.
+- Next action: finish remaining owner-enabled work and audits, then create an editable Word report from verified final results; do not call submission complete while these items remain open.
+
+### 2026-12-17 — Codex — Autonomous task queue established
+
+- Task ID: Q-OPS-00. Status: **COMPLETED**. Target confirmed by owner: Apex Inventory.
+- Created `docs/testing/AUTONOMOUS_TASK_QUEUE.md` with ten small work items, explicit statuses, owners, evidence criteria, and a completion log policy. Final editable Word report is placed last, after technical results are settled.
+- Initial delegated tasks: Q-REQ-01, Q-E2E-01, Q-WB-01. No project source or test files changed in this task.
+
+- Q-REQ-01: COMPLETED — `docs/testing/REQUIREMENT_MAPPING_INVESTIGATION.md`; 26 case source criteria were checked against repository docs/history; no authoritative criterion-level IDs found, so remain UNMAPPED.
+- Q-WB-01: COMPLETED — `docs/testing/WHITE_BOX_RECONCILIATION_AUDIT.md`; confirms 122/124 selected structural vectors executed, while full feasible-basis completion remains NOT VERIFIED; no test rerun.
+
+### 2026-12-17 — Codex — E2E access and requirement/path audit checkpoint
+
+- Task IDs: Q-REQ-01, Q-WB-01, Q-E2E-01. Status: **COMPLETED for audits; execution/work remains blocked where noted**.
+- Q-REQ-01: `docs/testing/REQUIREMENT_MAPPING_INVESTIGATION.md`; searched requirements docs/history and exact 26 register rows. Source criteria exist but no authoritative criterion-level IDs found; all 26 remain UNMAPPED. No IDs/wording invented.
+- Q-WB-01: `docs/testing/WHITE_BOX_RECONCILIATION_AUDIT.md`; inspected CFG/path/JaCoCo/PIT reports. Supports 122/124 selected structural vectors executed, not 100% feasible basis completion; no tests rerun.
+- Q-E2E-01: `docs/testing/APEX_E2E_ACCESS_AUDIT.md`; inspected Playwright config and eight cases. E2E_EMAIL/E2E_PASSWORD absent (values not read); ports 5173/8080 not listening; prior evidence is 2 anonymous PASS, 8 authenticated SKIPPED; no rerun due app unavailable/no source change. No user data changed.
+- Commands: see each task report; `git diff --check` clean. Files created: the three task-specific reports above. One inaccurate boilerplate sentence in the white-box audit was corrected to disclose the audit file creation.
+- Remaining blockers: authorized credentials and approved persistent test data; live app availability; authoritative criterion IDs for 26 cases; mathematical proof of feasible basis dimension. No application behavior was modified.
+- Next: continue Q-API-01 suite/evidence reconciliation, then investigate reproducible Apex workflows as environment allows.
+
+### 2026-12-17 — Codex — E2E port alignment and anonymous browser evidence
+
+- Task ID: Q-E2E-02. Status: **COMPLETED for anonymous scope; authenticated flows BLOCKED**. Target confirmed as Apex Inventory.
+- Findings: Compose publishes Inventory API host port 8081 to container 8080; 8081 process forwarding is Docker. Read-only OIDC probe returned HTTP 200; anonymous protected branches request returned HTTP 401. The prior assumption that no API was running was corrected.
+- Changes: `frontend/e2e/application.spec.js` now has `E2E_API_BASE_URL` override (default 127.0.0.1:8081), captures screenshots for both anonymous workflows, and `frontend/vite.config.js` defaults to inventory 8081 and notification 3000; `frontend/.env.example` inventory target changed to 8081.
+- Command: started temporary Vite with `VITE_INVENTORY_TARGET=http://127.0.0.1:8081`, ran `npm run test:e2e` with `PW_EVIDENCE_RUN=20261217-apex-e2e-ports-corrected`, `E2E_API_BASE_URL=http://127.0.0.1:8081`, E2E credentials unset; result **2 passed, 8 skipped, 0 failed**. Temporary Vite process stopped after the run; pre-existing services untouched.
+- Evidence: `docs/testing/evidence/browser-e2e/runs/20261217-apex-e2e-ports-corrected/playwright-anonymous-run.log`, `html/index.html`, and two real screenshots in `results/`.
+- Limitations: this does not execute or pass authenticated cases; credentials and test-data authorization remain absent. This routing correction is not reported as one of the required website bugs.
+- Next: frontend unit/build regression for changed dev/test configuration, then continue API and actual workflow audits.
+
+### 2026-12-17 — Codex — Frontend regression after local API port correction
+
+- Task ID: Q-FE-01. Status: **COMPLETED**.
+- Scope: validate frontend unit suite and production build after correcting local Vite/E2E service routing. No source code modified by this task.
+- Commands and results (frontend project): `npm test` — PASS, 1 test file / 7 tests; `npm run build` — PASS, 2,166 modules transformed. Build emitted dependency `use client` directive preservation warnings but exit status was successful.
+- Evidence: `docs/testing/evidence/frontend-regression-20261217/vitest.log`, `production-build.log`, and `docs/testing/FRONTEND_REGRESSION_20261217.md`.
+- `git diff --check`: PASS. No backend/database/white-box suite rerun by this task.
+- Next: finish backend/database reconciliation and investigate the accessible anonymous workflow/remaining bug requirement; authenticated E2E stays blocked.
+
+### 2026-12-17 — Codex — Backend/database execution evidence reconciliation
+
+- Task ID: Q-API-01. Status: **COMPLETED for evidence reconciliation; suites not rerun**.
+- Inspected recorded Maven evidence and suite report summaries. Backend modules (database support, inventory service, notifications): 68 passed, zero failures/errors/skips; log timestamp 2026-12-17 00:45:19 +02:00. Database integration/migration: 7 passed, zero failures/errors/skips; log timestamp 00:45:38 +02:00. White-box cross-check: later log records 104/104 at 04:35:31 +02:00.
+- Finding: evidence README retains stale 94/94 white-box count; current later run is 104/104. No source test changed and no suites rerun; the stale summary is reported, not overwritten.
+- Evidence: `docs/testing/APEX_TEST_SUITE_RECONCILIATION.md`, `docs/testing/evidence/final-technical-handoff-20261217/backend-unit-and-integration.log`, `database-integration-tests.log`, and `docs/testing/evidence/basis-path-final-20261217/maven-clean-test-jacoco.log`.
+- Next: continue basis-path math and owner-dependent live scenarios; review/update stale index summary only after source evidence has been checked.
+
+### 2026-12-17 — Codex — Owner credential validation and live task board
+
+- Task ID: Q-CRED-01. Status: **BLOCKED**. Start/finish: 2026-12-17 08:57–08:58 UTC.
+- Action: set the owner-supplied values only in the current PowerShell process, checked only configured booleans, and submitted one POST login to local Apex `http://127.0.0.1:8081/api/v1/auth/login`. Actual response: HTTP 401. Secret values were not printed to output or stored. No repeated attempts, account changes, or data mutation.
+- Task board created: `docs/testing/AUTONOMOUS_TASK_STATUS.md`; it lists completed, active, not-started work and exact dependencies. The Playwright screenshot/log evidence folder is explicitly noted as preserved.
+- Current conclusions: authenticated workflows remain blocked until valid authorized non-production credentials are supplied. HTTP 401 does not establish an application defect without valid test account/preconditions.
+- Next: continue independent basis-path and safe API work; update the task board after each completion. Word report remains a final task.
+
+### 2026-12-17 — Codex — Apex API public/protected boundary probes
+
+- Task ID: Q-API-02. Status: **COMPLETED for unauthenticated endpoint availability**.
+- Probed local Apex API on Compose host port 8081. `GET /.well-known/openid-configuration` returned HTTP 200; anonymous `GET /api/v1/branches` returned expected HTTP 401. A single login check using owner-provided account returned HTTP 401; no credentials were output/stored, and no retry was made.
+- Evidence: `docs/testing/evidence/api-anonymous-20261217/sanitized-probe-results.txt`.
+- Result: API endpoint availability and auth boundary verified for these two GET probes only. No broad API validation, authenticated behavior, or defect claim is made.
+- Next: resolve account credentials for authenticated browser tests; continue Q-WB-02 and safe evidence review.
+
+### 2026-12-17 — Codex — JUnit setup readiness audit
+
+- Task ID: Q-SETUP-01. Status: **COMPLETED for setup audit; instructor laptop run not performed**.
+- A delegated read-only review inspected the existing JUnit setup guide, root Maven wrapper/config, Java runtime, and white-box POM/dependencies. Verified Java Temurin 21.0.11, Maven wrapper distribution 3.10.2 (wrapper 3.3.4), JUnit Jupiter 5.11.4, and Java 21 target.
+- Artifact: `docs/testing/SETUP_READINESS_AUDIT.md`; existing `docs/testing/JUNIT_SETUP_GUIDE.md` preserved. Commands/reproducibility and remaining laptop-only/setup blockers are stated in the audit.
+- No tests/builds rerun and no source changed; `git diff --check` clean.
+
+### 2026-12-17 — Codex — Confirmed public login malformed-body defect
+
+- Task IDs: Q-API-03 and Q-BUG-API-001. Status: **COMPLETED** for reproduction/report/test witness; two-bug goal remains IN PROGRESS with only one confirmed defect.
+- Exact safe requests: `POST http://127.0.0.1:8081/api/v1/auth/login`, Content-Type application/json, body `{"email":` repeated twice; actual HTTP 401, empty response, `WWW-Authenticate: Bearer resource_metadata=...`. Valid JSON control `{}` returned HTTP 400. Container logs show `HttpMessageNotReadableException` for the malformed request. The pre-existing API container image is identified in evidence.
+- Implemented test-only change: added focused Playwright test `BUG-API-001 — malformed JSON to public login should return HTTP 400`; it retains the actual request/response as an attachment and asserts the expected client-error status. Focused run: **1 FAIL**, expected 400, actual 401. The first harness attempt used an unsupported `allHeaders` method; fixed to `headers()` and reran in a separate evidence directory. No production code changed.
+- Commands: `curl.exe --silent --show-error --include --header "Content-Type: application/json" --data-binary ...` for malformed and `{}` control; `docker logs --since 5m apex-inventory-service`; `npm run test:e2e -- --grep "BUG-API-001"` with E2E credentials unset. Full authenticated suite was not run.
+- Documentation: added confirmed issue BUG-API-001 to `docs/testing/BUG_REPORT.md`; updated `docs/testing/E2E_TESTING_REPORT.md`, status board, and queue. Bug is API-only, Low severity/P3; screenshot is not applicable, so actual HTTP headers, Playwright report/attachment, and server log are used instead.
+- Evidence: `docs/testing/evidence/api-anonymous-20261217/login-response-headers-v2.txt`, `service-json-parse-warning-confirmed.txt`, `container-identity-confirmed.txt`; focused run `docs/testing/evidence/browser-e2e/runs/20261217-bug-api-001-malformed-login-v2/`. Previous screenshots from the separate anonymous run remain unchanged.
+- Limitation: one of two required new defects is confirmed. Authenticated product/stock workflows remain blocked because one supplied login attempt returned HTTP 401; do not infer a second bug from that alone. Do not modify production behavior until owner approval.
+
+### 2026-12-17 — Codex — Current defect status reconciled across handoff reports
+
+- Task ID: Q-DOC-02. Status: **COMPLETED** for defect-status consistency; final documentation audit remains open.
+- Updated current (non-archived) files: `docs/ASSIGNMENT.md`, `docs/testing/BUG_REPORT.md`, `E2E_TESTING_REPORT.md`, `FINAL_TESTING_ACCEPTANCE_REPORT.md`, `FINAL_COMPLETION_CHECKLIST.md`, `FINAL_TECHNICAL_HANDOFF.md`, and `MASTER_REQUIREMENTS_TRACEABILITY.md`. Updated `AUTONOMOUS_TASK_STATUS.md` and `AUTONOMOUS_TASK_QUEUE.md` to distinguish one confirmed defect from the still-missing second defect.
+- Preserved historical snapshots under `docs/testing/final-submission/` and `docs/testing/evidence/`; these are dated prior records and were not rewritten.
+- Validation: `git diff --check` clean (Git only emits expected LF-to-CRLF warnings). No tests rerun for report edits. Production code unchanged.
+- Current defect statement: BUG-API-001 is confirmed; required second independent bug remains NOT VERIFIED; no Jira Bug created; full assignment remains NOT READY.
+### 2026-12-17 — Codex — Confirmed second Apex application defect (login branding)
+
+- Task ID: Q-BUG-WEB-001. Status: **COMPLETED** for reproduction and evidence; no production fix made.
+- Start/finish: 2026-12-17 11:34–11:39 +02:00.
+- Inspected: `README.md`, `frontend/src/App.jsx`, `frontend/e2e/application.spec.js`, existing defect/E2E reports, current autonomous task board and queue.
+- Finding: the owner-confirmed target is Apex Inventory and README begins `# Apex Inventory`, but the actual login page displays `POSHINKI INVENTORY SYSTEM · ENTERPRISE IMS` and Poshinki logo alt text.
+- Test added: focused Playwright assertion `BUG-WEB-001 — login page identifies the Apex Inventory product`; it captures screenshot before asserting expected product identity.
+- Exact execution: started temporary Vite with `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` from `frontend/`; ran `PW_EVIDENCE_RUN=20261217-bug-web-001-branding npm run test:e2e -- --grep 'BUG-WEB-001'`. Actual result **1 FAIL**: expected text `Apex Inventory`, actual page text `POSHINKI INVENTORY SYSTEM · ENTERPRISE IMS`. Screenshot, trace, video, error context and HTML report were generated from the actual Chromium run. Temporary Vite session was stopped; no pre-existing Docker/API service was stopped.
+- Evidence: `docs/testing/evidence/browser-e2e/runs/20261217-bug-web-001-branding-playwright.log`; `docs/testing/evidence/browser-e2e/runs/20261217-bug-web-001-branding/` including `results/application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product/login-product-brand.png`.
+- Files updated: `frontend/e2e/application.spec.js`, `docs/testing/BUG_REPORT.md`, `docs/testing/E2E_TESTING_REPORT.md`, `docs/testing/FINAL_TESTING_ACCEPTANCE_REPORT.md`, `docs/testing/FINAL_COMPLETION_CHECKLIST.md`, `docs/testing/FINAL_TECHNICAL_HANDOFF.md`, `docs/ASSIGNMENT.md`, `docs/testing/AUTONOMOUS_TASK_STATUS.md`, `docs/testing/AUTONOMOUS_TASK_QUEUE.md`.
+- Validation: `git diff --check` passed (only Git LF-to-CRLF notices). No production behavior changed. Two defects are now confirmed in accessible scope, but authenticated workflow investigation and live Jira Bug records remain outstanding.
+- Next: resume Q-WB-02 path-rank investigation; then Q-DOC-01 cross-report audit. Keep Q-E2E-03 blocked pending valid authorized credentials and test-data approval.
+
+### 2026-12-17 11:41 +02:00 — Codex — Apex Inventory Jira/Xray re-audit and import validation
+
+- Task ID: Q-JIRA-01, work items 1–10. **Read-only Jira audit and local import validation completed; Xray import/execution remains BLOCKED.** Repository: `D:/Restaurant-Inventory-Branches-Management-system`, branch `test/complete-app-verification`. Working tree was inspected before changes; extensive unrelated modified/untracked packages, backups, and evidence were preserved. No mixed/unrelated staging, commit, or push was performed.
+- 1. Re-audited the current live Jira UI. Project key SVNQ and visible title **Software V&V – nopCommerce QA**; parent SVNQ-73 is a Task under Epic SVNQ-42. Parent page shows 92 children: 87 source cases SVNQ-74..160 and five management subtasks. Case records remain children of SVNQ-73. Existing comment 10065 was read before edits; 79 case statuses are recorded Done/PASS and eight authenticated cases remain To Do/SKIPPED. SVNQ-74 currently displays as a Done Subtask assigned to Omar Abdelazez. No Jira issue, field, status, parent, attachment, link, or comment was changed.
+- Attachments/links: Jira still shows a post-migration indexing warning. The parent Attachments section renders two image items, while the previous connector query returned zero case-level attachments/links. Because search/attachment indexing may be incomplete, the previous zero results are not treated as conclusive; repeat the case attachment/link audit after indexing settles.
+- 2. Ran `python scripts/validate-xray-package.py`: PASS, 87 unique source IDs, 179 linked steps, 87 execution rows, 79 PASS / 8 SKIPPED. An independent source-register comparison found zero mismatches in IDs, summaries, preconditions, requirement IDs, acceptance wording, or statuses. All priorities are blank by source design; all test types are Generic; importer compatibility is not verified. Twenty-six requirements remain UNMAPPED.
+- 3. Application target is owner-confirmed Apex Inventory. The live Jira project remains titled for nopCommerce, accurately recorded as a project metadata mismatch. SVNQ's authorization as the Apex Jira destination is not explicit in the available owner instruction and remains an owner input.
+- 4–5. The live SVNQ-73 description states that Xray Test types/API actions are unavailable. No Test, Test Set, Test Plan, Test Execution, or Test Run was created, and no ordinary Jira Tasks/Subtasks were substituted or called Xray. Required admin action: enable/configure Xray issue types and authorized import/API permissions and provide the importer schema. Owner must confirm SVNQ destination or provide the correct project key.
+- 6–7. No tests ran through Xray; no Xray status or Jira execution attachment exists. Existing repository evidence remains separate: backend 68/68, database 7/7, frontend Vitest 7/7 and production build passed; a separate anonymous Playwright run reported 2 PASS / 8 SKIPPED; BUG-API-001's focused regression witness FAILS (actual 401 versus expected 400). Authenticated TC-E2E-001..008 remain blocked after one 401 login attempt; credentials were not written or retried.
+- 8–10. Existing issue history/relationships and evidence remain untouched; no replacement issues or invented requirement IDs, tester/story assignments, test data, outcomes, attachments, or defects were created. Migration warning and provisional case attachment/link gap are documented.
+- Xray-specific documentation updated: `docs/testing/AUTONOMOUS_TASK_STATUS.md`, `AUTONOMOUS_TASK_QUEUE.md`, `JIRA_MINI_QA_SPRINT_COMPLIANCE.md`, `JIRA_XRAY_IMPORT/README.md`, and `JIRA_XRAY_IMPORT/VALIDATION.md`.
+- Compliance: **Xray NOT COMPLETE — BLOCKED / NOT COMPLIANT**. Jira UI is reachable, but direct Jira/Xray MCP tools and authorized Xray import operations are unavailable. Remaining owner/admin inputs are listed in the status board and compliance report. No application test suite ran; the import-package validator ran as requested. Documentation changes remain uncommitted and unpushed; no commit was created because the working tree contains extensive unrelated edits that must be preserved.
+### 2026-12-17 — Codex — Feasible-path rank exploration and JaCoCo/PIT verification
+
+- Task IDs: Q-WB-02 continuation (PARTIAL; remains IN PROGRESS / NOT VERIFIED) and Q-COV-01 (COMPLETED).
+- Start/finish: 2026-12-17 11:40–11:47 +02:00.
+- Inspected current JUnit source tests, exact CFG/rank scripts, basis-path matrix/analysis, JaCoCo XML and PIT XML under `white-box-assignment/target/`, existing logs, white-box reports, queue, and status board.
+- Deterministic path analysis: `python scripts/audit_whitebox_feasible_path_rank.py` — source-level simulation explored 851,760 pricing boundary representatives plus existing invalid cases and 9,842 encoder category strings including null; produced 3,810 / 102 distinct edge vectors with exact ranks 27 / 7. No independent dimension beyond the existing executed ranks (27/28 price, 7/8 encode) was found. This is not JUnit execution and is not an all-input proof; PE-18/RE-03 remain infeasible selected zero-iteration paths, while alternate feasible-basis completeness remains NOT VERIFIED. No redundant JUnit tests were added.
+- Current JaCoCo XML independently parsed: instructions 1083/1083, branches 203/203, lines 226/226, methods 30/30, complexity 135/135, classes 10/10. Existing clean-run log records 104 passed, 0 failed/errors/skipped. Current PIT XML parsed: 191 generated, 188 killed, 3 survived, zero no-coverage; survivors are `CardValidator.isLuhnValid` lines 28/32 and `DateUtil.daysBetween` line 48 as previously analyzed. No tests or PIT rerun.
+- Exact analysis code: `scripts/audit_whitebox_feasible_path_rank.py`; output: `docs/testing/evidence/basis-path-final-20261217/feasible-path-rank-exploration.log`. Current report copies/verification: `docs/testing/evidence/whitebox-coverage-current-20261217/`.
+- Reports updated: `BASIS_PATH_INDEPENDENCE_ANALYSIS.md` and `WHITE_BOX_PATH_COVERAGE.md`; status/queue updated. All 100% JaCoCo metrics are confirmed from current target XML; structural basis coverage remains 122/124 selected dimensions, not reported as 100%.
+- Commands: `python scripts/audit_whitebox_feasible_path_rank.py`; PowerShell `Copy-Item` of current JaCoCo/PIT XML and run logs into new evidence directory; inline Python XML parser wrote `report-verification.txt`; `git diff --check` (PASS; expected line-ending notices only).
+- Next: continue Q-WB-02 by assessing a rigorous source-level feasible-space construction and perform Q-DOC-01 consistency audit after active Jira/Xray work. No production implementation modified; pre-existing process/containers untouched.
+### 2026-12-17 11:48–12:01 +02:00 — Codex — Extended loop-rank exploration and report reconciliation
+
+- Task IDs: Q-WB-02 continuation (IN PROGRESS / NOT VERIFIED); Q-DOC-01 continuation (PARTIAL; consistency fixes applied).
+- Extended `scripts/audit_whitebox_feasible_path_rank.py` to add 10,000 deterministic pricing lists of 1–12 items (150,000 tier/coupon executions) and encoder run/transition patterns through 100 characters. Exact output: pricing 1,001,760 generated representatives plus invalid scenarios, 69,972 unique edge vectors, rank 27/28; encoder 10,342 inputs including null, 572 unique vectors, rank 7/8. Output: `docs/testing/evidence/basis-path-final-20261217/feasible-path-rank-exploration-extended.log`.
+- This expands source-level simulation and loop ranges but does not prove an upper bound over arbitrary Java inputs or count as JUnit execution. No feasible replacement vector was found; do not claim 100% feasible basis coverage. No JUnit tests were added because the search did not identify a new independent path with a valid input.
+- JaCoCo/PIT current report copies and exact counters were validated earlier under Q-COV-01. Method coverage is 30/30 (100%).
+- Cross-report corrections: stale interim statements in `MASTER_REQUIREMENTS_TRACEABILITY.md` and `FINAL_TESTING_ACCEPTANCE_REPORT.md` now identify their historical checkpoint and state the current two confirmed local defects. `WHITE_BOX_PATH_COVERAGE.md` now records the 104-test final result and extended rank exploration. BUG-WEB-001 screenshot is embedded in `BUG_REPORT.md`.
+- Commands: `python scripts/audit_whitebox_feasible_path_rank.py`; `rg` for stale status/coverage statements; `git diff --check` in current review. No production code, Docker/Compose config, credentials, or Jira records modified by this work.
+- Next: Q-WB-02 still needs formal feasible-space proof or a demonstrated alternate witness; Q-DOC-01 remains open for full audit after Jira/Xray chat settles. Authenticated UI tests and Jira/Xray remain external/parallel dependencies.
+
+### 2026-12-17 12:02–12:04 +02:00 — Codex — Refresh basis trace run statuses
+
+- Task ID: Q-DOC-01 documentation correction. Inspected `BASIS_PATH_TRACEABILITY_MATRIX.md` and the final `maven-clean-test-jacoco.log` (104 tests passed, 0 failures/errors/skips). The matrix header already referred to the clean 104-test execution, but 122 individual PASS rows still referred to an older 29-test or unspecified clean run.
+- Updated those 122 row statuses to identify the verified 104-test clean run. No test was rerun and no JUnit outcome changed. The two infeasible structural rows remain separately identified and are not counted as PASS witnesses.
+- Validation: counted 122 `test ran in 104-test clean suite` rows plus the matrix's single summary statement. Evidence remains `docs/testing/evidence/basis-path-final-20261217/maven-clean-test-jacoco.log`.
+- Next: continue Q-WB-02 feasible-rank proof and complete the final handoff consistency pass after the separate Jira/Xray work settles.
+
+### 2026-12-17 12:01–12:04 +02:00 — Codex — Q-BUG-01 two-defect requirement closed
+
+- Task ID: Q-BUG-01. **COMPLETED for the required two independently reproduced defects.** This turn audited preserved evidence; it did not rerun or add tests.
+- BUG-API-001 evidence read: `docs/testing/evidence/browser-e2e/runs/20261217-bug-api-001-malformed-login-v2/playwright-bug-api-001.log` records the focused Playwright assertion failure (expected HTTP 400, actual 401); its HTML report and request/response attachment are present.
+- BUG-WEB-001 evidence read: `docs/testing/evidence/browser-e2e/runs/20261217-bug-web-001-branding/html/index.html`, `docs/testing/evidence/browser-e2e/runs/20261217-bug-web-001-branding/results/application-BUG-WEB-001-—--91f28--the-Apex-Inventory-product/error-context.md`, and the matching `login-product-brand.png` show the focused assertion failure (expected Apex Inventory; actual Poshinki branding).
+- Evidence-path correction: the reports referenced `.../20261217-bug-web-001-branding-playwright.log`, which does not exist. Updated `docs/testing/BUG_REPORT.md` and `docs/testing/E2E_TESTING_REPORT.md` to cite the preserved HTML report, error context, screenshot, trace, and video instead. No existing evidence files were overwritten.
+- Updated `docs/testing/AUTONOMOUS_TASK_STATUS.md` and `AUTONOMOUS_TASK_QUEUE.md` to close Q-BUG-01. Further authenticated defect discovery remains BLOCKED because valid authorized credentials and test-data approval are unavailable; this completion does not claim inaccessible workflows were tested or defect-free.
+- No production code, Jira records, credentials, Docker/Compose configuration, or test results were changed. Documentation changes remain uncommitted/unpushed because the working tree contains unrelated edits that must be preserved.
+### 2026-12-17 12:04–12:10 +02:00 — Codex — Full Playwright execution after defect witnesses
+
+- Task ID: Q-E2E-04. Status: **COMPLETED** for current unauthenticated full-suite execution; authenticated cases remain BLOCKED/SKIPPED.
+- Inspected the newly added BUG-WEB-001 browser assertion, Playwright config, current status/docs, and active local service ports. Started only a temporary Vite process. `E2E_EMAIL` and `E2E_PASSWORD` were explicitly empty in the test process; no credentials were printed or used.
+- First log attempt failed before Playwright execution because the destination evidence directory did not exist. Created that directory and reran the full command; no evidence was overwritten.
+- Exact test command from `frontend/`: set `PW_EVIDENCE_RUN=20261217-apex-e2e-current-defects`, `E2E_EMAIL=''`, `E2E_PASSWORD=''`, `E2E_API_BASE_URL=http://127.0.0.1:8081`; `npm run test:e2e`. Result: **12 tests: 2 PASS, 8 SKIPPED, 2 FAIL**. PASS: invalid-login behavior and anonymous protected-route/API rejection. All eight authenticated TC-E2E cases are skipped. FAIL: BUG-WEB-001 observed Poshinki brand instead of Apex; BUG-API-001 observed HTTP 401 instead of expected 400. The two failing defect witnesses are not counted as passes.
+- Evidence: raw log `docs/testing/evidence/browser-e2e/runs/20261217-apex-e2e-current-defects/playwright-full-run.log`; HTML report and actual failure screenshots/traces/error contexts in that run folder. This is separate from previous focused and 2-pass/8-skip runs.
+- Updated `E2E_TESTING_REPORT.md`, `BUG_REPORT.md`, `FINAL_TESTING_ACCEPTANCE_REPORT.md`, `FINAL_COMPLETION_CHECKLIST.md`, `FINAL_TECHNICAL_HANDOFF.md`, autonomous status and task queue. Temporary Vite process stopped; pre-existing Docker/API/PostgreSQL services remained untouched.
+- Next: resume Q-WB-02 until a feasible-basis conclusion is supported; full formal path-space proof remains NOT VERIFIED. Continue final documentation audit after the separate Jira/Xray chat is done.
+
+### 2026-12-17 — Codex — Owner correction and Description-error triage
+
+- Task IDs: Q-BUG-WEB-001 disposition (WITHDRAWN); Q-BUG-01 (IN PROGRESS); Q-DOC-01 correction (partial).
+- Owner clarified Poshinki and Apex branding are both acceptable. Reclassified BUG-WEB-001 as an invalid expectation, not a defect; preserved all screenshot, trace, video, and historical Playwright artifacts. Updated `BUG_REPORT.md`, `E2E_TESTING_REPORT.md`, `AUTONOMOUS_TASK_STATUS.md`, and `AUTONOMOUS_TASK_QUEUE.md`; Q-BUG-01 now counts only BUG-API-001 as confirmed.
+- Owner reports an error when leaving a Description field empty, but the screen/form and exact error are not yet known. Source inspection found Description is optional in both product and category forms; no conclusion about the reported error can be made from source alone.
+- Read-only local availability check: no listeners on ports 5173, 8080, 8081, 3000, 9001, or 9010; `docker ps` could not connect to Docker Desktop's Linux engine. No service was started and no form was submitted. Need the exact screen/form and error message/screenshot; any create/save reproduction also needs an approved disposable test-data plan.
+- Jira UI session is already signed in and exposes Xray Settings pages (Features, Test Types, and related configuration). This confirms the Xray app/settings UI is visible, but does not yet verify project issue types, import permissions, or Xray entities. No Jira/Xray change was made.
+- No credentials were copied into files or logs. No tests were executed, no production code changed, no files were staged/committed/pushed.
+
+### 2026-12-17 12:18–12:20 +02:00 — Codex — Edge live Xray project configuration re-audit
+
+- Task ID: Q-JIRA-01, follow-up to work items 1–5 and 8–10. **Read-only Jira re-audit and local documentation reconciliation completed; Xray import/execution remains BLOCKED.** The owner reported Brave was not working and directed continuation in Edge InPrivate. The signed-in Edge UI was available; no credential was entered or repeated.
+- Live project is SVNQ, titled “Software V&V – nopCommerce QA”; target application remains owner-confirmed Apex Inventory. Xray app/settings pages are visible. In SVNQ, Test, Precondition, Test Set, Test Plan, and Test Execution each show Not configured. Xray Work Types presents “Manual configuration required.” Project issue type ID 10011 is Task, not Xray Test. Supported Test Types show Manual, Generic, and Cucumber.
+- Re-read SVNQ-73 and existing child records: parent remains a Task under Epic SVNQ-42; 87 source cases SVNQ-74..160 remain children of that Task alongside five management subtasks. No Jira issues, work types, hierarchy, statuses, history, comments, links, attachments, or evidence were changed. Migration/indexing warning still limits definitive per-case attachment conclusions; parent currently shows two image items.
+- Re-ran `python scripts/validate-xray-package.py`: PASS, 87 unique test IDs, 179 linked steps, 87 execution rows; 79 PASS and 8 SKIPPED. No test executed through Xray; no Xray entity or run exists and no evidence was attached to Jira. Repository test results remain separate from Xray/live-site execution.
+- Updated `docs/testing/JIRA_MINI_QA_SPRINT_COMPLIANCE.md`, `docs/testing/JIRA_XRAY_IMPORT/VALIDATION.md`, and `docs/testing/AUTONOMOUS_TASK_STATUS.md` to supersede stale claims that site-level Xray UI was absent and state project-level settings accurately. Required admin action: add Xray work types in SVNQ project settings, map them in Xray Settings → Work Types, and confirm import permissions/schema. Owner input: explicitly confirm SVNQ as the authorized Apex destination or provide the correct project key.
+- Validation: import package validator passed. No application test was run because none was needed for the documentation/live-configuration audit. Changes are uncommitted/unpushed; no files were staged. Existing unrelated and evidence files were preserved.
+- Compliance decision: **Xray NOT COMPLETE — BLOCKED / NOT COMPLIANT.** Follow-up after admin mapping and destination confirmation: reconcile/import by stable source IDs without duplicating or replacing existing Jira records, then execute only authorized runnable cases and attach genuine evidence.
+### 2026-12-17 12:12–12:17 +02:00 — Codex — Extend feasible pricing paths through invalid suffixes
+
+- Task ID: Q-WB-02 continuation; status remains **IN PROGRESS / NOT VERIFIED**.
+- Added invalid line-item cases after zero, one, and two valid prefixes to the deterministic source-path exploration. 219 combinations cover null item, non-positive quantity, and negative unit price after representative valid item quantity/exemption categories.
+- The first script run failed because the new analyzer helper call omitted tier/coupon/express parameters. Corrected the helper invocation and reran successfully. Exact command: `python scripts/audit_whitebox_feasible_path_rank.py`.
+- Latest output: 1,001,760 generated price boundary/random representatives, 219 invalid-after-prefix cases plus existing invalid scenarios, 70,086 distinct vectors, exact source-trace rank 27/28; encoder 10,342 inputs, 572 distinct vectors, rank 7/8. Evidence: `docs/testing/evidence/basis-path-final-20261217/feasible-path-rank-exploration-extended-v3.log`.
+- This remains source simulation, not JUnit execution or a proof over arbitrary list/string inputs. No independent dimension was found; no test was added without an independent witness. Two structural dimensions remain unverified as feasible-basis coverage; do not claim 100%.
+- Cross-report current Playwright result remains 2 PASS / 8 SKIPPED / 2 FAIL. No production code changed.
+- Next: continue formal path-space analysis; once concluded, proceed to remaining not-started tasks without overruling the other chat's live Jira/Xray work.
+
+\n
+
+### 2026-12-17 12:20–12:27 +02:00 — Codex — Withdraw invalid branding assertion and refresh browser evidence
+
+- Task IDs: Q-E2E-04 (COMPLETED), Q-DOC-01 reconciliation (IN PROGRESS), Q-WB-02 remains IN PROGRESS / NOT VERIFIED. No production behavior changed.
+- Owner clarified both Poshinki and Apex product branding are acceptable. Corrected the added `BUG-WEB-001` Playwright assertion, which had incorrectly required the literal “Apex Inventory,” to a positive sign-in form smoke check (heading, email, password, submit button). Preserved all prior branding-failure artifacts as historical evidence; `BUG-WEB-001` remains withdrawn and is no longer counted as a confirmed defect.
+- Exact execution: from `frontend/`, set `E2E_EMAIL=''`, `E2E_PASSWORD=''`, `E2E_API_BASE_URL=http://127.0.0.1:8081`, `PW_EVIDENCE_RUN=20261217-apex-e2e-after-brand-expectation-correction`; run `npm run test:e2e`. Actual result: 12 total, 3 PASS, 8 SKIPPED, 1 FAIL. Passing tests: invalid-login UI, anonymous protected-route/API boundary, and sign-in-form rendering. All eight authenticated scenarios remain skipped. The sole failure is BUG-API-001: expected HTTP 400, observed 401. Evidence: `docs/testing/evidence/browser-e2e/runs/20261217-apex-e2e-after-brand-expectation-correction/` including raw log, HTML report, actual screenshot, trace and error context.
+- Temporary Vite startup command: `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` from `frontend/`; started hidden, confirmed `/login` HTTP 200, then stopped only the created Vite process tree (PIDs 49260, 59192, 59272). API listener on 8081 remained untouched. A first combined shell attempt was rejected by command policy and a subsequent invocation used an unsupported `New-Item -LiteralPath`; no application action occurred from those attempts. The corrected directory creation and startup succeeded.
+- Updated: `frontend/e2e/application.spec.js`, `docs/testing/E2E_TESTING_REPORT.md`, `BUG_REPORT.md`, `FINAL_TESTING_ACCEPTANCE_REPORT.md`, `FINAL_COMPLETION_CHECKLIST.md`, `FINAL_TECHNICAL_HANDOFF.md`, `AUTONOMOUS_TASK_STATUS.md`, and `AUTONOMOUS_TASK_QUEUE.md`.
+- Basis-path review: delegated read-only formalization to existing `basis_rank` agent. It confirmed the present 27/28 and 7/8 source-trace ranks are lower bounds; finite generator completeness is not proved. No test was added from bounded exploration without an independent feasible vector.
+- Remaining: one confirmed new defect only (two-bug target unmet); authenticated E2E blocked; Q-WB-02 full feasible-span proof unresolved; Q-DOC-01 cross-document audit incomplete; Jira/Xray and owner/instructor inputs remain blockers. No commit, push, reset, or cleanup performed.
+
+
+---
+
+## Handoff — 2026-12-17 (Antigravity)
+- **Runtime:** Started `frontend` (`:5173`) and `inventory-service` (`:8080`) connected to PostgreSQL `16.16` (`:5432`).
+- **Temporary Hosting:** Installed `D:\LocalTools\cloudflared\cloudflared.exe` (`2026.12.1`) and started a Cloudflare Quick Tunnel (`trycloudflare.com`) to `http://localhost:5173`.
+- **Audit Docs:** Created `docs/testing/PROJECT_COMPLETION_AUDIT.md`, `PROJECT_COMPLETION_CHECKLIST.md`, and `PROJECT_HANDOVER_REPORT.md`.
+- **Blockers:** `Q-039..Q-044` (Docker `500`), Jira/Xray (`SVNQ` destination confirmation + API credentials).
+
+
+---
+
+## Phase 9 Verification — 2026-12-17 (Antigravity)
+- **Database (`inventory_db` on `127.0.0.1:5432`):**
+  - `branches`: 3 | `categories`: 10 | `products`: 44 | `branch_inventory`: 132 | `stock_movements`: 528 | `users`: 8 | `notification.notifications`: 12.
+- **Test Account (`omar@gmail.com`):** Active (`enabled = true`), role `SYSTEM_ADMINISTRATOR`, BCrypt-hashed password, verified via `POST http://localhost:5173/api/v1/auth/login` (`200 OK`, JWT issued).
+- **API Verification:** `GET /api/v1/branches` (3), `GET /api/v1/categories` (10), `GET /api/notifications` (12 items).

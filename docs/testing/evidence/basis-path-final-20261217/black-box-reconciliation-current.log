@@ -1,0 +1,18 @@
+command: python scripts/validate-black-box-register.py
+start/finish local: 2026-12-17T08:23:29+02:00
+exit: 0
+stdout:
+Source cases: 87
+Register rows: 87
+Unique register IDs: 87
+Duplicate source IDs: 0
+Duplicate register IDs: 0
+Missing source IDs: 0
+Extra register IDs: 0
+Source text mismatches (5 fields/case): 0
+Missing evidence files: 0
+Requirement IDs marked UNMAPPED: 26
+Register statuses: PASS=79, SKIPPED=8
+Validation: PASS
+
+stderr:

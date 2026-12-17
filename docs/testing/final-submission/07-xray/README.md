@@ -1,0 +1,3 @@
+# Xray preparation package
+
+`tests.csv` contains 87 stable source test IDs, summaries, preconditions, requirement acceptance text, and status; `test-steps.csv` maps each source step to the case; `execution-results.csv` contains current status and evidence pointers. Validation: generated from the 87-row register; duplicate IDs checked separately. Blank priority is intentional because the source workbook has no priority field. Test Sets/Plans/Executions/Run entities and Jira requirement/defect links are not included: the Jira project identity and Xray import schema/access have not been confirmed, and no entities were created. Obtain project confirmation and map these generic CSVs to the site's supported Xray importer before import.

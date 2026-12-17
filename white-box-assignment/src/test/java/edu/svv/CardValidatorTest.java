@@ -72,6 +72,7 @@ class CardValidatorTest {
         "2221000000000000, MASTERCARD",  // MC 2221
         "2720999999999999, MASTERCARD",  // MC 2720
         "2721000000000000, UNKNOWN",     // MC 2721
+        "510000000000, UNKNOWN",         // non-VISA issuer prefix at invalid 12-digit length
         "510000000000000, UNKNOWN",      // len 15 MC prefix -> UNKNOWN
         "340000000000000, AMEX",         // len 15, 34
         "370000000000000, AMEX",         // len 15, 37

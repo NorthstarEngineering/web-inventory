@@ -8,7 +8,7 @@ The five classes under `white-box-assignment/src/main/java/edu/svv/` are reconst
 
 Fresh clean-run command: `.\mvnw.cmd -B -ntp -f white-box-assignment/pom.xml clean test`.
 
-Latest result: **100 passed, 0 failed, 0 errors, 0 skipped.** The run includes combined pricing witnesses, VISA length 17/18 boundaries, alternating run-length encode cases, multi-digit decode counts, and a constructibility assertion for each public reconstructed class.
+Latest result: **104 passed, 0 failed, 0 errors, 0 skipped.** Added witnesses cover the minimum two-character encoder run, decoder count-run endings and invalid count-terminator, plus a non-VISA 12-digit brand boundary. Prior combined pricing, VISA 17/18, alternating runs, multi-digit counts, and constructor checks remain.
 
 ### JaCoCo
 
@@ -34,12 +34,12 @@ Fresh clean-build run: **191 generated; 188 killed; 3 survived; 0 without covera
 | Line coverage | 98.23% | 226/226 (100%) | 100% | Met |
 | Method coverage | 86.67% | 30/30 (100%) | 100% | Met; same-package test asserts constructibility of all four public classes |
 | Complexity coverage | 97.04% | 135/135 (100%) | 100% | Met |
-| Basis-path traceability | 42% | 52/124 vectors (15/20 methods) | 100% feasible | Incomplete; see path report. This is a mapping status, not a JaCoCo metric |
+| Basis-path traceability | 52/124 baseline | 122/124 selected structural dimensions executed; feasible-basis completeness NOT VERIFIED (20/20 methods have path records) | NOT VERIFIED | PARTIAL: PE-18 and RE-03 selected vectors are infeasible; no proof excludes an alternate feasible basis |
 | PIT mutation score | 98.43% | 188/191 (98.43%) | 100% killable | 188/188 killable mutants killed; three survivors analyzed equivalent |
 
 The former four aggregate misses were compiler-generated default constructors of `PricingEngine`, `CardValidator`, `DateUtil`, and `RunLengthCodec`. The current suite includes a same-package test that asserts each public class can be constructed; the resulting JaCoCo report covers all 30 methods and all report counters. This remains separate from basis-path coverage.
 
-**Additional test scenarios:** combined pricing routes, VISA 17/18-digit boundary inputs, and public-class constructor accessibility. The exact basis-vector traceability target remains incomplete; JaCoCo 100% does not establish complete basis-path mapping.
+**Additional test scenarios:** minimum encode run (`aa`→`a2`), decode inputs `a2b`, `a2`, `ab2`, malformed `a1b`, and non-VISA length boundary `510000000000`. Exact rational edge-vector independence and source-level traces are documented in [BASIS_PATH_INDEPENDENCE_ANALYSIS.md](BASIS_PATH_INDEPENDENCE_ANALYSIS.md) and [BASIS_PATH_TRACEABILITY_MATRIX.md](BASIS_PATH_TRACEABILITY_MATRIX.md). JaCoCo 100% remains distinct from path evidence.
 
 ## Evidence
 
@@ -49,16 +49,18 @@ The former four aggregate misses were compiler-generated default constructors of
 - Fresh PIT log: [maximum-coverage-pit-20261217.log](evidence/maximum-coverage-pit-20261217.log)
 - Latest combined test/JaCoCo log: [maximum-coverage-path-method-iteration-20261217.log](evidence/maximum-coverage-path-method-iteration-20261217.log)
 - Latest PIT log: [maximum-coverage-path-method-pit-20261217.log](evidence/maximum-coverage-path-method-pit-20261217.log)
-- Latest path-witness JUnit log: [maximum-coverage-path-witnesses-iteration-20261217.log](evidence/maximum-coverage-path-witnesses-iteration-20261217.log)
-- Latest path-witness PIT log: [maximum-coverage-path-witnesses-pit-20261217.log](evidence/maximum-coverage-path-witnesses-pit-20261217.log)
+- Latest path-witness JUnit/JaCoCo log: [final clean run](evidence/basis-path-final-20261217/maven-clean-test-jacoco.log)
+- Latest path-witness PIT log: [final PIT log](evidence/basis-path-final-20261217/maven-pitest.log)
 - Baseline comparison: [coverage-comparison-20261217.txt](evidence/maximum-coverage-comparison-20261217.txt); the clean-run counters match the preserved pre-run reports.
-- JaCoCo HTML/XML/CSV: `white-box-assignment/target/site/jacoco/`
+- JaCoCo HTML/XML/CSV: `white-box-assignment/target/site/jacoco/` (fresh 104-test report)
 - PIT HTML/XML: `white-box-assignment/target/pit-reports/`
-- JaCoCo screenshots: [fresh aggregate](evidence/jacoco-summary-maximum-coverage-20261217.png), [previous RunLengthCodec detail](evidence/jacoco-runlengthcodec-branch-fix-20261217.png)
-- PIT screenshot: [fresh overview](evidence/pit-overview-maximum-coverage-20261217.png)
+- Preserved current JaCoCo/PIT XML and report verification: [whitebox-coverage-current-20261217](evidence/whitebox-coverage-current-20261217/)
+- Exact source-predicate rank exploration: [latest extended output](evidence/basis-path-final-20261217/feasible-path-rank-exploration-extended-v3.log); rerunnable with `python scripts/audit_whitebox_feasible_path_rank.py`
+- JaCoCo screenshots: [current 104-test aggregate](evidence/basis-path-final-20261217/jacoco-summary-final-crop-1000.png), [previous RunLengthCodec detail](evidence/jacoco-runlengthcodec-branch-fix-20261217.png)
+- PIT screenshot: [current PIT overview](evidence/basis-path-final-20261217/pit-overview-final-crop-1000.png)
 - Pre-change reports preserved at `docs/testing/evidence/20261217-decode-branch-fix-before-run/`.
-- PDF merge validation: [verification log](evidence/white-box-pdf-validation-20261217.txt); original report preserved at [pre-update copy](evidence/REPORT-original-before-white-box-addendum-20261217.pdf).
+- PDF final validation: [verification log](evidence/basis-path-final-20261217/pdf-validation-final.log); base report preserved at [pre-addendum copy](evidence/REPORT-before-basis-path-addendum-20261217.pdf).
 
 ## Status and limitations
 
-Source-CFG `E−N+2P` complexity is calculated for all 20 methods in [WHITE_BOX_PATH_COVERAGE.md](WHITE_BOX_PATH_COVERAGE.md). Exact basis-path node sequences with JUnit witnesses are complete for 15/20 methods (52/124 vectors); five methods still lack complete vector mapping. JaCoCo's 100% counters do not establish path coverage. The instructor-named [REPORT.pdf](../../white-box-assignment/REPORT.pdf) contains a technical supplement and the preserved original pages. The five original instructor implementations are unavailable, so defects in that source cannot be established; `BUGS.md` reports reconstructed-source findings only.
+Source-CFG `E−N+2P` complexity is calculated for all 20 methods in [WHITE_BOX_PATH_COVERAGE.md](WHITE_BOX_PATH_COVERAGE.md). The selected route matrix has rank 122/124. PE-18 and RE-03 are infeasible selected zero-iteration routes; alternate feasible-basis completeness has not been established. JaCoCo's 100% counters do not establish path coverage. The instructor-named [REPORT.pdf](../../white-box-assignment/REPORT.pdf) retains its original pages and includes a dated final-results addendum. The five original instructor implementations are unavailable, so `BUGS.md` reports reconstructed-source conformance only.

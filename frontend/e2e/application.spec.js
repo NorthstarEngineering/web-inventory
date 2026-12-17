@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test';
 // local manager/admin test account because cases 5–8 create test inventory data.
 const email = process.env.E2E_EMAIL;
 const password = process.env.E2E_PASSWORD;
+const apiBaseUrl = process.env.E2E_API_BASE_URL || 'http://127.0.0.1:8081';
 const runId = `pw-${Date.now()}`;
 const state = { branchId: '', productId: '', sku: '', notificationId: '' };
 
@@ -79,7 +80,7 @@ test.describe('TC-E2E-001..008 — authenticated browser workflows', () => {
       restorationRequired = true;
       await page.getByRole('button', { name: /update password/i }).click();
       await expect(page.getByRole('status')).toContainText('Password changed successfully.');
-      const oldLogin = await page.request.post('http://localhost:8080/api/v1/auth/login', { data: { email, password } });
+      const oldLogin = await page.request.post(`${apiBaseUrl}/api/v1/auth/login`, { data: { email, password } });
       expect(oldLogin.status()).toBe(401);
       await page.getByRole('button', { name: 'Sign out' }).click();
       await page.getByLabel(/email address/i).fill(email);
@@ -92,21 +93,21 @@ test.describe('TC-E2E-001..008 — authenticated browser workflows', () => {
       await page.getByLabel('Confirm new password').fill(password);
       await page.getByRole('button', { name: /update password/i }).click();
       await expect(page.getByRole('status')).toContainText('Password changed successfully.');
-      const restoredLogin = await page.request.post('http://localhost:8080/api/v1/auth/login', { data: { email, password } });
+      const restoredLogin = await page.request.post(`${apiBaseUrl}/api/v1/auth/login`, { data: { email, password } });
       expect(restoredLogin.status()).toBe(200);
       restorationRequired = false;
     } finally {
       if (restorationRequired) {
-        const loginResult = await page.request.post('http://localhost:8080/api/v1/auth/login', { data: { email, password: temporary } });
+        const loginResult = await page.request.post(`${apiBaseUrl}/api/v1/auth/login`, { data: { email, password: temporary } });
         if (loginResult.ok()) {
           const session = await loginResult.json();
-          const restore = await page.request.post('http://localhost:8080/api/v1/auth/change-password', {
+          const restore = await page.request.post(`${apiBaseUrl}/api/v1/auth/change-password`, {
             headers: { Authorization: `Bearer ${session.accessToken}` },
             data: { currentPassword: temporary, newPassword: password },
           });
           if (!restore.ok()) throw new Error('Password restoration failed; authorized account owner recovery is required.');
         } else {
-          const originalStillWorks = await page.request.post('http://localhost:8080/api/v1/auth/login', { data: { email, password } });
+          const originalStillWorks = await page.request.post(`${apiBaseUrl}/api/v1/auth/login`, { data: { email, password } });
           if (!originalStillWorks.ok()) throw new Error('Could not verify or restore the original account password.');
         }
       }
@@ -216,6 +217,7 @@ test('invalid login displays an error and leaves the user unauthenticated', asyn
   await page.getByRole('button', { name: /sign in to workspace/i }).click();
   await expect(page.getByRole('alert')).toHaveText('Email or password is incorrect.');
   await expect(page).toHaveURL(/\/login(?:$|\?)/);
+  await page.screenshot({ path: test.info().outputPath('invalid-login-error.png'), fullPage: true });
 });
 
 test('anonymous protected-page navigation redirects to login and API access is rejected', async ({ page }) => {
@@ -224,6 +226,106 @@ test('anonymous protected-page navigation redirects to login and API access is r
     await expect(page).toHaveURL(/\/login(?:$|\?)/);
   }
   expect(await page.evaluate(() => sessionStorage.getItem('apex.accessToken'))).toBeNull();
-  const response = await page.request.get('http://127.0.0.1:8080/api/v1/branches');
+  const response = await page.request.get(`${apiBaseUrl}/api/v1/branches`);
   expect(response.status()).toBe(401);
+  await page.screenshot({ path: test.info().outputPath('anonymous-login-redirect.png'), fullPage: true });
+});
+
+test('login page renders its unauthenticated sign-in form', async ({ page }, testInfo) => {
+  await page.goto('/login');
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+  await expect(page.getByLabel(/^email address$/i)).toBeVisible();
+  await expect(page.getByLabel(/^password$/i)).toBeVisible();
+  await expect(page.getByRole('button', { name: /sign in to workspace/i })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('login-sign-in-form.png'), fullPage: true });
+});
+
+test('BUG-API-001 — malformed JSON to public login should return HTTP 400', async ({ request }, testInfo) => {
+  const response = await request.post(`${apiBaseUrl}/api/v1/auth/login`, {
+    headers: { 'Content-Type': 'application/json' },
+    data: '{"email":',
+  });
+  const result = {
+    method: 'POST',
+    path: '/api/v1/auth/login',
+    requestContentType: 'application/json',
+    requestBody: '{"email":',
+    responseStatus: response.status(),
+    responseHeaders: response.headers(),
+    responseBody: await response.text(),
+  };
+  await testInfo.attach('malformed-login-json-response.json', {
+    body: JSON.stringify(result, null, 2),
+    contentType: 'application/json',
+  });
+  expect(response.status()).toBe(400);
+});
+
+test.describe('Description field validation — authenticated catalogue workflows', () => {
+  test('TC-DESC-001 — blank optional category description saves and persists', async ({ page }, testInfo) => {
+    await requireCredentials();
+    await login(page);
+    const categoryName = `PW empty description ${runId}`;
+    await page.goto('/categories');
+    const name = page.getByLabel('Category name');
+    const description = page.getByRole('textbox', { name: 'Description' });
+    await name.fill(categoryName);
+    await expect(description).toHaveValue('');
+    await page.screenshot({ path: testInfo.outputPath('TC-DESC-001-empty-description-before-save.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Create category' }).click();
+    const row = page.locator('article').filter({ hasText: categoryName });
+    await expect(row).toBeVisible();
+    await expect(row).toContainText('No description');
+    await page.screenshot({ path: testInfo.outputPath('TC-DESC-001-category-saved-without-description.png'), fullPage: true });
+    await page.reload();
+    await expect(page.locator('article').filter({ hasText: categoryName })).toContainText('No description');
+  });
+
+  test('TC-DESC-002 — blank optional product description saves and persists', async ({ page }, testInfo) => {
+    await requireCredentials();
+    await login(page);
+    const branches = await api(page, '/branches');
+    expect(branches.status).toBe(200);
+    const main = branches.data.find(branch => branch.code === 'MAIN' && branch.active);
+    expect(main).toBeTruthy();
+    await page.getByLabel('Active branch').selectOption(main.id);
+    const category = await api(page, '/categories', 'POST', { name: `PW empty product description ${runId}`, description: 'Description boundary test' });
+    expect(category.status).toBe(201);
+
+    const productName = `PW Empty Description ${runId}`;
+    const sku = `PW-ED-${Date.now()}`;
+    await page.goto('/products');
+    await page.getByRole('button', { name: 'Add product' }).click();
+    await page.getByLabel('Product name').fill(productName);
+    await page.getByLabel('SKU').fill(sku);
+    await page.getByLabel('Category').selectOption(category.data.id);
+    await page.getByLabel('Unit price ($)').fill('1.25');
+    await page.getByLabel('Low-stock threshold (branch minimum)').fill('0');
+    const description = page.getByRole('textbox', { name: 'Description' });
+    await expect(description).toHaveValue('');
+    await page.screenshot({ path: testInfo.outputPath('TC-DESC-002-empty-description-before-save.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Create product' }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    const productRow = page.locator('tr').filter({ hasText: sku });
+    await expect(productRow).toBeVisible();
+    await expect(productRow).toContainText('—');
+    await page.screenshot({ path: testInfo.outputPath('TC-DESC-002-product-saved-without-description.png'), fullPage: true });
+    await page.reload();
+    await expect(page.locator('tr').filter({ hasText: sku })).toContainText('—');
+  });
+
+  test('TC-DESC-003 — product description enforces the documented 4000-character UI boundary', async ({ page }, testInfo) => {
+    await requireCredentials();
+    await login(page);
+    await page.goto('/products');
+    await page.getByRole('button', { name: 'Add product' }).click();
+    const description = page.getByRole('textbox', { name: 'Description' });
+    await expect(description).toHaveAttribute('maxLength', '4000');
+    await description.fill('x'.repeat(4000));
+    await description.pressSequentially('x');
+    const actual = await description.inputValue();
+    await page.screenshot({ path: testInfo.outputPath('TC-DESC-003-description-limit-boundary.png'), fullPage: true });
+    expect(actual).toHaveLength(4000);
+    await expect(description).toBeFocused();
+  });
 });

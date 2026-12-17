@@ -100,6 +100,20 @@ class PricingEngineTest {
                 () -> PricingEngine.price(items, CustomerTier.STANDARD, "BADCODE", "EU", false));
     }
 
+    @Test
+    void price_nullRegion_propagatesTaxRateExceptionBeforeItemIteration() {
+        List<LineItem> items = List.of(new LineItem(1, 10.0, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> PricingEngine.price(items, CustomerTier.STANDARD, null, null, false));
+    }
+
+    @Test
+    void price_nanUnitPrice_reachesRoundingAndThrowsNumberFormatException() {
+        List<LineItem> items = List.of(new LineItem(1, Double.NaN, false));
+        assertThrows(NumberFormatException.class,
+                () -> PricingEngine.price(items, CustomerTier.STANDARD, null, "EU", false));
+    }
+
     // --- Bulk discount boundaries (0%, 5%, 10%, 15%) ---
 
     @Test

@@ -24,6 +24,11 @@ class RunLengthCodecTest {
     }
 
     @Test
+    void encode_twoCharacterRun_encodesMinimumExplicitCount() {
+        assertEquals("a2", RunLengthCodec.encode("aa"));
+    }
+
+    @Test
     void encode_alternatingSingleAndRepeatedRuns_preservesEveryRun() {
         assertEquals("a2bc3de3f2g", RunLengthCodec.encode("aabcccdeeeffg"));
     }
@@ -57,6 +62,7 @@ class RunLengthCodecTest {
     void decode_countBelow2_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.decode("a1"));
         assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.decode("a0"));
+        assertThrows(IllegalArgumentException.class, () -> RunLengthCodec.decode("a1b"));
     }
 
     @Test
@@ -71,6 +77,17 @@ class RunLengthCodecTest {
     void decode_multipleDigitCounts_thenLiteral_decodesEachOuterIteration() {
         assertEquals("abbbbbbbbbbbbz", RunLengthCodec.decode("ab12z"));
         assertEquals("xyyyq", RunLengthCodec.decode("xy3q"));
+    }
+
+    @Test
+    void decode_minimumExplicitCount_thenLiteral_decodesBothSegments() {
+        assertEquals("aab", RunLengthCodec.decode("a2b"));
+    }
+
+    @Test
+    void decode_countRunAtEnd_andAfterLiteral_decodesRun() {
+        assertEquals("aa", RunLengthCodec.decode("a2"));
+        assertEquals("abb", RunLengthCodec.decode("ab2"));
     }
 
     @Test

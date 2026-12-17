@@ -28,7 +28,7 @@ The commands above avoid Maven `clean`, which removes generated output. Before i
 
 - Backend/database-support/inventory/notification Maven reactor: **68/68**, including Testcontainers PostgreSQL and HTTP integration.
 - Dedicated database migration integration module: **7/7**.
-- Standalone reconstructed White-Box assignment: **94/94** JUnit; JaCoCo **203/203 branches (100%)**; PIT **188/191 killed**. Three equivalent PIT mutants survive and remain explicitly reported.
+- Standalone reconstructed White-Box assignment: **104/104** JUnit; JaCoCo **1,083/1,083 instructions, 203/203 branches, 226/226 lines, 30/30 methods, 135/135 complexity (all 100%)**; PIT **188/191 killed**. Three equivalent PIT mutants survive and remain explicitly reported.
 - Frontend Vitest: **7/7**.
 - Production frontend build: **PASS**, 2,166 modules transformed; non-fatal dependency directive warnings.
 - Playwright: **2 PASS, 8 SKIPPED**; authenticated cases require a provisioned non-production account through `E2E_EMAIL`/`E2E_PASSWORD`.
@@ -38,3 +38,6 @@ Raw final execution logs: `docs/testing/evidence/final-technical-handoff-2026121
 ## Database and test-account notes
 
 The Testcontainers integration suites start disposable PostgreSQL 16.15 containers and apply Goose/Flyway migrations as configured by each module. No persistent Docker volume was removed. The Playwright suite does not create users or bypass authentication. Do not place passwords, private keys, JWTs, or tokens in test source or logs. Provide a dedicated local non-production account only through process environment variables.
+
+
+The current white-box result is backed by `docs/testing/evidence/basis-path-final-20261217/maven-clean-test-jacoco.log` and the corresponding PIT log. Earlier 94-test figures in dated evidence are historical.
